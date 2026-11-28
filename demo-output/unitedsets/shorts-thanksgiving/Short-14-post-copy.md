@@ -18,6 +18,26 @@ Rate this point 1–10 👇
 
 #UnitedSets #JuniorTennis #Tennis #TennisFinal #TennisRally #TennisHighlights #Shorts
 
+## Description (long)
+🏆 THE FINAL. Black vs. White. One point, no pressure… right? 😅
+
+This is what a tournament final looks like at the junior level. Two players who fought their way through every round, now one match away from the title. Every ball matters.
+
+Watch closely around the middle of the point 👀 Black gets pulled WAY out wide, well past the sideline. Most players would let that one go. Not here. Black stretches low, gets the racket on it, and sends it back to keep the point alive. We slowed it down so you can see just how low and how far that stretch really is. 😳
+
+Then it's back to neutral, both players trading from the baseline, waiting to see who blinks first.
+
+So we want to hear from you:
+👉 Rate this Final point from 1 to 10
+👉 Would YOU have chased that wide ball down?
+👉 Who do you think won it? 👀
+
+Drop your answers in the comments 👇
+
+🎾 Filmed at the UnitedSets junior tournament. Follow for more rallies, coach breakdowns, and the best points from every round.
+
+#UnitedSets #JuniorTennis #Tennis #TennisFinal #TennisRally #TennisHighlights #TennisDefense #YouthTennis #TennisLife #Shorts
+
 ## Tags (YouTube)
 tennis final, junior tennis final, tennis rally, tennis highlights, best tennis points, tennis defense, junior tennis, youth tennis, tennis tournament, tennis shorts, unitedsets
 

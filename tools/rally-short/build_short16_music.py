@@ -2,7 +2,8 @@
 Every cut lands on a beat (0.5 s grid); every racket contact lands exactly on a beat (clip in-points chosen so contact = whole beats in).
 Syncopation: zoom punch starts on the 'and' (contact - 0.25 s) and peaks on the beat; word pops on the 'and'; box border pulses every beat.
 Two masters: WITH the original 120 BPM track (generated 128 BPM, time-stretched x0.9375; uses 72.1-107.1 s, where the kick stays on the beat) and WITHOUT music (court + voices).
-Contacts (S14e s) checked frame by frame + racket sound: serve 73.07, 85.15, 88.63, dive 108.61, 111.95, 143.44, 147.86, curtain 163.77, 176.41.
+Contacts (S14e s) checked frame by frame + racket sound: serve 73.07, 85.15, 88.63, dive 108.61, 111.95, 143.44, 147.86, 176.41.
+The 161.8-165.8 'curtain' clip was cut: the player was retrieving a ball that went long, not playing (client caught it).
 usage: python3.13 m16/build16.py   (from scratchpad/hl)"""
 import cv2, json, math, os, re, subprocess, numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -15,19 +16,19 @@ cap = cv2.VideoCapture(SRC); SW, SH = int(cap.get(3)), int(cap.get(4)); NF = int
 SEG = [(71.07, 75.07, 1.0, 'A'), (83.65, 86.65, 1.0, 'B'), (87.13, 90.13, 1.0, 'C'),
        (106.61, 108.61, 1.0, 'D'), (108.61, 109.61, 0.5, 'Dslow'), (109.61, 110.11, 1.0, 'D'),
        (110.95, 113.45, 1.0, 'E'), (142.44, 145.44, 1.0, 'F'), (146.36, 149.36, 1.0, 'G'),
-       (161.77, 165.77, 1.0, 'H'), (174.41, 177.41, 1.0, 'I'), (177.41, 178.66, 0.25, 'END')]
+       (174.41, 177.41, 1.0, 'I'), (177.41, 178.66, 0.25, 'END')]
 L = []; t = 0
 for a, b, r, k in SEG:
     d = (b - a) / r; L.append(dict(s0=a, rate=r, t0=t, dur=d, k=k)); t += d
 TOTAL = t; T_END = L[-1]['t0']
 for s in L: assert abs(s['t0'] * 2 - round(s['t0'] * 2)) < 1e-6, ('cut off-beat', s)
-CONTACT_SRC = [73.07, 85.15, 88.63, 108.61, 111.95, 143.44, 147.86, 163.77, 176.41]
+CONTACT_SRC = [73.07, 85.15, 88.63, 108.61, 111.95, 143.44, 147.86, 176.41]   # 163.77 'curtain' removed: ball retrieval, not play (client)
 def v_of(src):
     for s in L:
         if s['s0'] - 1e-6 <= src <= s['s0'] + s['dur'] * s['rate'] + 1e-6: return s['t0'] + (src - s['s0']) / s['rate']
 CONTACTS = [v_of(c) for c in CONTACT_SRC]
 for c in CONTACTS: assert abs(c * 2 - round(c * 2)) < 1e-6, ('contact off-beat', c)
-POPS = {CONTACTS[0]: 'SERVE', CONTACTS[3]: 'DIVE!', CONTACTS[7]: 'CURTAIN!'}
+POPS = {CONTACTS[0]: 'SERVE', CONTACTS[3]: 'DIVE!'}
 def seg_at(t): return next((s for s in L if s['t0'] <= t < s['t0'] + s['dur']), L[-1])
 # ---- player track (largest person) -> smoothed box centre -------------------------------------------
 TR = np.array(json.load(open('m16/track.json')))
@@ -90,9 +91,8 @@ ff.stdin.close(); ff.wait()
 VO = {f[:-4]: float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'm16/vo/{f}'], capture_output=True, text=True).stdout)
       for f in os.listdir('m16/vo') if f.endswith('.wav')}
 WORDS = json.load(open('m16/vo/words.json'))
-TXT = {'j0': "Okay, this one's got rhythm.", 'b1': "Orange cap, on the beat.", 'j2': "Clean!", 'b2': "Ohh, full dive!", 'j3': "Still swinging!",
-       'j4': "All the way to the curtain!", 'b5': "Every shot, right on the beat.", 'b6': "Rate the moves, one to ten.", 'j7': "Comment below!"}
-VO_AT = [('j0', 0.1), ('b1', 2.6), ('j2', 8.7), ('b2', 12.15), ('j3', 15.7), ('j4', 23.2), ('b5', 26.0), ('b6', T_END + 0.2), ('j7', T_END + 2.6)]
+TXT = {'j0': "Okay, this one's got rhythm.", 'b1': "Orange cap, on the beat.", 'j2': "Clean!", 'b2': "Ohh, full dive!", 'j3': "Still swinging!", 'b5': "Every shot, right on the beat.", 'b6': "Rate the moves, one to ten.", 'j7': "Comment below!"}
+VO_AT = [('j0', 0.1), ('b1', 2.6), ('j2', 8.7), ('b2', 12.15), ('j3', 15.7), ('b5', 22.6), ('b6', T_END + 0.2), ('j7', T_END + 2.6)]
 for (a, ta), (b, tb) in zip(VO_AT, VO_AT[1:]): assert ta + VO[a] <= tb + 0.2, (a, b)
 assert VO_AT[-1][1] + VO['j7'] <= TOTAL + 0.02
 def ts(x): x = max(0, x); return f"{int(x // 3600)}:{int(x % 3600 // 60):02d}:{x % 60:05.2f}"

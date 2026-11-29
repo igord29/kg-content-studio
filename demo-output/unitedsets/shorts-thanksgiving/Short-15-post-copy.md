@@ -8,7 +8,7 @@
 2. Black lunges low to the left.
 3. Black dives to the right.
 4. Black sprints all the way left to the back curtain and still gets it back.
-5. Slow motion of the dive and the fence sprint.
+5. Slow motion of the dive and the sprint to the curtain.
 
 The tip on the end card is to get back to the middle after every ball. We don't claim who won the point.
 

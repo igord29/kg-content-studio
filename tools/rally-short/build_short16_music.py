@@ -1,4 +1,5 @@
-"""Short 16 "On the beat": orange cap (S14e raw recording, new player), a 120 BPM music edit.
+"""Short 16 "Serve, swing, dive": orange cap (S14e raw recording, new player) highlights, cut to a 120 BPM grid.
+The on-screen copy and voices are about the gameplay only; the beat grid just makes the music land (client: focus on gameplay, not the music).
 Every cut lands on a beat (0.5 s grid); every racket contact lands exactly on a beat (clip in-points chosen so contact = whole beats in).
 Syncopation: zoom punch starts on the 'and' (contact - 0.25 s) and peaks on the beat; word pops on the 'and'; box border pulses every beat.
 Two masters: WITH the original 120 BPM track (generated 128 BPM, time-stretched x0.9375; uses 72.1-107.1 s, where the kick stays on the beat) and WITHOUT music (court + voices).
@@ -91,7 +92,7 @@ ff.stdin.close(); ff.wait()
 VO = {f[:-4]: float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'm16/vo/{f}'], capture_output=True, text=True).stdout)
       for f in os.listdir('m16/vo') if f.endswith('.wav')}
 WORDS = json.load(open('m16/vo/words.json'))
-TXT = {'j0': "Okay, this one's got rhythm.", 'b1': "Orange cap, on the beat.", 'j2': "Clean!", 'b2': "Ohh, full dive!", 'j3': "Still swinging!", 'b5': "Every shot, right on the beat.", 'b6': "Rate the moves, one to ten.", 'j7': "Comment below!"}
+TXT = {'j0': "Okay, watch this one.", 'b1': "Big serve from the orange cap!", 'j2': "Clean!", 'b2': "Ohh, full dive!", 'j3': "Still swinging!", 'b5': "Look at that footwork.", 'b6': "Rate the moves, one to ten.", 'j7': "Comment below!"}
 VO_AT = [('j0', 0.1), ('b1', 2.6), ('j2', 8.7), ('b2', 12.15), ('j3', 15.7), ('b5', 22.6), ('b6', T_END + 0.2), ('j7', T_END + 2.6)]
 for (a, ta), (b, tb) in zip(VO_AT, VO_AT[1:]): assert ta + VO[a] <= tb + 0.2, (a, b)
 assert VO_AT[-1][1] + VO['j7'] <= TOTAL + 0.02
@@ -118,9 +119,9 @@ for n, (k, t0) in enumerate(VO_AT):
             parts = [f"{{\\1c{col}\\fscx112\\fscy112}}{x.upper()}{{\\1c{WHITE}\\fscx100\\fscy100}}" if j == wi else x.upper() for j, (_, _, x) in enumerate(chn)]
             ev.append(f"Dialogue: 2,{ts(w0)},{ts(w1)},Word,,0,0,0,,{{\\an5\\pos({OW//2},{y})\\fs92}}{' '.join(parts)}")
 def slam(t0, t1, txt, y, fs, fo=60): ev.append(f"Dialogue: 1,{ts(t0)},{ts(t1)},Slam,,0,0,0,,{{\\an5\\pos({OW//2},{y})\\fs{fs}\\fscx150\\fscy150\\t(0,110,\\fscx100\\fscy100)\\fad(10,{fo})}}{txt}")
-slam(0.0, 1.75, f"ON THE {{\\1c{LIMEa}}}BEAT", 345, 104)
+slam(0.0, 1.75, f"SERVE · SWING · {{\\1c{LIMEa}}}DIVE", 345, 84)
 for c, w in POPS.items(): slam(c - 0.25, c + 0.75, f"{{\\1c{LIMEa}}}{w}", 440, 118, 120)         # pops on the 'and'
-ev.append(f"Dialogue: 2,{ts(1.75)},{ts(T_END)},Tag,,0,0,0,,{{\\an5\\pos({OW//2},312)\\fs46\\fad(120,80)}} ORANGE CAP · MUSIC EDIT ")
+ev.append(f"Dialogue: 2,{ts(1.75)},{ts(T_END)},Tag,,0,0,0,,{{\\an5\\pos({OW//2},312)\\fs46\\fad(120,80)}} ORANGE CAP · HIGHLIGHTS ")
 slam(T_END + 0.0, TOTAL, "RATE THE MOVES", 600, 104, 0); slam(T_END + 0.5, TOTAL, f"{{\\1c{LIMEa}}}1–10", 760, 190, 0)
 ev.append(f"Dialogue: 2,{ts(T_END + 1.0)},{ts(TOTAL)},Pill,,0,0,0,,{{\\an5\\pos({OW//2},930)\\fs44\\fad(100,0)}} COMMENT BELOW · @UNITEDSETS ")
 ass = f"""[Script Info]
@@ -172,7 +173,7 @@ def mix(with_music, out):
     subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', raw, '-af', f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,alimiter=limit=0.7:level=false", '-ar', '48000', out], check=True)
 for tag, wm in (('with-music', True), ('no-music', False)):
     MIX = f'{WD}/mix_{tag}.wav'; mix(wm, MIX)
-    OUT = f'm16/out/UnitedSets-Short-16-on-the-beat-{tag}.mp4'
+    OUT = f'm16/out/UnitedSets-Short-16-serve-swing-dive-{tag}.mp4'
     subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', VID, '-i', MIX, '-vf', f"subtitles={WD}/text.ass:fontsdir={FONTS}", '-map', '0:v', '-map', '1:a',
                     '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', f'{TOTAL:.3f}', OUT], check=True)
     json.dump({'video': OUT, 'aspect': '9:16', 'width': OW, 'height': OH, 'fps': FPS, 'duration': TOTAL, 'target_duration': [12, 60],

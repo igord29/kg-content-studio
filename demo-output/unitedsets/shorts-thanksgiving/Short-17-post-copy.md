@@ -1,13 +1,18 @@
 # Short 17: "Never stops moving" post copy
 
-**Video:** `UnitedSets-Short-17-never-stops-moving.mp4` (9:16, 36 s). There's no music, only court sound and Brian and Jessica's commentary. Blue shirt with the green racket is a new player for the page, filmed on June 21.
+**Video:** `UnitedSets-Short-17-never-stops-moving.mp4` (9:16, 42 s). There's no music, only court sound and Brian and Jessica's commentary. Blue shirt with the green racket is a new player for the page, filmed on June 21.
 **Thumbnails:** `thumbnails/short17_thumb_A_never-stops.jpg` (YouTube and TikTok cover), `thumbnails/short17_thumb_B_slide-dive.jpg` (Instagram and Facebook cover)
 
+## How it's cut
+- **0:00–0:19, highlights:** quick cuts of his best shots from other points (low gets, a stretch, the slide).
+- **0:19–0:37, THE FULL POINT:** one continuous shot from his serve, through the **full dive** (slowed down as it happens), to the end of the rally. None of this footage appears earlier in the video.
+- The result of the final point isn't on camera (the recording ends there), so we don't claim who won.
+
 ## Adding the song (in TikTok / Instagram / YouTube)
-- The edit is cut to **96 BPM**, a hip-hop / pop tempo. Every cut and all 13 racket hits land on a beat.
+- The edit is cut to **96 BPM**, a hip-hop / pop tempo. Every cut and all 13 racket hits land on a beat. In the full point this is done with tiny speed changes between hits, not cuts.
 - **Example hit at this tempo:** "Shape of You" by Ed Sheeran (usually listed at about 96 BPM). Any song listed at 96 BPM works.
 - **Start the song's first downbeat at 0:00.** The serve lands one beat later, at 0:00.6.
-- **If the song is 95 or 97 BPM,** line it up on the dive at 0:27 instead, so the biggest moment hits.
+- **If the song is 95 or 97 BPM,** line it up on the dive at 0:31 instead, so the biggest moment hits.
 - **Set the song to about 60%** so the commentary still comes through.
 
 ## Title (pick one)
@@ -16,7 +21,7 @@
 3. Rate These Moves 1–10 🎾
 
 ## Description
-Serve, low gets, a slide… then a FULL DIVE 😳🎾
+Low gets, a slide… then watch the whole point end in a FULL DIVE 😳🎾
 This player never stops moving.
 Rate the moves 1–10 👇
 

@@ -13,23 +13,27 @@ SFX = f'{US}/sfx'; RX = 'm17/sfx'
 cap = cv2.VideoCapture(SRC); SW, SH = int(cap.get(3)), int(cap.get(4)); NF = int(cap.get(7))
 # ---- timeline (all lengths are whole beats) ---------------------------------------------------------
 BPM = 96; B = 60 / BPM                      # 96 BPM = 0.625 s per beat (hip-hop / pop tempo, e.g. "Shape of You")
-SEG = [(276.425, 278.30, 1.0, 'A'), (219.24, 221.74, 1.0, 'B'), (235.22, 237.72, 1.0, 'C'), (238.78, 241.28, 1.0, 'C2'),
-       (241.86, 244.36, 1.0, 'C3'), (251.90, 254.40, 1.0, 'S'), (255.95, 257.825, 1.0, 'E'), (258.265, 260.14, 1.0, 'E2'),
-       (262.86, 265.36, 1.0, 'F'), (281.19, 283.69, 1.0, 'G'), (284.50, 287.00, 1.0, 'G2'),
-       (287.52, 288.77, 1.0, 'D'), (288.77, 289.395, 0.5, 'Dslow'), (289.395, 290.02, 1.0, 'D'),
-       (291.05, 293.55, 1.0, 'I'), (293.55, 294.80, 0.25, 'END')]
+# Part 1: montage of his other points (jump cuts OK). Part 2: the full final point in ONE continuous shot, serve -> dive -> recovery
+# (client: "jump cuts during the beginning, full dive at the end, without reusing the same video"). Part 2 is speed-ramped
+# between contacts (0.93-1.06x) so every hit still lands on a beat; the dive itself slows to 0.5x in place - no footage repeats.
+SEG = [(219.24, 221.74, 1.0, 'B'), (235.22, 237.72, 1.0, 'C'), (238.78, 241.28, 1.0, 'C2'), (241.86, 244.36, 1.0, 'C3'),
+       (251.90, 254.40, 1.0, 'S'), (255.95, 257.825, 1.0, 'E'), (258.265, 260.14, 1.0, 'E2'), (262.86, 265.36, 1.0, 'F'),
+       (276.425, 277.05, 1.0, 'P'), (277.05, 282.44, 5.39 / (9 * B), 'P'), (282.44, 285.75, 3.31 / (5 * B), 'P'),
+       (285.75, 288.77, 3.02 / (5 * B), 'P'), (288.77, 289.395, 0.5, 'Dslow'), (289.395, 292.30, 2.905 / (5 * B), 'P'),
+       (292.30, 293.55, 1.0, 'P'), (293.55, 294.80, 0.25, 'END')]
 L = []; t = 0
 for a, b, r, k in SEG:
     d = (b - a) / r; L.append(dict(s0=a, rate=r, t0=t, dur=d, k=k)); t += d
 TOTAL = t; T_END = L[-1]['t0']
-for s in L: assert abs(s['t0'] / B - round(s['t0'] / B)) < 1e-6, ('cut off-beat', s)
-CONTACT_SRC = [277.05, 220.49, 236.47, 240.03, 243.11, 253.15, 257.20, 258.89, 264.11, 282.44, 285.75, 288.77, 292.30]
+for s in L: assert abs(s['t0'] / B - round(s['t0'] / B)) < 1e-4, ('cut off-beat', s)
+CONTACT_SRC = [220.49, 236.47, 240.03, 243.11, 253.15, 257.20, 258.89, 264.11, 277.05, 282.44, 285.75, 288.77, 292.30]
 def v_of(src):
     for s in L:
         if s['s0'] - 1e-6 <= src <= s['s0'] + s['dur'] * s['rate'] + 1e-6: return s['t0'] + (src - s['s0']) / s['rate']
 CONTACTS = [v_of(c) for c in CONTACT_SRC]
-for c in CONTACTS: assert abs(c / B - round(c / B)) < 1e-6, ('contact off-beat', c)
-POPS = {CONTACTS[0]: 'SERVE', CONTACTS[5]: 'SLIDE!', CONTACTS[11]: 'DIVE!'}
+for c in CONTACTS: assert abs(c / B - round(c / B)) < 1e-4, ('contact off-beat', c)
+POPS = {CONTACTS[4]: 'SLIDE!', CONTACTS[11]: 'DIVE!'}
+T_FULL = next(x['t0'] for x in L if x['k'] == 'P')
 def seg_at(t): return next((s for s in L if s['t0'] <= t < s['t0'] + s['dur']), L[-1])
 # ---- player track (largest person) -> smoothed box centre -------------------------------------------
 TR = np.array(json.load(open('m17/track.json')))
@@ -93,9 +97,9 @@ VO = {f[:-4]: float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', '
       for f in os.listdir('m17/vo') if f.endswith('.wav')}
 WORDS = json.load(open('m17/vo/words.json'))
 TXT = {'j0': "Okay, blue shirt. Watch this.", 'b1': "Gets low on that one!", 'j2': "Stretching… and still gets it back!",
-       'b2': "Ohh, the slide!", 'j3': "Never stops moving.", 'b3': "Full dive!", 'b6': "Rate the moves, one to ten.", 'j7': "Comment below!"}
+       'b2': "Ohh, the slide!", 'j3': "Never stops moving.", 'b3': "Full dive!", 'b4': "Now watch the whole point.", 'b6': "Rate the moves, one to ten.", 'j7': "Comment below!"}
 VO_AT = [('j0', 0.1), ('b1', v_of(240.03) + 0.2), ('j2', v_of(243.11) + 0.1), ('b2', v_of(253.15) + 0.15), ('j3', v_of(264.11) - 0.4),
-         ('b3', v_of(288.77) + 0.15), ('b6', T_END + 0.2), ('j7', T_END + 2.6)]
+         ('b4', T_FULL - 0.3), ('b3', v_of(288.77) + 0.15), ('b6', T_END + 0.2), ('j7', T_END + 2.6)]
 for (a, ta), (b, tb) in zip(VO_AT, VO_AT[1:]): assert ta + VO[a] <= tb + 0.2, (a, b)
 assert VO_AT[-1][1] + VO['j7'] <= TOTAL + 0.02
 def ts(x): x = max(0, x); return f"{int(x // 3600)}:{int(x % 3600 // 60):02d}:{x % 60:05.2f}"
@@ -123,7 +127,8 @@ for n, (k, t0) in enumerate(VO_AT):
 def slam(t0, t1, txt, y, fs, fo=60): ev.append(f"Dialogue: 1,{ts(t0)},{ts(t1)},Slam,,0,0,0,,{{\\an5\\pos({OW//2},{y})\\fs{fs}\\fscx150\\fscy150\\t(0,110,\\fscx100\\fscy100)\\fad(10,{fo})}}{txt}")
 slam(0.0, 1.75, f"NEVER STOPS {{\\1c{LIMEa}}}MOVING", 345, 84)
 for c, w in POPS.items(): slam(c - B / 2, c + 0.75, f"{{\\1c{LIMEa}}}{w}", 440, 118, 120)         # pops on the 'and'
-ev.append(f"Dialogue: 2,{ts(1.75)},{ts(T_END)},Tag,,0,0,0,,{{\\an5\\pos({OW//2},312)\\fs46\\fad(120,80)}} BLUE SHIRT · HIGHLIGHTS ")
+ev.append(f"Dialogue: 2,{ts(1.75)},{ts(T_FULL)},Tag,,0,0,0,,{{\\an5\\pos({OW//2},312)\\fs46\\fad(120,80)}} BLUE SHIRT · HIGHLIGHTS ")
+ev.append(f"Dialogue: 2,{ts(T_FULL)},{ts(T_END)},Tag,,0,0,0,,{{\\an5\\pos({OW//2},312)\\fs46\\fad(120,80)}} THE FULL POINT ")
 slam(T_END + 0.0, TOTAL, "RATE THE MOVES", 600, 104, 0); slam(T_END + B, TOTAL, f"{{\\1c{LIMEa}}}1–10", 760, 190, 0)
 ev.append(f"Dialogue: 2,{ts(T_END + 1.0)},{ts(TOTAL)},Pill,,0,0,0,,{{\\an5\\pos({OW//2},930)\\fs44\\fad(100,0)}} COMMENT BELOW · @UNITEDSETS ")
 ass = f"""[Script Info]
@@ -150,7 +155,8 @@ def mix(with_music, out):
     ins, fc, ch = ['-i', SRC], [], []
     for j, s in enumerate(L):
         a, b = s['s0'], s['s0'] + s['dur'] * s['rate']; c = f"[0:a]atrim={a:.4f}:{b:.4f},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo"
-        if s['rate'] < 0.95: c += f",asetrate={int(48000 * s['rate'])},aresample=48000"
+        if s['rate'] < 0.6: c += f",asetrate={int(48000 * s['rate'])},aresample=48000"
+        elif abs(s['rate'] - 1) > 1e-3: c += f",atempo={s['rate']:.5f}"
         fc.append(c + f",volume={0.55 if with_music else 2.2},apad,atrim=0:{s['dur']:.4f}[a{j}]"); ch.append(f'[a{j}]')
     fc.append(f"{''.join(ch)}concat=n={len(ch)}:v=0:a=1,acompressor=threshold=0.2:ratio=3:attack=5:release=120[court]"); k = 1; vl = []
     for key, t0 in VO_AT:

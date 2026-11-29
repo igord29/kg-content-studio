@@ -1,25 +1,25 @@
 # Short 15: "Follow the lime line" post copy
 
 **Video:** `UnitedSets-Short-15-lime-line.mp4` (9:16, 48 s). Rally #37: black (near) is a new player for the page. The serve was added back in from the full recording.
-**Thumbnails:** `thumbnails/short15_thumb_A_every-step.jpg` (YouTube and TikTok cover), `thumbnails/short15_thumb_B_to-the-fence.jpg` (Instagram and Facebook cover)
+**Thumbnails:** `thumbnails/short15_thumb_A_every-step.jpg` (YouTube and TikTok cover), `thumbnails/short15_thumb_B_to-the-curtain.jpg` (Instagram and Facebook cover)
 
 **What happens** (player tracking, corrected for the camera's panning):
 1. Black serves, and a glowing lime trail follows black's feet the whole point.
 2. Black lunges low to the left.
 3. Black dives to the right.
-4. Black sprints all the way left to the back fence and still gets it back.
+4. Black sprints all the way left to the back curtain and still gets it back.
 5. Slow motion of the dive and the fence sprint.
 
 The tip on the end card is to get back to the middle after every ball. We don't claim who won the point.
 
 ## Title (pick one)
 1. Follow the Lime Line 👀 Every Step Tracked 🎾
-2. Left. Right. All the Way to the FENCE 😳🎾
+2. Left. Right. All the Way to the CURTAIN 😳🎾
 3. This Is What Real Defense Looks Like 🎾🔥
 
 ## Description
 We tracked every step of this point 👀🎾
-Low to the left… dive to the right… then all the way back to the FENCE, and it still comes back 😳
+Low to the left… dive to the right… then all the way back to the CURTAIN, and it still comes back 😳
 
 Coach tip: after every ball, get back to the middle.
 Would YOU have kept chasing? 👇
@@ -32,7 +32,7 @@ Would YOU have kept chasing? 👇
 It starts out normal: serve, rally, back and forth from the baseline. Then it gets crazy 🔥
 1️⃣ Black gets pulled low to the LEFT and stays down to dig it out.
 2️⃣ The next ball goes to the RIGHT, and black dives for it.
-3️⃣ Then the ball goes all the way back LEFT, and black sprints to the back fence… and still gets it back 😳
+3️⃣ Then the ball goes all the way back LEFT, and black sprints to the back curtain… and still gets it back 😳
 
 Watch the slow motion and look at the shape of that path.
 

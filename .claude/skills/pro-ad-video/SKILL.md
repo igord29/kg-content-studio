@@ -107,6 +107,7 @@ Reference build: `tools/ad-builder/build_ad.py`. Quality gate: `tools/video-qc/q
 
 **Brand**
 - Logo badge (cut out from the white background) top-left on every shot, plus a short label ("OAK LANE · THANKSGIVING").
+- **Logo source:** the UnitedSets shield is `https://www.unitedsets.com/images/logo1.webp` (RGB on white). Cut it out by filling the outer contours of the non-white pixels; a plain flood fill leaks into the white gap between the rings. **Never use `assets/story/logo.png`**: that is another client's "CLC" badge. Check the logo in a rendered frame before QC.
 - End card ≥ 2.5 s: big logo, the CTA date line in lime, two fact lines, and a "LINK IN BIO" pill. A 16:9 end card also gets a QR code once the entry URL is known.
 
 **Sound**

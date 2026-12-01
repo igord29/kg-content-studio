@@ -183,6 +183,7 @@ Reference build: `tools/ad-builder/build_ad.py`. Quality gate: `tools/video-qc/q
   - Rally Shorts get **no end card**. Put the comment prompt on screen during the last shot, and end on action so the last frame cuts straight back into the first. Aim for 12–16 s.
   - Open with a **promise** on frame 1 that the last frame pays off ("WAIT FOR THE LAST SHOT"), then a payoff pop at the end ("LAST SHOT!").
   - Montage swings get 2 beats each (1.25 s at 96 BPM), with the hit in the middle, plus a whoosh on each cut. Use a riser into the final slow-mo and a sub drop on its contact.
+- **Show the match, not just one player** (Short 20 v1, Dec 1). A tight box on one player plus a montage of their swings "just looks like a player hitting the ball." The client wants to see the back-and-forth: "show the full rally with the other player… expand the screen so it looks like an actual match." For a rally Short, use a **wide match window**: about 2240×1440 of the 2560×1440 source, shown at 1080×694 in the middle of the 9:16 frame. Pan it on the midpoint of both players, with the headline and tags above it, pops just below, and captions under those. Play the whole rally in one shot, speed-ramped no more than about 1.15× so hits land on beats. Use the tight box only for slow-mo moments.
 - **Thumbnails:** the system PIL in `python3` is broken here, so run thumbnail scripts with `python3.13`. Fetch Anton from the google/fonts GitHub repo.
 
 ## 5. Thumbnails: the house standard (client-approved, Nov 2026)

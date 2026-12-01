@@ -1,15 +1,18 @@
-"""Short 19 "Watch the lunge": white shirt (S28a raw recording, June 28; new player). 96 BPM grid, no-music master, voice-overs.
+"""Short 19 v2 "Wait for the last shot": white shirt (S28a raw recording, June 28; new player). 96 BPM grid, no-music master, voice-overs.
+Re-cut after client feedback ("boring... him walking doesn't keep a viewer engaged... make them watch again"): 13.75 s, no dead time, no end card,
+built to loop. Hook promise on frame 1 ("WAIT FOR THE LAST SHOT"), paid off by the slowed stretch on the last frame, which cuts straight back
+into the opening lunge.
 Source m19/src19.mp4 = reel S28a 95.1-112.1 (0-17 s) + 271.9-308.9 (17-54 s): src = reel - 95.1 (first part) / reel - 254.9 (second).
-Part 1: quick cuts of verified swings (reel 102.65, 105.53, 295.71) + the big lunge (reel 292.68, slowed in place).
-Part 2: THE FULL POINT reel 272.03-287.35 in one continuous shot (his hits 274.03, 277.07 on the run, 280.48 stretch; speed-ramped
-onto beats); the rally ends on camera and he walks off (~286.3). No footage repeats; recording cuts 95.1, 112.4, 271.9, 290.7 never crossed.
-Corner logo: US/logo.png = https://www.unitedsets.com/images/logo1.webp with the white background cut out (alpha from the filled outer contour).
-usage: python3.13 m19/build19.py   (from scratchpad/hl)"""
+0-2.5 s: the lunge, cut in mid-sprint (reel 292.68, slowed in place). 2.5-6.25 s: three verified swings, 2 beats each (reel 102.65, 105.53, 295.71).
+6.25-13.75 s: THE RALLY reel 273.4-281.1 in one continuous shot (cut in as he runs to his first ball; his hits 274.03, 277.07 on the run,
+280.48 stretch; speed-ramped onto beats; ends on the stretch follow-through, before he walks off). No footage repeats.
+Corner logo: US/logo.png = https://www.unitedsets.com/images/logo1.webp with the white background cut out.
+usage: python3.13 m19/build19v2.py  (copied here as build_short19_96bpm.py; v1 31 s cut is in git history)   (from scratchpad/hl)"""
 import cv2, json, math, os, re, subprocess, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 FPS, OW, OH = 30, 1080, 1920
 FONTS = '/home/user/kg-content-studio/assets/story/fonts'; US = '/tmp/claude-0/-home-user-kg-content-studio/a80d6f28-a584-5a33-8c8f-b33e0110540d/scratchpad/us'
-SRC = 'm19/src19.mp4'; WD = 'm19/build'; os.makedirs(WD, exist_ok=True); os.makedirs('m19/out', exist_ok=True)
+SRC = 'm19/src19.mp4'; WD = 'm19/build2'; os.makedirs(WD, exist_ok=True); os.makedirs('m19/out', exist_ok=True)
 SFX = f'{US}/sfx'; RX = 'm19/sfx'
 cap = cv2.VideoCapture(SRC); SW, SH = int(cap.get(3)), int(cap.get(4)); NF = int(cap.get(7))
 # ---- timeline (all lengths are whole beats) ---------------------------------------------------------
@@ -17,22 +20,22 @@ BPM = 96; B = 60 / BPM                      # 96 BPM = 0.625 s per beat (hip-hop
 # Part 1: montage of his other points (jump cuts OK). Part 2: the full final point in ONE continuous shot, serve -> dive -> recovery
 # (client: "jump cuts during the beginning, full dive at the end, without reusing the same video"). Part 2 is speed-ramped
 # between contacts (0.93-1.06x) so every hit still lands on a beat; the dive itself slows to 0.5x in place - no footage repeats.
-SEG = [(6.30, 8.80, 1.0, 'M'), (9.805, 11.68, 1.0, 'M'), (36.53, 37.78, 1.0, 'D'), (37.78, 38.405, 0.5, 'Dslow'), (38.405, 39.03, 1.0, 'D'),
-       (39.56, 42.06, 1.0, 'M'),
-       (17.13, 19.13, 2.00 / (3 * B), 'P'), (19.13, 22.17, 3.04 / (5 * B), 'P'), (22.17, 25.58, 3.41 / (5 * B), 'P'),
-       (25.58, 26.205, 0.5, 'Dslow'), (26.205, 32.455, 1.0, 'P'), (32.455, 32.955, 0.1, 'END')]
+SEG = [(37.155, 37.78, 1.0, 'D'), (37.78, 38.405, 0.5, 'Dslow'), (38.405, 39.03, 1.0, 'D'),
+       (6.925, 8.175, 1.0, 'M'), (9.805, 11.055, 1.0, 'M'), (40.185, 41.435, 1.0, 'M'),
+       (18.505, 19.13, 1.0, 'P'), (19.13, 22.17, 3.04 / (4 * B), 'P'), (22.17, 25.58, 3.41 / (5 * B), 'P'),
+       (25.58, 26.205, 0.5, 'Dslow')]
 L = []; t = 0
 for a, b, r, k in SEG:
     d = (b - a) / r; L.append(dict(s0=a, rate=r, t0=t, dur=d, k=k)); t += d
-TOTAL = t; T_END = L[-1]['t0']
+TOTAL = t; T_END = TOTAL
 for s in L: assert abs(s['t0'] / B - round(s['t0'] / B)) < 1e-4, ('cut off-beat', s)
-CONTACT_SRC = [7.55, 10.43, 37.78, 40.81, 19.13, 22.17, 25.58]
+CONTACT_SRC = [37.78, 7.55, 10.43, 40.81, 19.13, 22.17, 25.58]
 def v_of(src):
     for s in L:
         if s['s0'] - 1e-6 <= src <= s['s0'] + s['dur'] * s['rate'] + 1e-6: return s['t0'] + (src - s['s0']) / s['rate']
 CONTACTS = [v_of(c) for c in CONTACT_SRC]
 for c in CONTACTS: assert abs(c / B - round(c / B)) < 1e-4, ('contact off-beat', c)
-POPS = {CONTACTS[2]: 'LUNGE!', CONTACTS[5]: 'ON THE RUN!'}
+POPS = {CONTACTS[0]: 'LUNGE!', CONTACTS[5]: 'ON THE RUN!', CONTACTS[6]: 'LAST SHOT!'}
 T_FULL = next(x['t0'] for x in L if x['k'] == 'P')
 def seg_at(t): return next((s for s in L if s['t0'] <= t < s['t0'] + s['dur']), L[-1])
 # ---- player track (largest person) -> smoothed box centre -------------------------------------------
@@ -96,12 +99,12 @@ ff.stdin.close(); ff.wait()
 VO = {f[:-4]: float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'm19/vo/{f}'], capture_output=True, text=True).stdout)
       for f in os.listdir('m19/vo') if f.endswith('.wav')}
 WORDS = json.load(open('m19/vo/words.json'))
-TXT = {'j0': "Okay, white shirt. Your turn.", 'b1': "Big swing!", 'b2': "Ohh, the lunge!", 'b4': "Now watch the whole point.",
+TXT = {'jh': "Wait for the last shot!", 'br': "Now the rally!", 'j0': "Okay, white shirt. Your turn.", 'b1': "Big swing!", 'b2': "Ohh, the lunge!", 'b4': "Now watch the whole point.",
        'j3': "On the run!", 'b3': "Still gets there!", 'b5': "And that's the point.", 'b6': "Rate the moves, one to ten.", 'j7': "Comment below!"}
-VO_AT = [('j0', 0.1), ('b1', v_of(10.43) + 0.15), ('b2', v_of(37.78) + 0.05), ('b4', T_FULL + 0.25), ('j3', v_of(22.17) + 0.1),
-         ('b3', v_of(25.58) + 0.1), ('b5', v_of(31.4)), ('b6', T_END + 0.2), ('j7', T_END + 2.6)]
+VO_AT = [('jh', 0.1), ('b2', 1.6), ('b1', v_of(10.43) + 0.1), ('br', T_FULL + 0.05), ('j3', v_of(22.17) + 0.1),
+         ('b3', v_of(25.58) + 0.025)]
 for (a, ta), (b, tb) in zip(VO_AT, VO_AT[1:]): assert ta + VO[a] <= tb + 0.2, (a, b)
-assert VO_AT[-1][1] + VO['j7'] <= TOTAL + 0.02
+assert VO_AT[-1][1] + VO[VO_AT[-1][0]] <= TOTAL + 0.02, 'last line runs past the end'
 def ts(x): x = max(0, x); return f"{int(x // 3600)}:{int(x % 3600 // 60):02d}:{x % 60:05.2f}"
 LIMEa, WHITE, CORAL = '&H3CF0D4&', '&HFFFFFF&', '&H597AFF&'; WHO = {'b': ('BRIAN', LIMEa), 'j': ('JESSICA', CORAL)}
 ev = []
@@ -124,13 +127,13 @@ for n, (k, t0) in enumerate(VO_AT):
             w0 = c0 if wi == 0 else a; w1 = chn[wi + 1][0] if wi + 1 < len(chn) else c1
             parts = [f"{{\\1c{col}\\fscx112\\fscy112}}{x.upper()}{{\\1c{WHITE}\\fscx100\\fscy100}}" if j == wi else x.upper() for j, (_, _, x) in enumerate(chn)]
             ev.append(f"Dialogue: 2,{ts(w0)},{ts(w1)},Word,,0,0,0,,{{\\an5\\pos({OW//2},{y})\\fs92}}{' '.join(parts)}")
-def slam(t0, t1, txt, y, fs, fo=60): ev.append(f"Dialogue: 1,{ts(t0)},{ts(t1)},Slam,,0,0,0,,{{\\an5\\pos({OW//2},{y})\\fs{fs}\\fscx150\\fscy150\\t(0,110,\\fscx100\\fscy100)\\fad(10,{fo})}}{txt}")
-slam(0.0, 1.75, f"WATCH THE {{\\1c{LIMEa}}}LUNGE", 345, 92)
-for c, w in POPS.items(): slam(c - B / 2, c + 0.75, f"{{\\1c{LIMEa}}}{w}", 440, 118, 120)         # pops on the 'and'
-ev.append(f"Dialogue: 2,{ts(1.75)},{ts(T_FULL)},Tag,,0,0,0,,{{\\an5\\pos({OW//2},312)\\fs46\\fad(120,80)}} WHITE SHIRT · HIGHLIGHTS ")
-ev.append(f"Dialogue: 2,{ts(T_FULL)},{ts(T_END)},Tag,,0,0,0,,{{\\an5\\pos({OW//2},312)\\fs46\\fad(120,80)}} THE FULL POINT ")
-slam(T_END + 0.0, TOTAL, "RATE THE MOVES", 600, 104, 0); slam(T_END + B, TOTAL, f"{{\\1c{LIMEa}}}1–10", 760, 190, 0)
-ev.append(f"Dialogue: 2,{ts(T_END + 1.0)},{ts(TOTAL)},Pill,,0,0,0,,{{\\an5\\pos({OW//2},930)\\fs44\\fad(100,0)}} COMMENT BELOW · @UNITEDSETS ")
+def slam(t0, t1, txt, y, fs, fo=60, fi=10): ev.append(f"Dialogue: 1,{ts(t0)},{ts(t1)},Slam,,0,0,0,,{{\\an5\\pos({OW//2},{y})\\fs{fs}\\fscx150\\fscy150\\t(0,110,\\fscx100\\fscy100)\\fad({fi},{fo})}}{txt}")
+T_M = L[3]['t0']; T_LAST = CONTACTS[6]
+slam(0.0, T_M, "WAIT FOR THE", 352, 80, 0, 0); slam(0.0, T_M, f"{{\\1c{LIMEa}}}LAST SHOT", 457, 118, 0, 0)   # frame-1 hook, paid off at the end
+for c, w in POPS.items(): slam(c - B / 2, c + 0.75, f"{{\\1c{LIMEa}}}{w}", 640, 118, 120)         # pops on the 'and'
+ev.append(f"Dialogue: 2,{ts(T_M)},{ts(T_FULL)},Tag,,0,0,0,,{{\\an5\\pos({OW//2},312)\\fs46\\fad(120,80)}} WHITE SHIRT · HIGHLIGHTS ")
+ev.append(f"Dialogue: 2,{ts(T_FULL)},{ts(T_LAST)},Tag,,0,0,0,,{{\\an5\\pos({OW//2},312)\\fs46\\fad(120,80)}} THE RALLY ")
+ev.append(f"Dialogue: 2,{ts(T_LAST)},{ts(TOTAL)},Pill,,0,0,0,,{{\\an5\\pos({OW//2},312)\\fs46\\fad(80,0)}} RATE IT 1–10 · COMMENT BELOW ")
 ass = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {OW}
@@ -162,7 +165,8 @@ def mix(with_music, out):
     for key, t0 in VO_AT:
         ins += ['-i', f'm19/vo/{key}.wav']; fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.8,adelay={int(t0*1000)}|{int(t0*1000)}[v{k}]"); vl.append(f'[v{k}]'); k += 1
     fc.append(f"{''.join(vl)}amix=inputs={len(vl)}:normalize=0,apad=whole_dur={TOTAL:.3f},asplit=3[vo][key][key2]")
-    fx = [(f'{SFX}/pop.wav', c - B / 2, 0.45) for c in POPS] + [(f'{SFX}/pop.wav', T_END, 0.5), (f'{SFX}/pop.wav', T_END + B, 0.5)]
+    fx = [(f'{SFX}/pop.wav', c - B / 2, 0.45) for c in POPS] + [(f'{SFX}/whoosh.wav', L[j]['t0'] - 0.08, 0.5) for j in (3, 4, 5, 6)]
+    fx += [(f'{RX}/subdrop.wav', CONTACTS[0], 0.55), (f'{RX}/riser.wav', T_LAST - 1.6, 0.35), (f'{RX}/subdrop.wav', T_LAST, 0.6)]
     fl = []
     for name, t0, g in fx:
         ins += ['-i', name]; fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume={g},adelay={int(t0*1000)}|{int(t0*1000)}[f{k}]"); fl.append(f'[f{k}]'); k += 1
@@ -179,15 +183,16 @@ def mix(with_music, out):
     m = subprocess.run(['ffmpeg', '-nostdin', '-hide_banner', '-i', raw, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
     m = json.loads(m[m.rindex('{'):m.rindex('}') + 1])
     subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', raw, '-af', f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,alimiter=limit=0.7:level=false", '-ar', '48000', out], check=True)
+# no end card (end_card = [TOTAL, TOTAL]): the last frame loops straight into the first
 for tag, wm in (('no-music', False),):                   # client: no-music master only; add a 96 BPM song in-app
     MIX = f'{WD}/mix_{tag}.wav'; mix(wm, MIX)
-    OUT = f'm19/out/UnitedSets-Short-19-watch-the-lunge.mp4'
+    OUT = f'm19/out/UnitedSets-Short-19-wait-for-the-last-shot.mp4'
     subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', VID, '-i', MIX, '-vf', f"subtitles={WD}/text.ass:fontsdir={FONTS}", '-map', '0:v', '-map', '1:a',
                     '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', f'{TOTAL:.3f}', OUT], check=True)
     json.dump({'video': OUT, 'aspect': '9:16', 'width': OW, 'height': OH, 'fps': FPS, 'duration': TOTAL, 'target_duration': [12, 60],
-               'shots': [{'t0': round(s['t0'], 3), 'd': round(s['dur'], 3), 'kind': 'clip', 'trans': 'flash' if s['k'] == 'Dslow' else 'whip' if s['k'] == 'B' else 'cut'} for s in L[:-1]] + [{'t0': T_END, 'd': L[-1]['dur'], 'kind': 'card', 'trans': 'pop'}],
+               'shots': [{'t0': round(s['t0'], 3), 'd': round(s['dur'], 3), 'kind': 'clip', 'trans': 'flash' if s['k'] == 'Dslow' else 'whip' if s['k'] == 'M' else 'cut'} for s in L],
                'vo': [{'line': j + 1, 'at': round(t0, 3), 'dur': VO[key], 'file': os.path.abspath(f'm19/vo/{key}.wav')} for j, (key, t0) in enumerate(VO_AT)],
-               'end_card': [T_END, TOTAL], 'ass': os.path.abspath(f'{WD}/text.ass'), 'safe_zone': {'top': 280, 'bottom': 1500, 'side': 60}, 'logo_until': TOTAL, 'surface': 'hard'},
+               'end_card': [TOTAL, TOTAL], 'ass': os.path.abspath(f'{WD}/text.ass'), 'safe_zone': {'top': 280, 'bottom': 1500, 'side': 60}, 'logo_until': TOTAL, 'surface': 'hard'},
               open(OUT.replace('.mp4', '.qc.json'), 'w'), indent=1)
     print('wrote', OUT, round(TOTAL, 2))
 print('contacts (video s)', CONTACTS)

@@ -178,6 +178,11 @@ Reference build: `tools/ad-builder/build_ad.py`. Quality gate: `tools/video-qc/q
   - Measure the generated track's real tempo and phase. Music models drift: it came back at 128 BPM, so time-stretch it with `atempo`. Some sections put the kick on the off-beat, so use a window where the kick stays on the grid, and check it.
   - Always deliver a with-music master (an original track, safe on YouTube) and a no-music master for in-app trending sounds.
 - **Countdown and "this point lasts N seconds" graphics** pulled attention away from the play. The client asked for gameplay first.
+- **Dead time kills replays** (Short 19 v1, Dec 1). A 31 s cut that played "the full point" through 6 s of the player walking off, then a 5 s slowed end card, was called "boring… him walking doesn't keep a viewer engaged; we want the viewer to watch the video again." Rules that come from this:
+  - "Full point" means the **live rally only**: cut in as the player moves to the first ball, and end on the last swing's follow-through. Never include walking, ball pickup or the walk-off.
+  - Rally Shorts get **no end card**. Put the comment prompt on screen during the last shot, and end on action so the last frame cuts straight back into the first. Aim for 12–16 s.
+  - Open with a **promise** on frame 1 that the last frame pays off ("WAIT FOR THE LAST SHOT"), then a payoff pop at the end ("LAST SHOT!").
+  - Montage swings get 2 beats each (1.25 s at 96 BPM), with the hit in the middle, plus a whoosh on each cut. Use a riser into the final slow-mo and a sub drop on its contact.
 - **Thumbnails:** the system PIL in `python3` is broken here, so run thumbnail scripts with `python3.13`. Fetch Anton from the google/fonts GitHub repo.
 
 ## 5. Thumbnails: the house standard (client-approved, Nov 2026)

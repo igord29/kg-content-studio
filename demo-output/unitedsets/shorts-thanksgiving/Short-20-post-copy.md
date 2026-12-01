@@ -6,7 +6,7 @@
 ## How it's cut (v2, after "it just shows one player hitting the ball")
 - **The whole rally in one continuous shot, in a wide match view.** The window shows almost the full court, so you see both players and every exchange, back and forth, like watching the match.
 - **0:00, the hook:** "THIS RALLY WON'T END" is on screen from the first frame, as the rally is already under way.
-- **0:00–0:33:** black shirt runs down ball after ball ("ON THE RUN!", "Big swing!", "LUNGE!", "Again!", "STILL GOING!"), and the other player keeps sending them back. Play runs at 1.0–1.1× speed with no cuts.
+- **0:00–0:33:** black shirt runs down ball after ball ("ON THE RUN!", "Big swing!", "LUNGE!", "WIDE!", "STILL GOING!"), and the other player keeps sending them back. Play runs at 1.0–1.1× speed with no cuts.
 - **The last ball** is slowed down ("LAST BALL…"). The video then holds about 3 seconds and pushes in on the far baseline, where the other player reaches for it and doesn't play it.
 - **It ends on "IN OR OUT?"** The ball lands deep, and the camera doesn't show clearly whether it's in, so we ask the viewers instead of claiming. No end card.
 - The video doesn't count shots or seconds.
@@ -47,7 +47,8 @@ In or out? 👇 Call it before you read the replies.
 
 ## Edit notes (internal)
 - v2 plays reel S21b 153.9–191.0 in one continuous shot. Black shirt's hits (154.50, 157.87, 160.97, 162.83, 169.23, 172.31, 175.76, 179.14, 184.68, 187.87) were checked frame by frame and land on beats through small speed changes (0.99–1.14×). The recording cut at 151.7 is never crossed.
-- v1 (14 s) was a tight box on black shirt with a montage. The client couldn't see the other player or the back-and-forth, so v2 shows the whole rally wide (2240 of 2560 px) and pans to keep both players in frame. Around 165–168 and 180–184 black shirt runs off the left edge of the original recording. That's left in, because the rally is still live and the other player is in view.
+- v1 (14 s) was a tight box on black shirt with a montage. The client couldn't see the other player or the back-and-forth, so v2 shows the whole rally wide (1800 of 2560 px, shown 1080×864) and pans to keep both players in frame. Around 165–168 and 180–184 black shirt runs off the left edge of the original recording. That's left in, because the rally is still live and the other player is in view.
 - After the last ball (187.87) there's no racket sound until the next point at 202, and the other player walks off. The bounce isn't clear on camera, so the copy never says in, out or who won.
-- New lines: "This rally will not end!", "Again!", "Last ball…" (Jessica); "Still going!", "In or out? Comment below!" (Brian). Reused: "Big swing!".
+- Lines: "This rally will not end!", "On the run!", "Off the screen… still running!" (black shirt runs off the edge of the original recording there), "Again!", "Wide one… and gets it!", "Last ball…" (Jessica); "Big swing!", "Ohh, the lunge!", "Still going!", "Back in it!", "In or out? Comment below!" (Brian).
+- Thumbnails come from the wide view too. A rings the ball in flight with the other player at the far baseline; B shows black shirt on the run.
 - Blue shirt (Short 17) is in the same recording at 135–151 and 220+. This Short uses none of that footage.

@@ -1,10 +1,11 @@
 """Short 20 v2 "This rally won't end": blond boy in the black shirt (S21b raw recording, June 21; new player). 96 BPM grid, no-music master.
 Client on v1: "I couldn't see anything... it just showed that one player hitting the ball. Show the full rally with the other player,
-expand the screen so it looks like an actual match." So v2 is ONE continuous shot of the whole rally (reel 153.9-191.0) in a WIDE match
+expand the screen so it looks like an actual match." So v2 is ONE continuous shot of the whole rally (reel 153.9-182.3) in a WIDE match
 window (1800x1440 of the 2560x1440 source -> 1080x864), panned to keep both players in frame. No montage. Speed-ramped 0.99-1.14x
-between his hits so each one lands on a beat. Last ball slowed; ~3 s hold pushing in on the far baseline; ends on "IN OR OUT?".
+between his hits so each one lands on a beat. Client (Dec 1): his forehand at 179.14 goes INTO THE NET (tape ~179.65) and the
+point ends there, so v2 stops there: the last ball is slowed with a push-in on the net, ~2 s after, then "RATE IT 1-10".
 Source m20/src20.mp4 = reel S21b 130-220 (src = reel - 130). Recording cut at 151.7 never crossed.
-His verified hits: 154.50, 157.87, 160.97, 162.83, 169.23, 172.31, 175.76, 179.14, 184.68, 187.87 (last ball; not played back).
+His verified hits: 154.50, 157.87, 160.97, 162.83, 169.23, 172.31, 175.76, 179.14 (into the net). 184.68 / 187.87 are after the point.
 usage: python3.13 m20/build20w.py   (from scratchpad/hl; copied here as build_short20_96bpm.py, v1 box cut is in git history)"""
 import cv2, json, math, os, re, subprocess, numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -18,10 +19,11 @@ BPM = 96; B = 60 / BPM                      # 96 BPM = 0.625 s per beat (hip-hop
 # Part 1: montage of his other points (jump cuts OK). Part 2: the full final point in ONE continuous shot, serve -> dive -> recovery
 # (client: "jump cuts during the beginning, full dive at the end, without reusing the same video"). Part 2 is speed-ramped
 # between contacts (0.93-1.06x) so every hit still lands on a beat; the dive itself slows to 0.5x in place - no footage repeats.
-HIT = [154.50, 157.87, 160.97, 162.83, 169.23, 172.31, 175.76, 179.14, 184.68, 187.87]
-NB = [5, 5, 3, 9, 5, 5, 5, 8, 5]                                              # beats between his hits (rates 0.99-1.14)
+HIT = [154.50, 157.87, 160.97, 162.83, 169.23, 172.31, 175.76, 179.14]     # 179.14 goes into the net (tape ~179.65)
+NB = [5, 5, 3, 9, 5, 5, 5]                                              # beats between his hits (rates 0.99-1.14)
 SEG = [(153.875 - O, 154.50 - O, 1.0, 'P')] + [(a - O, b - O, (b - a) / (n * B), 'P') for a, b, n in zip(HIT, HIT[1:], NB)]
-SEG += [(187.87 - O, 188.495 - O, 0.5, 'Dslow'), (188.495 - O, 190.995 - O, 1.0, 'T')]
+NET = 179.65                                                                 # his last ball hits the tape and drops on his side: point over
+SEG += [(179.14 - O, 180.39 - O, 0.5, 'Dslow'), (180.39 - O, 182.265 - O, 1.0, 'T')]   # slow into the net, then ~2 s after
 L = []; t = 0
 for a, b, r, k in SEG:
     d = (b - a) / r; L.append(dict(s0=a, rate=r, t0=t, dur=d, k=k)); t += d
@@ -33,7 +35,7 @@ def v_of(src):
         if s['s0'] - 1e-6 <= src <= s['s0'] + s['dur'] * s['rate'] + 1e-6: return s['t0'] + (src - s['s0']) / s['rate']
 CONTACTS = [v_of(c) for c in CONTACT_SRC]
 for c in CONTACTS: assert abs(c / B - round(c / B)) < 1e-4, ('contact off-beat', c)
-POPS = {CONTACTS[1]: 'ON THE RUN!', CONTACTS[4]: 'LUNGE!', CONTACTS[6]: 'WIDE!', CONTACTS[7]: 'STILL GOING!', CONTACTS[9]: 'LAST BALL…'}
+POPS = {CONTACTS[1]: 'ON THE RUN!', CONTACTS[4]: 'LUNGE!', CONTACTS[6]: 'WIDE!'}
 T_FULL = next(x['t0'] for x in L if x['k'] == 'P')
 def seg_at(t): return next((s for s in L if s['t0'] <= t < s['t0'] + s['dur']), L[-1])
 # ---- player track (largest person) -> smoothed box centre -------------------------------------------
@@ -87,9 +89,9 @@ def render(t):
     img = soften(at(st) if S['rate'] < 1 else frame(round(st * FPS)))
     cx = centre(st) * SW; cy = SH / 2; z = 1 + (punch(t) - 1) * 0.6
     if S['k'] == 'Dslow': z *= 1.05
-    if S['k'] == 'T':                                   # after the last ball: push in on the far baseline where it lands
-        k = ease((st - (188.5 - O)) / 0.8); fx_ = sm(FX, st) or 0.55; fy_ = sm(FY, st) or 0.17
-        z = 1.05 * (1 - k) + 1.6 * k; cx = cx * (1 - k) + fx_ * SW * k; cy = cy * (1 - k) + (fy_ + 0.14) * SH * k
+    if st > 179.3 - O:                                  # his last ball: push in on the net where it hits the tape (net centre ~x 0.52, y 0.27)
+        k = ease((st - (179.3 - O)) / 0.6)
+        z = z * (1 - k) + 1.8 * k; cx = cx * (1 - k) + 0.52 * SW * k; cy = cy * (1 - k) + 0.30 * SH * k
     cw, ch = CW0 / z, CH0 / z
     x0 = int(min(max(cx - cw / 2, 0), SW - cw)); y0 = int(min(max(cy - ch / 2, 0), SH - ch))
     crop = img[y0:y0 + int(ch), x0:x0 + int(cw)]; win = cv2.resize(crop, (WW, WH), interpolation=cv2.INTER_AREA)
@@ -117,11 +119,10 @@ ff.stdin.close(); ff.wait()
 VO = {f[:-4]: float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'm20/vo/{f}'], capture_output=True, text=True).stdout)
       for f in os.listdir('m20/vo') if f.endswith('.wav')}
 WORDS = json.load(open('m20/vo/words.json'))
-TXT = {'jh': "This rally will not end!", 'ja': "Again!", 'bs': "Still going!", 'jl': "Last ball…", 'bq': "In or out? Comment below!", 'jw': "Wide one… and gets it!", 'jo': "Off the screen… still running!", 'bk': "Back in it!", 'b1': "Big swing!", 'b2': "Ohh, the lunge!", 'b4': "Now watch the whole point.",
+TXT = {'jh': "This rally will not end!", 'ja': "Again!", 'bs': "Still going!", 'jl': "Last ball…", 'bq': "In or out? Comment below!", 'jw': "Wide one… and gets it!", 'jo': "Off the screen… still running!", 'bk': "Back in it!", 'bn': "Ohh… into the net!", 'jr': "Rate that rally!", 'b1': "Big swing!", 'b2': "Ohh, the lunge!", 'b4': "Now watch the whole point.",
        'j3': "On the run!", 'b3': "Still gets there!", 'b5': "And that's the point.", 'b6': "Rate the moves, one to ten.", 'j7': "Comment below!"}
 VO_AT = [('jh', 0.1), ('j3', CONTACTS[1] + 0.1), ('b1', CONTACTS[2] + 0.1), ('jo', v_of(165.2 - O)), ('b2', CONTACTS[4] + 0.1), ('ja', CONTACTS[5] + 0.15),
-         ('jw', CONTACTS[6] + 0.1), ('bs', CONTACTS[7] + 0.05), ('bk', CONTACTS[8] + 0.1), ('jl', CONTACTS[9] + 0.1),
-         ('bq', TOTAL - VO['bq'] - 0.1)]
+         ('jw', CONTACTS[6] + 0.1), ('bn', v_of(NET - O) + 0.05), ('jr', TOTAL - VO['jr'] - 0.06)]
 for (a, ta), (b, tb) in zip(VO_AT, VO_AT[1:]): assert ta + VO[a] <= tb + 0.2, (a, b)
 assert VO_AT[-1][1] + VO[VO_AT[-1][0]] <= TOTAL + 0.02, 'last line runs past the end'
 def ts(x): x = max(0, x); return f"{int(x // 3600)}:{int(x % 3600 // 60):02d}:{x % 60:05.2f}"
@@ -147,12 +148,13 @@ for n, (k, t0) in enumerate(VO_AT):
             parts = [f"{{\\1c{col}\\fscx112\\fscy112}}{x.upper()}{{\\1c{WHITE}\\fscx100\\fscy100}}" if j == wi else x.upper() for j, (_, _, x) in enumerate(chn)]
             ev.append(f"Dialogue: 2,{ts(w0)},{ts(w1)},Word,,0,0,0,,{{\\an5\\pos({OW//2},{y})\\fs92}}{' '.join(parts)}")
 def slam(t0, t1, txt, y, fs, fo=60, fi=10): ev.append(f"Dialogue: 1,{ts(t0)},{ts(t1)},Slam,,0,0,0,,{{\\an5\\pos({OW//2},{y})\\fs{fs}\\fscx150\\fscy150\\t(0,110,\\fscx100\\fscy100)\\fad({fi},{fo})}}{txt}")
-T_M = 2.5; T_LAST = CONTACTS[9]; T_Q = L[-1]['t0'] + 0.3; PY = 1330
+T_M = 2.5; T_LAST = CONTACTS[7]; T_NET = v_of(NET - O); T_Q = T_NET + 1.5; PY = 1330
 slam(0.0, T_M, f"THIS RALLY {{\\1c{LIMEa}}}WON'T END", 345, 76, 0, 0)                          # frame-1 hook, above the match window   # frame-1 hook, paid off at the end
 for c, w in POPS.items(): slam(c - B / 2, c + 0.75, f"{{\\1c{LIMEa}}}{w}", PY, 100, 120)         # pops on the 'and'
-slam(T_Q, TOTAL, f"IN OR {{\\1c{LIMEa}}}OUT?", PY, 118, 0)                                     # in/out isn't clear on camera: ask
-ev.append(f"Dialogue: 2,{ts(T_M)},{ts(T_LAST)},Tag,,0,0,0,,{{\\an5\\pos({OW//2},345)\\fs46\\fad(120,80)}} BLACK SHIRT · THE FULL RALLY ")
-ev.append(f"Dialogue: 2,{ts(T_LAST)},{ts(TOTAL)},Pill,,0,0,0,,{{\\an5\\pos({OW//2},345)\\fs46\\fad(80,0)}} IN OR OUT? · COMMENT BELOW ")
+slam(T_NET - 0.05, T_Q - 0.05, f"INTO THE {{\\1c{LIMEa}}}NET!", PY, 118, 80)                      # the point ends here
+slam(T_Q, TOTAL, f"RATE IT {{\\1c{LIMEa}}}1–10", PY, 118, 0)
+ev.append(f"Dialogue: 2,{ts(T_M)},{ts(T_Q)},Tag,,0,0,0,,{{\\an5\\pos({OW//2},345)\\fs46\\fad(120,80)}} BLACK SHIRT · THE FULL RALLY ")
+ev.append(f"Dialogue: 2,{ts(T_Q)},{ts(TOTAL)},Pill,,0,0,0,,{{\\an5\\pos({OW//2},345)\\fs46\\fad(80,0)}} RATE THE RALLY 1–10 · COMMENT BELOW ")
 ass = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {OW}
@@ -184,8 +186,8 @@ def mix(with_music, out):
     for key, t0 in VO_AT:
         ins += ['-i', f'm20/vo/{key}.wav']; fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.8,adelay={int(t0*1000)}|{int(t0*1000)}[v{k}]"); vl.append(f'[v{k}]'); k += 1
     fc.append(f"{''.join(vl)}amix=inputs={len(vl)}:normalize=0,apad=whole_dur={TOTAL:.3f},asplit=3[vo][key][key2]")
-    fx = [(f'{SFX}/pop.wav', c - B / 2, 0.45) for c in POPS] + [(f'{SFX}/pop.wav', T_Q, 0.5)] 
-    fx += [(f'{RX}/riser.wav', T_LAST - 1.6, 0.35), (f'{RX}/subdrop.wav', T_LAST, 0.6)]
+    fx = [(f'{SFX}/pop.wav', c - B / 2, 0.45) for c in POPS] + [(f'{SFX}/pop.wav', T_NET - 0.05, 0.5), (f'{SFX}/pop.wav', T_Q, 0.5)] 
+    fx += [(f'{RX}/riser.wav', T_LAST - 1.6, 0.35), (f'{RX}/subdrop.wav', T_NET, 0.6)]
     fl = []
     for name, t0, g in fx:
         ins += ['-i', name]; fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume={g},adelay={int(t0*1000)}|{int(t0*1000)}[f{k}]"); fl.append(f'[f{k}]'); k += 1

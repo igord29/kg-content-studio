@@ -1,11 +1,11 @@
 """Short 19 v2 "Wait for the last shot": white shirt (S28a raw recording, June 28; new player). 96 BPM grid, no-music master, voice-overs.
-Re-cut after client feedback ("boring... him walking doesn't keep a viewer engaged... make them watch again"): 13.75 s, no dead time, no end card,
+Re-cut after client feedback ("boring... him walking doesn't keep a viewer engaged... make them watch again"): 15.6 s, no dead time, no end card,
 built to loop. Hook promise on frame 1 ("WAIT FOR THE LAST SHOT"), paid off by the slowed stretch on the last frame, which cuts straight back
 into the opening lunge.
 Source m19/src19.mp4 = reel S28a 95.1-112.1 (0-17 s) + 271.9-308.9 (17-54 s): src = reel - 95.1 (first part) / reel - 254.9 (second).
 0-2.5 s: the lunge, cut in mid-sprint (reel 292.68, slowed in place). 2.5-6.25 s: three verified swings, 2 beats each (reel 102.65, 105.53, 295.71).
-6.25-13.75 s: THE RALLY reel 273.4-281.1 in one continuous shot (cut in as he runs to his first ball; his hits 274.03, 277.07 on the run,
-280.48 stretch; speed-ramped onto beats; ends on the stretch follow-through, before he walks off). No footage repeats.
+6.25-15.6 s: THE RALLY reel 273.4-281.1 in one continuous shot (cut in as he runs to his first ball; his hits 274.03, 277.07 on the run,
+280.48 stretch; speed-ramped onto beats), then ~2 s more (client) as the box eases left to yellow chasing the deep ball to the back curtain (reel 281.8); ends before anyone walks off. No footage repeats.
 Corner logo: US/logo.png = https://www.unitedsets.com/images/logo1.webp with the white background cut out.
 usage: python3.13 m19/build19v2.py  (copied here as build_short19_96bpm.py; v1 31 s cut is in git history)   (from scratchpad/hl)"""
 import cv2, json, math, os, re, subprocess, numpy as np
@@ -23,7 +23,7 @@ BPM = 96; B = 60 / BPM                      # 96 BPM = 0.625 s per beat (hip-hop
 SEG = [(37.155, 37.78, 1.0, 'D'), (37.78, 38.405, 0.5, 'Dslow'), (38.405, 39.03, 1.0, 'D'),
        (6.925, 8.175, 1.0, 'M'), (9.805, 11.055, 1.0, 'M'), (40.185, 41.435, 1.0, 'M'),
        (18.505, 19.13, 1.0, 'P'), (19.13, 22.17, 3.04 / (4 * B), 'P'), (22.17, 25.58, 3.41 / (5 * B), 'P'),
-       (25.58, 26.205, 0.5, 'Dslow')]
+       (25.58, 26.205, 0.5, 'Dslow'), (26.205, 28.08, 1.0, 'T')]   # client: hold ~2 s after the last shot to see where the ball goes
 L = []; t = 0
 for a, b, r, k in SEG:
     d = (b - a) / r; L.append(dict(s0=a, rate=r, t0=t, dur=d, k=k)); t += d
@@ -70,7 +70,8 @@ LIME = (60, 240, 212)
 def render(t):
     S = seg_at(t); u = t - S['t0']; st = S['s0'] + u * S['rate']
     img = soften(at(st) if S['rate'] < 1 else frame(round(st * FPS)))
-    x, y = px(st); z = punch(t) * (1.06 if S['k'] in ('Dslow', 'END') else 1.0)
+    x, y = px(st); z = punch(t) * (1.06 if S['k'] in ('Dslow', 'END') else 1.0 + 0.06 * (1 - ease(u / 0.5)) if S['k'] == 'T' else 1.0)
+    if st > 25.9: k = ease((st - 25.9) / 0.7); x = x * (1 - k) + min(x, 0.45) * k     # ease left so yellow's scramble at the back curtain is in the box
     ch = int(SH / z); cw = ch
     cx = x * SW; cy = SH / 2 * (1 - (z - 1) * 3) + y * SH * (z - 1) * 3
     x0 = int(min(max(cx - cw / 2, 0), SW - cw)); y0 = int(min(max(cy - ch / 2, 0), SH - ch))
@@ -102,7 +103,7 @@ WORDS = json.load(open('m19/vo/words.json'))
 TXT = {'jh': "Wait for the last shot!", 'br': "Now the rally!", 'j0': "Okay, white shirt. Your turn.", 'b1': "Big swing!", 'b2': "Ohh, the lunge!", 'b4': "Now watch the whole point.",
        'j3': "On the run!", 'b3': "Still gets there!", 'b5': "And that's the point.", 'b6': "Rate the moves, one to ten.", 'j7': "Comment below!"}
 VO_AT = [('jh', 0.1), ('b2', 1.6), ('b1', v_of(10.43) + 0.1), ('br', T_FULL + 0.05), ('j3', v_of(22.17) + 0.1),
-         ('b3', v_of(25.58) + 0.025)]
+         ('b3', v_of(25.58) + 0.025), ('b5', TOTAL - VO['b5'] - 0.05)]
 for (a, ta), (b, tb) in zip(VO_AT, VO_AT[1:]): assert ta + VO[a] <= tb + 0.2, (a, b)
 assert VO_AT[-1][1] + VO[VO_AT[-1][0]] <= TOTAL + 0.02, 'last line runs past the end'
 def ts(x): x = max(0, x); return f"{int(x // 3600)}:{int(x % 3600 // 60):02d}:{x % 60:05.2f}"
@@ -128,9 +129,10 @@ for n, (k, t0) in enumerate(VO_AT):
             parts = [f"{{\\1c{col}\\fscx112\\fscy112}}{x.upper()}{{\\1c{WHITE}\\fscx100\\fscy100}}" if j == wi else x.upper() for j, (_, _, x) in enumerate(chn)]
             ev.append(f"Dialogue: 2,{ts(w0)},{ts(w1)},Word,,0,0,0,,{{\\an5\\pos({OW//2},{y})\\fs92}}{' '.join(parts)}")
 def slam(t0, t1, txt, y, fs, fo=60, fi=10): ev.append(f"Dialogue: 1,{ts(t0)},{ts(t1)},Slam,,0,0,0,,{{\\an5\\pos({OW//2},{y})\\fs{fs}\\fscx150\\fscy150\\t(0,110,\\fscx100\\fscy100)\\fad({fi},{fo})}}{txt}")
-T_M = L[3]['t0']; T_LAST = CONTACTS[6]
+T_M = L[3]['t0']; T_LAST = CONTACTS[6]; T_DEEP = v_of(26.9)
 slam(0.0, T_M, "WAIT FOR THE", 352, 80, 0, 0); slam(0.0, T_M, f"{{\\1c{LIMEa}}}LAST SHOT", 457, 118, 0, 0)   # frame-1 hook, paid off at the end
 for c, w in POPS.items(): slam(c - B / 2, c + 0.75, f"{{\\1c{LIMEa}}}{w}", 640, 118, 120)         # pops on the 'and'
+slam(T_DEEP, T_DEEP + 0.9, f"{{\\1c{LIMEa}}}DEEP!", 640, 118, 120)                                  # yellow chases it to the back curtain
 ev.append(f"Dialogue: 2,{ts(T_M)},{ts(T_FULL)},Tag,,0,0,0,,{{\\an5\\pos({OW//2},312)\\fs46\\fad(120,80)}} WHITE SHIRT · HIGHLIGHTS ")
 ev.append(f"Dialogue: 2,{ts(T_FULL)},{ts(T_LAST)},Tag,,0,0,0,,{{\\an5\\pos({OW//2},312)\\fs46\\fad(120,80)}} THE RALLY ")
 ev.append(f"Dialogue: 2,{ts(T_LAST)},{ts(TOTAL)},Pill,,0,0,0,,{{\\an5\\pos({OW//2},312)\\fs46\\fad(80,0)}} RATE IT 1–10 · COMMENT BELOW ")
@@ -165,7 +167,7 @@ def mix(with_music, out):
     for key, t0 in VO_AT:
         ins += ['-i', f'm19/vo/{key}.wav']; fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.8,adelay={int(t0*1000)}|{int(t0*1000)}[v{k}]"); vl.append(f'[v{k}]'); k += 1
     fc.append(f"{''.join(vl)}amix=inputs={len(vl)}:normalize=0,apad=whole_dur={TOTAL:.3f},asplit=3[vo][key][key2]")
-    fx = [(f'{SFX}/pop.wav', c - B / 2, 0.45) for c in POPS] + [(f'{SFX}/whoosh.wav', L[j]['t0'] - 0.08, 0.5) for j in (3, 4, 5, 6)]
+    fx = [(f'{SFX}/pop.wav', c - B / 2, 0.45) for c in POPS] + [(f'{SFX}/pop.wav', T_DEEP, 0.45)] + [(f'{SFX}/whoosh.wav', L[j]['t0'] - 0.08, 0.5) for j in (3, 4, 5, 6)]
     fx += [(f'{RX}/subdrop.wav', CONTACTS[0], 0.55), (f'{RX}/riser.wav', T_LAST - 1.6, 0.35), (f'{RX}/subdrop.wav', T_LAST, 0.6)]
     fl = []
     for name, t0, g in fx:

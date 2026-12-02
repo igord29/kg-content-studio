@@ -1,10 +1,12 @@
-"""Short 21 "Wait for the lunge": white top / navy skirt (S21a recording, June 21; new player) vs teal. 96 BPM grid, no-music master.
-House format (Short 20 v2): ONE continuous point, serve to finish, in the WIDE match window (1800x1440 -> 1080x864) panned on both players.
-Source reels/S21a_w.mp4 = S21a 55-205 (src = reel - 55). Recording cuts (audio jumps) at 75.0 and 102.5 are never crossed; the jumps at
-61.9 / 90.8 are the AI camera switching angle (audio continuous), so the point 75.03-96.15 is one take.
-Point: teal serves 75.05; white top's verified hits 76.07 (return), 78.68, 82.19, 85.33 (full-stretch lunge, slowed in place), 91.77 (on the
-run); teal's last ball 93.54 is not played back and both players stop, so the point is over there. Where it lands isn't clear on camera,
-so the video says "point over", never who won.
+"""Short 21 v2 "Wait for the lunge": white top / navy skirt (S21a recording, June 21; new player) vs teal. 96 BPM grid, no-music master.
+Client on v1: "after the lunge, where does the ball go? ... it's in the middle of a shot." Frame-by-frame review found v1 ran PAST the point:
+white top never plays teal's return at 87.31 (jogging, hand on hip by 88.2), so the point ends there; 90.64-93.54 is the NEXT point (served
+after the camera re-angle at 90.8), which is the "middle of a shot" the client saw. v1 also framed on the wrong "opponent" (a player on the
+next court), so teal's serve and teal's return were out of frame.
+v2: reel 75.03 (teal serves) -> 89.19 in one take, shown at the FULL camera width (2560x1440 -> 1080x608) so both players are always in
+view; only the lunge zooms in (slow-mo). Teal's return 87.31 lands on a beat; ~1.9 s after it, then out. Where teal's last ball goes isn't
+visible, so "point over", never who won. Recording cuts 75.0 / 102.5 never crossed.
+Her verified hits: 76.07 (return), 78.68, 82.19, 85.33 (full-stretch lunge, gets it back over: ball arcs to teal 85.7-86.4).
 usage: python3.13 m21/build21.py   (from scratchpad/hl)"""
 import cv2, json, math, os, re, subprocess, numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -18,12 +20,12 @@ BPM = 96; B = 60 / BPM                      # 96 BPM = 0.625 s per beat (hip-hop
 # Part 1: montage of his other points (jump cuts OK). Part 2: the full final point in ONE continuous shot, serve -> dive -> recovery
 # (client: "jump cuts during the beginning, full dive at the end, without reusing the same video"). Part 2 is speed-ramped
 # between contacts (0.93-1.06x) so every hit still lands on a beat; the dive itself slows to 0.5x in place - no footage repeats.
-HIT = [76.07, 78.68, 82.19, 85.33, 91.77]                                  # white top's hits (frames + racket sound)
+HIT = [76.07, 78.68, 82.19, 85.33, 87.31]                                  # her four hits + teal's last ball (87.31)
 SEG = [(75.03, 76.07, 1.04 / (2 * B), 'P'), (76.07, 78.68, 2.61 / (4 * B), 'P'), (78.68, 82.19, 3.51 / (6 * B), 'P'),
        (82.19, 85.0175, 2.8275 / (5 * B), 'P'), (85.0175, 85.6425, 0.5, 'Dslow'),          # the lunge, slowed in place
-       (85.6425, 91.77, 6.1275 / (10 * B), 'P'), (91.77, 96.145, 1.0, 'T')]                # teal's last ball 93.54, then both stop
+       (85.6425, 87.31, 1.6675 / (3 * B), 'P'), (87.31, 89.185, 1.0, 'T')]                 # teal plays it back; not returned
 SEG = [(a - O, b - O, r, k) for a, b, r, k in SEG]
-PT = 94.3                                                                    # the point is over (teal's 93.54 ball not played back)
+PT = 87.95                                                                   # both players have stopped: point over
 L = []; t = 0
 for a, b, r, k in SEG:
     d = (b - a) / r; L.append(dict(s0=a, rate=r, t0=t, dur=d, k=k)); t += d
@@ -35,7 +37,7 @@ def v_of(src):
         if s['s0'] - 1e-6 <= src <= s['s0'] + s['dur'] * s['rate'] + 1e-6: return s['t0'] + (src - s['s0']) / s['rate']
 CONTACTS = [v_of(c) for c in CONTACT_SRC]
 for c in CONTACTS: assert abs(c / B - round(c / B)) < 1e-4, ('contact off-beat', c)
-POPS = {CONTACTS[3]: 'LUNGE!', CONTACTS[4]: 'ON THE RUN!'}
+POPS = {CONTACTS[3]: 'LUNGE!'}
 T_FULL = next(x['t0'] for x in L if x['k'] == 'P')
 def seg_at(t): return next((s for s in L if s['t0'] <= t < s['t0'] + s['dur']), L[-1])
 # ---- player track (largest person) -> smoothed box centre -------------------------------------------
@@ -82,13 +84,16 @@ def punch(t):
         if -B / 2 <= d < 0: z = max(z, 1 + 0.09 * ease((d + B / 2) / (B / 2)))        # rises on the 'and'
         elif 0 <= d < 0.45: z = max(z, 1 + 0.09 * (1 - ease(d / 0.45)))          # lands on the beat, settles
     return z
-WY = 400; CW0, CH0 = 1800, 1440; WW = 1080; WH = int(round(WW * CH0 / CW0))          # wide match window, 1080x694
+WY = 500; CW0, CH0 = 2560, 1440; WW = 1080; WH = int(round(WW * CH0 / CW0))          # FULL camera width, 1080x608: both players always in view
 LIME = (60, 240, 212)
 def render(t):
     S = seg_at(t); u = t - S['t0']; st = S['s0'] + u * S['rate']
     img = soften(at(st) if S['rate'] < 1 else frame(round(st * FPS)))
-    cx = centre(st) * SW; cy = SH / 2; z = 1 + (punch(t) - 1) * 0.6
-    if S['k'] == 'Dslow': z *= 1.05
+    cx = SW / 2; cy = SH / 2; z = 1.0
+    kz = ease(1 - abs(st - (85.33 - O)) / 0.75)                    # zoom in on the lunge only, eased in and out
+    if kz > 0:
+        nx = sm(NX, st) or 0.8; ny = sm(NY, st) or 0.7
+        z = 1 + 0.45 * kz; cx = SW / 2 * (1 - kz) + nx * SW * kz; cy = SH / 2 * (1 - kz) + ny * SH * kz
     cw, ch = CW0 / z, CH0 / z
     x0 = int(min(max(cx - cw / 2, 0), SW - cw)); y0 = int(min(max(cy - ch / 2, 0), SH - ch))
     crop = img[y0:y0 + int(ch), x0:x0 + int(cw)]; win = cv2.resize(crop, (WW, WH), interpolation=cv2.INTER_AREA)
@@ -118,8 +123,7 @@ VO = {f[:-4]: float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', '
 WORDS = json.load(open('m21/vo/words.json'))
 TXT = {'jh': "Okay, wait for the lunge!", 'b3': "Still gets there!", 'j3': "On the run!", 'b5': "And that's the point.", 'ja': "Again!", 'bs': "Still going!", 'jl': "Last ball…", 'bq': "In or out? Comment below!", 'jw': "Wide one… and gets it!", 'jo': "Off the screen… still running!", 'bk': "Back in it!", 'bn': "Ohh… into the net!", 'jr': "Rate that rally!", 'b1': "Big swing!", 'b2': "Ohh, the lunge!", 'b4': "Now watch the whole point.",
        'j3': "On the run!", 'b3': "Still gets there!", 'b5': "And that's the point.", 'b6': "Rate the moves, one to ten.", 'j7': "Comment below!"}
-VO_AT = [('jh', 0.1), ('b1', CONTACTS[1] + 0.1), ('b2', CONTACTS[3] + 0.1), ('b3', v_of(87.31 - O) + 0.05), ('j3', CONTACTS[4] + 0.1),
-         ('b5', v_of(PT - O))]
+VO_AT = [('jh', 0.1), ('b1', CONTACTS[1] + 0.1), ('b2', CONTACTS[3] + 0.05), ('b5', TOTAL - VO['b5'] - 0.1)]
 for (a, ta), (b, tb) in zip(VO_AT, VO_AT[1:]): assert ta + VO[a] <= tb + 0.2, (a, b)
 assert VO_AT[-1][1] + VO[VO_AT[-1][0]] <= TOTAL + 0.02, 'last line runs past the end'
 def ts(x): x = max(0, x); return f"{int(x // 3600)}:{int(x % 3600 // 60):02d}:{x % 60:05.2f}"
@@ -131,7 +135,7 @@ def line_words(key, t0):
     else: a0, a1 = W[0][0], W[-1][1]; st_ = (a1 - a0) / len(S_); W = [(a0 + i * st_, a0 + (i + 1) * st_, w) for i, w in enumerate(S_)]
     return [(t0 + a, t0 + b, w) for a, b, w in W]
 for n, (k, t0) in enumerate(VO_AT):
-    nxt = VO_AT[n + 1][1] if n + 1 < len(VO_AT) else TOTAL; t1 = min(t0 + VO[k] + 0.25, nxt - 0.02); y = 1440
+    nxt = VO_AT[n + 1][1] if n + 1 < len(VO_AT) else TOTAL; t1 = min(t0 + VO[k] + 0.25, nxt - 0.02); y = 1420
     name, col = WHO[k[0]]                                   # no speaker label: the pops sit just under the match window
     wl = line_words(k, t0); chunks = []; cur = []
     for w in wl:
@@ -145,13 +149,12 @@ for n, (k, t0) in enumerate(VO_AT):
             parts = [f"{{\\1c{col}\\fscx112\\fscy112}}{x.upper()}{{\\1c{WHITE}\\fscx100\\fscy100}}" if j == wi else x.upper() for j, (_, _, x) in enumerate(chn)]
             ev.append(f"Dialogue: 2,{ts(w0)},{ts(w1)},Word,,0,0,0,,{{\\an5\\pos({OW//2},{y})\\fs92}}{' '.join(parts)}")
 def slam(t0, t1, txt, y, fs, fo=60, fi=10): ev.append(f"Dialogue: 1,{ts(t0)},{ts(t1)},Slam,,0,0,0,,{{\\an5\\pos({OW//2},{y})\\fs{fs}\\fscx150\\fscy150\\t(0,110,\\fscx100\\fscy100)\\fad({fi},{fo})}}{txt}")
-T_M = 2.5; T_LAST = CONTACTS[4]; T_PT = v_of(PT - O); T_Q = T_PT + 1.3; PY = 1330
-slam(0.0, T_M, f"WAIT FOR THE {{\\1c{LIMEa}}}LUNGE", 345, 80, 0, 0)                               # frame-1 hook, paid off at 0:10
+T_M = 2.5; T_LAST = CONTACTS[4]; T_PT = v_of(PT - O); T_Q = T_PT; PY = 1240
+slam(0.0, T_M, "WAIT FOR THE", 345, 72, 0, 0); slam(0.0, T_M, f"{{\\1c{LIMEa}}}LUNGE", 435, 104, 0, 0)                               # frame-1 hook, paid off at 0:10
 for c, w in POPS.items(): slam(c - B / 2, c + 0.75, f"{{\\1c{LIMEa}}}{w}", PY, 100, 120)         # pops on the 'and'
-slam(T_PT - 0.05, T_Q - 0.05, f"POINT {{\\1c{LIMEa}}}OVER.", PY, 118, 80)
-slam(T_Q, TOTAL, f"RATE IT {{\\1c{LIMEa}}}1–10", PY, 118, 0)
-ev.append(f"Dialogue: 2,{ts(T_M)},{ts(T_Q)},Tag,,0,0,0,,{{\\an5\\pos({OW//2},345)\\fs46\\fad(120,80)}} WHITE TOP · THE FULL POINT ")
-ev.append(f"Dialogue: 2,{ts(T_Q)},{ts(TOTAL)},Pill,,0,0,0,,{{\\an5\\pos({OW//2},345)\\fs46\\fad(80,0)}} RATE THE RALLY 1–10 · COMMENT BELOW ")
+slam(T_PT, TOTAL, f"POINT {{\\1c{LIMEa}}}OVER.", PY, 118, 0)
+ev.append(f"Dialogue: 2,{ts(T_M)},{ts(T_Q)},Tag,,0,0,0,,{{\\an5\\pos({OW//2},420)\\fs46\\fad(120,80)}} WHITE TOP · THE FULL POINT ")
+ev.append(f"Dialogue: 2,{ts(T_Q)},{ts(TOTAL)},Pill,,0,0,0,,{{\\an5\\pos({OW//2},420)\\fs46\\fad(80,0)}} RATE THE RALLY 1–10 · COMMENT BELOW ")
 ass = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {OW}
@@ -183,7 +186,7 @@ def mix(with_music, out):
     for key, t0 in VO_AT:
         ins += ['-i', f'm21/vo/{key}.wav']; fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.8,adelay={int(t0*1000)}|{int(t0*1000)}[v{k}]"); vl.append(f'[v{k}]'); k += 1
     fc.append(f"{''.join(vl)}amix=inputs={len(vl)}:normalize=0,apad=whole_dur={TOTAL:.3f},asplit=3[vo][key][key2]")
-    fx = [(f'{SFX}/pop.wav', c - B / 2, 0.45) for c in POPS] + [(f'{SFX}/pop.wav', T_PT - 0.05, 0.5), (f'{SFX}/pop.wav', T_Q, 0.5)] 
+    fx = [(f'{SFX}/pop.wav', c - B / 2, 0.45) for c in POPS] + [(f'{SFX}/pop.wav', T_PT, 0.5)] 
     fx += [(f'{RX}/riser.wav', CONTACTS[3] - 1.6, 0.35), (f'{RX}/subdrop.wav', CONTACTS[3], 0.6)]
     fl = []
     for name, t0, g in fx:

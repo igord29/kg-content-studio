@@ -62,3 +62,13 @@ export function App() {
 - [Bun Documentation](https://bun.sh/docs)
 - [Hono Documentation](https://hono.dev/)
 - [Zod Documentation](https://zod.dev/)
+
+## UnitedSets rally Shorts (client rules, always apply)
+
+Before cutting any rally Short, read and follow `.claude/skills/pro-ad-video/SKILL.md` section **0a. THE RALLY SHORT FLOW**:
+- one real point from serve to end, shown as a match with both players in frame;
+- follow the ball after every key shot;
+- end exactly where the point ends, plus about 2 s;
+- no jumps into the middle of a shot;
+- commentary that is true to the frame;
+- review the rendered video frame by frame before sending.

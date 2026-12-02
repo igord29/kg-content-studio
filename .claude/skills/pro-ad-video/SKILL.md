@@ -24,6 +24,31 @@ These are standing instructions from the UnitedSets owner (Nov 2026). They overr
 - **Sound design:** keep the real court sound, add whooshes on transitions, a pop on contact and a boom on the payoff. Duck under the voice.
 - **The track points the camera at the player** (person detection), and every crop follows them. Never let a static crop lose the subject.
 
+## 0a. THE RALLY SHORT FLOW (client-approved, Dec 2026; this overrides 0b where they differ)
+
+The client corrected this flow on Shorts 19, 20 and 21. Every rally Short follows it, with no exceptions:
+
+1. **One real point, serve to end.** Start on the serve (or the first shot after a real recording cut) and finish where the point ends. Never join two points, and never run into the next point.
+2. **Show it as a match.** Both players are in frame the whole time, using the widest framing the camera allows (full width if needed), so every shot back and forth is visible. Don't use a tight box on one player or a montage of one player's swings.
+3. **Follow the ball after every key shot.** After the lunge, dive or big shot, show where the ball goes: the opponent playing it, the net, the bounce. The viewer must never ask "where did the ball go?"
+4. **End exactly where the point ends**, at the net, the bounce out, the winner, or the last ball nobody plays. Then hold about 2 s so the viewer sees it. Never cut before that moment, and never run past it into walking or the next point.
+5. **No jumps into the middle of a shot.** Never cross a recording cut. An AI camera's angle switch inside the point counts as a jump too: choose a point without one, or ask the client.
+6. **Commentary and on-screen text describe only what's on screen.** "Still gets there", "into the net" and "point over" must each be true at that moment. Never claim who won unless the camera shows it.
+7. **Hook on frame 1, payoff in the point.** For example, "WAIT FOR THE LUNGE", paid off by the lunge slowed in place. Speed changes stay between about 0.83× and 1.15×, so hits land on beats without looking fast-forwarded.
+
+**How to find the end of a point (mandatory, before writing a single line of commentary):**
+- List every racket sound. For each late one, check from frames whether it's a swing (a crop of the player ±0.5 s) or something else (a bounce, the net, the next court).
+- After the last swing, watch both players: hands on hips, jogging back or walking means the point is over. Ready stance and moving to the ball means it's still live.
+- More than about 3 s between real swings means a point ended in between, even if more hits follow.
+
+**Review the RENDERED video before sending (mandatory).** Make a contact sheet of the output every 0.4 s through the whole video, and confirm against points 1–6:
+- frame 1 shows the serve or the hook moment with both players;
+- the ball's path after the key shot is visible;
+- the opponent is in frame at their hits;
+- the last frames show the point's end, not the next point.
+
+If any check fails, fix it before showing the client.
+
 ## 0b. Rally Shorts: the bar is Short 05 ("In or out?", Nov 2026)
 
 The client loved Short 05 and called it the new bar: every new rally Short must be **better** than it. "Clean, the cuts were correct, and the tracking at the end asking if it was in or out made the viewer want to comment." Builder: `tools/rally-short/build_short05.py`. Sound effects: `make_sfx.py`. Thumbnails: `thumbs_short05.py`. Tracking: `track.py` + `paths.py`.

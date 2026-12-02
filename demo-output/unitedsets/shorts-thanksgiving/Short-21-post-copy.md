@@ -1,26 +1,25 @@
 # Short 21: "Wait for the lunge" post copy
 
-**Video:** `UnitedSets-Short-21-wait-for-the-lunge.mp4` (9:16, 22.5 s). There's no music, only court sound and Brian and Jessica's commentary. White top (navy skirt, green racket) is new for the page, filmed on June 21, playing teal.
+**Video:** `UnitedSets-Short-21-wait-for-the-lunge.mp4` (9:16, 15.6 s). There's no music, only court sound and Brian and Jessica's commentary. White top (navy skirt, green racket) is new for the page, filmed on June 21, playing teal.
 **Thumbnails:** `thumbnails/short21_thumb_A_wait-for-the-lunge.jpg` (YouTube and TikTok cover), `thumbnails/short21_thumb_B_full-stretch.jpg` (Instagram and Facebook cover)
 
-## How it's cut (the Short 20 format)
-- **One full point, serve to finish, in one continuous take**, in the wide match view, so both players and every exchange are on screen.
-- **0:00, the hook:** "WAIT FOR THE LUNGE" is on screen from the first frame as teal serves ("Okay, wait for the lunge!").
-- **0:01–0:10:** white top returns and runs the baseline, side to side ("Big swing!").
-- **0:10, the payoff:** a full-stretch lunge for a wide ball, slowed down as it happens ("LUNGE!" / "Ohh, the lunge!"). It comes back ("Still gets there!").
-- **0:18:** one more forehand on the run ("ON THE RUN!").
-- **0:20–0:22:** teal's next ball isn't played back and both players stop: "POINT OVER." / "And that's the point." Then "RATE IT 1–10". No end card.
-- The camera doesn't show clearly where the last ball lands, so we don't claim who won.
+## How it's cut (v2, after the client's review)
+- **One full point, serve to finish, in one take**, at the camera's full width, so both players stay on screen.
+- **0:00, the hook:** "WAIT FOR THE LUNGE" is on screen as teal serves ("Okay, wait for the lunge!").
+- **0:01–0:10:** white top returns and runs the baseline side to side ("Big swing!").
+- **0:10, the payoff:** a full-stretch lunge for a wide ball, slowed down as it happens ("LUNGE!" / "Ohh, the lunge!"). The ball goes back over to teal.
+- **0:13.75:** teal plays it back. White top doesn't play that ball, and both players stop: "POINT OVER." / "And that's the point." The video ends about 2 s later, before the next point. No end card.
+- The camera doesn't show where teal's last ball lands, so we don't claim who won.
 
 ## Adding the song (in TikTok / Instagram / YouTube)
 - The edit is timed to **96 BPM**, a hip-hop / pop tempo, with small speed changes between white top's hits (no cuts).
 - **Example hit at this tempo:** "Shape of You" by Ed Sheeran (usually listed at about 96 BPM). Any song listed at 96 BPM works.
-- **Start the song's first downbeat at 0:00.** The video is exactly 36 beats long, and every one of white top's hits lands on a beat.
+- **Start the song's first downbeat at 0:00.** The video is exactly 25 beats long, and every hit lands on a beat.
 - **Set the song to about 60%** so the commentary still comes through.
 
 ## Title (pick one)
 1. Wait for the Lunge 😳🎾
-2. Full Stretch… and It Comes Back 🎾🔥
+2. Full Stretch… and Gets It Back 🎾🔥
 3. Rate This Point 1–10 🎾
 
 ## Description
@@ -32,7 +31,7 @@ One full point, serve to finish. Rate it 1–10 👇
 ## Description (long)
 🎾 One full point, start to finish, with no cuts.
 
-White top runs the baseline side to side, then goes into a full-stretch lunge for a wide ball (slowed down so you can see it 😳), and it still comes back. One more forehand on the run, and the point is over.
+White top runs the baseline side to side, then goes into a full-stretch lunge for a wide ball (slowed down so you can see it 😳) and gets it back over. One more ball from the other side, and the point is over.
 
 Rate the point from 1 to 10 in the comments 👇
 
@@ -47,7 +46,7 @@ tennis lunge, tennis full stretch, tennis point, junior tennis, youth tennis, gi
 Rate the point 1–10 👇 Would you have reached that one?
 
 ## Edit notes (internal)
-- Source: S21a (June 21). It's an edited reel: the real recording cuts (where the audio jumps) are at **75.0 and 102.5 s**. The jumps at 61.9 and 90.8 s are the camera switching angle with the audio continuous. The video plays reel 75.03–96.15 only, inside one take.
-- Teal serves at 75.05. White top's hits, checked frame by frame: 76.07 (return), 78.68, 82.19, 85.33 (full-stretch lunge, slowed in place), 91.77 (on the run). Teal's backhand at 93.54 is the last ball: white top waits ready, nobody swings again, and both stop. The bounce isn't clear on camera, so the copy says "point over" and never who won.
-- Lines: "Okay, wait for the lunge!" (Jessica, new), "On the run!" (Jessica); "Big swing!", "Ohh, the lunge!", "Still gets there!", "And that's the point." (Brian).
-- Teal appears in S21a 0–50 s as the near player. That footage isn't used here.
+- **v1 was wrong, and the client caught it.** It ran past the end of the point. White top never plays teal's return at reel 87.31: by 88.2 she's jogging with a hand on her hip. Reel 90.64–93.54 is the NEXT point, served after the camera's angle switch at 90.8, which is the "middle of a shot" the client saw. v1 also framed on a player on the next court, so teal's serve and return were out of frame. v1's "Still gets there!", "On the run!" and the 0:18 forehand are all gone.
+- v2 plays reel 75.03 (teal's serve) to 89.19 inside one take. The real recording cuts at 75.0 and 102.5 are never crossed, and there's no camera switch inside the clip.
+- White top's hits, checked frame by frame: 76.07 (return), 78.68, 82.19, 85.33 (the lunge; the ball arcs back to teal from 85.7 to 86.4). Teal's last ball is at 87.31.
+- Lines: "Okay, wait for the lunge!" (Jessica); "Big swing!", "Ohh, the lunge!", "And that's the point." (Brian).

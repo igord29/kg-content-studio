@@ -24,6 +24,17 @@ These are standing instructions from the UnitedSets owner (Nov 2026). They overr
 - **Sound design:** keep the real court sound, add whooshes on transitions, a pop on contact and a boom on the payoff. Duck under the voice.
 - **The track points the camera at the player** (person detection), and every crop follows them. Never let a static crop lose the subject.
 
+## 00. QUALITY FLOOR = SHORT 05 "IN OR OUT?" (client, Dec 2; read before every video)
+The client said: "keep the edit quality at the level we were at with In or Out, or higher, not go below it." Shorts 21 and 22 fell below it: a two-shot point, then a quick 10 s edit with "nothing happening". From now on:
+- **Start from the Short 05 recipe (section 0b):**
+  - a cold open on the best moment with a question;
+  - the full point at real speed, with a visible finish;
+  - a payoff replay that drives comments;
+  - two-voice commentary and word-by-word captions.
+- **Build on top of it only where it helps:** BPM-timed cuts and speed ramps, and extra camera moves. GIFs, emoji and sound effects are optional garnish, never the goal.
+- **The source must carry it.** Use a long point with real back-and-forth (about 15 s or more of rally, 8+ shots), a close camera, both players visible, and a clear finish. If the footage can't meet that, say so and ask; don't paper over a weak point with effects.
+- **One video at a time:** build, review, get client approval, deliver (section 6), then start the next.
+
 ## 0a. THE RALLY SHORT FLOW (client-approved, Dec 2026; this overrides 0b where they differ)
 
 The client corrected this flow on Shorts 19, 20 and 21. Every rally Short follows it, with no exceptions:

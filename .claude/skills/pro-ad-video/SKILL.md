@@ -36,6 +36,16 @@ The client corrected this flow on Shorts 19, 20 and 21. Every rally Short follow
 6. **Commentary and on-screen text describe only what's on screen.** "Still gets there", "into the net" and "point over" must each be true at that moment. Never claim who won unless the camera shows it.
 7. **Hook on frame 1, payoff in the point.** For example, "WAIT FOR THE LUNGE", paid off by the lunge slowed in place. Speed changes stay between about 0.83× and 1.15×, so hits land on beats without looking fast-forwarded.
 
+**Engagement toolkit (client, Dec 2: Short 21 was "the most unengaging video", "use GIFs, sound effects, anything to keep the video going").** A short point needs these layered on, without breaking rules 1–6. Builder: `tools/rally-short/build_short22_engage.py`.
+- Pick the point with the most back-and-forth and a standout shot. List every candidate point and its shot count first, and never settle for a two-shot point.
+- Frame-1 hook text plus an emoji (👀 "DON'T BLINK").
+- Animated emoji stickers (Noto Color Emoji, with a bounce-in, a wobble and a pop out) on each key moment, each with a pop sound.
+- A progress bar across the top of the match window.
+- The big shot: a zoom toward the player, then slow-mo in place, a white flash, a 0.3 s camera shake, and a riser into a boom plus sub drop.
+- Two-voice commentary every 2–3 s, so there's no silence longer than about 2 s.
+- **A labelled INSTANT REPLAY after the point ends:** 0.3×, zoomed 2× on the player, tinted, with a red REPLAY tag. Then a "RATE IT 1–10" sign-off. The live point is never repeated before it ends.
+- Mix: court at 1.5, voices at 2.3, and effects about 0.25–0.4, so the voices stay about 6 dB on top.
+
 **How to find the end of a point (mandatory, before writing a single line of commentary):**
 - List every racket sound. For each late one, check from frames whether it's a swing (a crop of the player ±0.5 s) or something else (a bounce, the net, the next court).
 - After the last swing, watch both players: hands on hips, jogging back or walking means the point is over. Ready stance and moving to the ball means it's still live.

@@ -41,6 +41,14 @@ The client said: "keep the edit quality at the level we were at with In or Out, 
   - Give it a subfolder `YYYY-MM-DD · #N · Short NN · READY TO POST` holding `VIDEO.mp4`, `COVER – Instagram + Facebook.jpg`, `COVER – YouTube + TikTok.jpg` and `CAPTION – copy this.txt`.
   - Upload it to YouTube as Private, through vidIQ, with title, description, tags and cover. The client adds the sound and makes it public.
 - **"Drive" always means Google Drive, never OneDrive.** The source footage lives in the client's personal Drive.
+- **THE GOOD SOURCE (the "In or Out" footage):** the Google Drive folder **"UnitedSets - ChelseaPiers"** in the client's personal Drive. It holds the tournament match cameras, which show the whole court and both players. Four files, with their old working-note keys:
+  - `Meyers_Franco_QF__6.14.26.mp4` (S14a, 4908 s);
+  - `Cam_G__Dev__QF__6.14.26.mp4` (S13b, 3315 s);
+  - `Kiran_berg_R16__6.14.26.mp4` (S14c, 3329 s);
+  - `Dev_Daniel_R16__6.14.26.mp4` (S14b, 2026 s).
+
+  The Final (S15a, 5657 s) and S14d (4992 s) aren't in that folder. Look these files up with `GET /api/story/footage?folder=<id>`.
+  The `<date>_Chelsea_UnitedSets` folders hold one-sided or editing-reel cameras, and they are second choice.
 - **Source footage:** use the full unedited session recordings (`VID_…_UnitedSets.mp4`). The `RALLY_Top15` reels are edited compilations: their "long rallies" are often several clips joined together, so don't build from them.
 
 ## 0a. THE RALLY SHORT FLOW (client-approved, Dec 2026; this overrides 0b where they differ)

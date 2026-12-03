@@ -40,6 +40,7 @@ The client said: "keep the edit quality at the level we were at with In or Out, 
   - Upload it to the **CLC (Community Literacy Club) Google Drive**, into the folder "UnitedSets Completed Marketing Vids November".
   - Give it a subfolder `YYYY-MM-DD · #N · Short NN · READY TO POST` holding `VIDEO.mp4`, `COVER – Instagram + Facebook.jpg`, `COVER – YouTube + TikTok.jpg` and `CAPTION – copy this.txt`.
   - Upload it to YouTube as Private, through vidIQ, with title, description, tags and cover. The client adds the sound and makes it public.
+- **Voices (client, Dec 3): use the ElevenLabs connector for all new commentary.** Generate lines with `creative_generate_speech`, on the client's ElevenLabs account (Pro plan). Keep the same two voices so the series sounds the same: Jessica `cgSgspJ2msm6clMCkdW9` and Brian `nPczCjzI2devNBz1zQrb` (both premade voices in the workspace). Put both lines of a video on one flow (`creative_create_flow` first). Then run the audio through `vofetch.py` for word timings as before. Voice lines already recorded through Sume (the lines in each short's `vo/` folder) can still be reused.
 - **"Drive" always means Google Drive, never OneDrive.** The source footage lives in the client's personal Drive.
 - **THE GOOD SOURCE (the "In or Out" footage):** the Google Drive folder **"UnitedSets - ChelseaPiers"** in the client's personal Drive. It holds the tournament match cameras, which show the whole court and both players. Four files, with their old working-note keys:
   - `Meyers_Franco_QF__6.14.26.mp4` (S14a, 4908 s);

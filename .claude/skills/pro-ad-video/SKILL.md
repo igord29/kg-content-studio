@@ -35,6 +35,14 @@ The client said: "keep the edit quality at the level we were at with In or Out, 
 - **The source must carry it.** Use a long point with real back-and-forth (about 15 s or more of rally, 8+ shots), a close camera, both players visible, and a clear finish. If the footage can't meet that, say so and ask; don't paper over a weak point with effects.
 - **One video at a time:** build, review, get client approval, deliver (section 6), then start the next.
 
+## 0c. DELIVERY (client, Dec 3)
+- **Only once the client approves an edit:**
+  - Upload it to the **CLC (Community Literacy Club) Google Drive**, into the folder "UnitedSets Completed Marketing Vids November".
+  - Give it a subfolder `YYYY-MM-DD · #N · Short NN · READY TO POST` holding `VIDEO.mp4`, `COVER – Instagram + Facebook.jpg`, `COVER – YouTube + TikTok.jpg` and `CAPTION – copy this.txt`.
+  - Upload it to YouTube as Private, through vidIQ, with title, description, tags and cover. The client adds the sound and makes it public.
+- **"Drive" always means Google Drive, never OneDrive.** The source footage lives in the client's personal Drive.
+- **Source footage:** use the full unedited session recordings (`VID_…_UnitedSets.mp4`). The `RALLY_Top15` reels are edited compilations: their "long rallies" are often several clips joined together, so don't build from them.
+
 ## 0a. THE RALLY SHORT FLOW (client-approved, Dec 2026; this overrides 0b where they differ)
 
 The client corrected this flow on Shorts 19, 20 and 21. Every rally Short follows it, with no exceptions:

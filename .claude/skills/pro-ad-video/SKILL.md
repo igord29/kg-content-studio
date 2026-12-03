@@ -73,6 +73,13 @@ The client corrected this flow on Shorts 19, 20 and 21. Every rally Short follow
 - **A labelled INSTANT REPLAY after the point ends:** 0.3×, zoomed 2× on the player, tinted, with a red REPLAY tag. Then a "RATE IT 1–10" sign-off. The live point is never repeated before it ends.
 - Mix: court at 1.5, voices at 2.3, and effects about 0.25–0.4, so the voices stay about 6 dB on top.
 
+**Look at the whole candidate point before anything else (mandatory; Short 23 v1 was withdrawn for skipping this):**
+- Make a contact sheet of the full source frame every 0.25–0.5 s across the candidate. Read the file in order (`cap.read()` in a loop); seeking frame by frame is very slow on these files.
+- From the sheet, write down each of the near player's swings, where the far player is, and where each player stands still. Standing at the corner for several seconds is waiting for a serve, not a rally.
+- **Racket sounds are only hints.** These halls have six courts: the first Short 23 took sounds from the next court for a nine-shot rally, when the point was a serve, a return and a ball that flew long.
+- **Trace the last ball frame by frame** at full resolution before writing the hook: where it leaves the racket, where it bounces, and whether anyone touches it. A sudden stop in the ball's downward movement on screen is the bounce. The hook and every line must match that outcome.
+- A point of three shots or fewer is not Short material. Go back to the list and pick a longer one.
+
 **How to find the end of a point (mandatory, before writing a single line of commentary):**
 - List every racket sound. For each late one, check from frames whether it's a swing (a crop of the player ±0.5 s) or something else (a bounce, the net, the next court).
 - After the last swing, watch both players: hands on hips, jogging back or walking means the point is over. Ready stance and moving to the ball means it's still live.
@@ -248,6 +255,12 @@ Reference build: `tools/ad-builder/build_ad.py`. Quality gate: `tools/video-qc/q
 - **Show the match, not just one player** (Short 20 v1, Dec 1). A tight box on one player plus a montage of their swings "just looks like a player hitting the ball." The client wants to see the back-and-forth: "show the full rally with the other player… expand the screen so it looks like an actual match." For a rally Short, use a **wide match window**: about 1800×1440 of the 2560×1440 source, shown at 1080×864 (2240 wide made the players too small) in the middle of the 9:16 frame. Pan it on the midpoint of both players, with the headline and tags above it, pops just below, and captions under those. Play the whole rally in one shot, speed-ramped no more than about 1.15× so hits land on beats. Use the tight box only for slow-mo moments.
 - **Find where the point actually ends** (Short 20 v2, Dec 1). The first wide cut ran past the end of the point: a forehand at reel 179.14 hit the net, and the "last ball" and "in or out?" ending came from play after the point was over. The client caught it: "the ball hits the net… end that point right there." Before choosing the ending, follow the ball after every late hit at net height, frame by frame. A ball that drops back on the hitter's side, or players who stop, means the point is over. Keep the commentary consistent with that ending.
 - **Edited reels hide cuts, and AI cameras fake them** (Short 21). In S21a the frame jumps at 61.9, 75.0, 90.8 and 102.5 s look alike, but only 75.0 and 102.5 are real recording cuts. Tell them apart by the audio: compare the spectrum just before and just after the jump. A real cut jumps well above the baseline; an AI camera re-angle keeps the audio continuous. A "full point" may cross a camera re-angle, but never a recording cut. Start on the serve, which is usually just after a real cut.
+- **A hook the footage doesn't pay off** (Short 23 v1, Dec 3). "How does she get THAT back?" sat over a ball the player never touched. It also had 4 s of walking, captions at y 1745 under the platform buttons, and a QC safe zone that had been widened to make that pass. Rules from this:
+  - Never change the QC safe zone (280–1500). Move the text instead.
+  - Video may sit under the top of the screen; text may not. A match window from y 250 to 1345 (1080×1095, a 1420-wide crop of the full source height) makes the players about 1.8× bigger than the 608-high window, with headlines over the ceiling at the top of the window and captions at y 1425.
+  - When the two players are too far apart for that crop, zoom out smoothly (up to 1900 wide) and keep the near player in. The far player comes back into frame as the ball travels.
+  - Shirt colours only on screen and in voice lines too: no "she/her" in hooks, pops or commentary.
+  - Builder: `tools/rally-short/build_short23_rally.py` (cold open, one-take rally, and a replay with the ball ringed and a freeze on the bounce).
 - **Thumbnails:** the system PIL in `python3` is broken here, so run thumbnail scripts with `python3.13`. Fetch Anton from the google/fonts GitHub repo.
 
 ## 5. Thumbnails: the house standard (client-approved, Nov 2026)

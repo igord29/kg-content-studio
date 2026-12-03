@@ -1,60 +1,65 @@
-# Short 23: "How does she get THAT back?" post copy
+# Short 23: "No way this comes back?!" post copy
 
-**Video:** `UnitedSets-Short-23-how-does-she-get-that-back.mp4` (9:16, 26 s). There's no music, only court sound and Brian and Jessica's commentary.
-**Player:** black tank top (orange racket), from the quarterfinal match on June 14. She's new to the page.
+**Video:** `UnitedSets-Short-23-no-way-this-comes-back.mp4` (9:16, 30.8 s). There's no music, only court sound and Brian and Jessica's commentary.
+**Players:** black tank top (orange racket) against red top, from the quarterfinal match on June 14. Both are new to the page.
 **Thumbnails:**
-- `thumbnails/short23_thumb_A_get-that-back.jpg`: YouTube and TikTok cover.
-- `thumbnails/short23_thumb_B_who-won.jpg`: Instagram and Facebook cover.
+- `thumbnails/short23_thumb_A_no-way-this-comes-back.jpg`: YouTube and TikTok cover.
+- `thumbnails/short23_thumb_B_in-or-out.jpg`: Instagram and Facebook cover.
 
 ## How it's cut (the "In or Out" base)
-- **0:00, the cold open:** her full sprint and low get, with "HOW DOES SHE GET THAT BACK?!" and Jessica's "Wait… how does she get THAT back?!"
-- **0:02–0:21, the full point at real speed**, from her serve to the end. The screen is split:
-  - top half: the tournament match camera, showing the whole court and both players, so you see every exchange;
-  - bottom half: a smooth follow-cam on her.
-- **Commentary along the way:** "Watch the whole point," "Corner to corner!", "Big forehand," "She's running everything down!", then the same get at full speed: "STILL GETS IT!"
-- **0:19, the end of the point:** the ball ends up dead at her feet by the side curtain ("Wait… where did that ball go?").
-- **0:21–0:26, the replay:** the get again, slowed down and clearly labelled REPLAY, ending on "WHO WON THIS POINT?" / "Tell us below!"
-- **Winner:** the camera doesn't show who won, so the video asks instead of claiming.
-- **Look:** a light colour grade. The camera's own watermark is removed.
+- **0:00, the cold open:** black tank sprints for a wide ball next to the side curtain, slowed down, with "NO WAY THIS COMES BACK?!" It cuts just before the swing.
+- **0:02–0:26, the rally at real speed, in one take with no cuts.** One large match window shows the court and both players. It zooms out a little when black tank is pulled wide, so the other player stays in the picture.
+  - 0:03 and 0:07: two forehands from black tank.
+  - 0:11: the wide ball from the cold open. "Wide one… and gets it!" / "GETS IT!"
+  - 0:14: "This rally will not end!"
+  - 0:18: "Big forehand."
+  - 0:20–0:22: dragged to the far left corner. "Corner to corner!" / "Still gets there!"
+- **0:24, the end of the point:** red top hits a sharp cross-court ball that gets past black tank's racket. "Ohh, that one gets through!" / "GETS THROUGH!" Black tank stops, and the video leaves the rally about a second later.
+- **0:26–0:31, the replay:** that last ball again, slowed down and labelled REPLAY, with the ball ringed. It freezes where the ball lands ("LANDS HERE") and asks "IN OR OUT? You make the call!"
+- **Look:** a light colour grade, a progress bar under the window, and the camera's own watermark and the venue's sponsor banners softened.
 
 ## Adding a song (optional)
 The video isn't cut to a beat, so any upbeat track works. Keep it at about 40–50% so the commentary stays clear.
 
 ## Title (pick one)
-1. How Does She Get THAT Back?! 😳🎾
-2. Who Won This Point? 🤔🎾
-3. She Runs Down EVERYTHING 🎾🔥
+1. No Way This Comes Back?! 😳🎾
+2. In or Out? You Make the Call 👀🎾
+3. This Rally Would NOT End 🎾🔥
 
 ## Description
-How does she get THAT back?! 😳🎾
-Watch the whole point, then tell us: who won it? 👇
+No way this one comes back… right? 😳🎾
+Watch the rally, then make the call on the last ball: in or out? 👇
 
 #UnitedSets #JuniorTennis #Tennis #TennisRally #GirlsTennis #TennisHighlights #Shorts
 
 ## Description (long)
-🎾 One full point from our June tournament, from serve to finish, with no cuts.
+🎾 One rally from our June tournament quarterfinal, in one take with no cuts.
 
-Corner to corner, a big forehand, and then a full sprint for a ball that looked gone… and she still gets it back 😳
-We put it on replay so you can see it again.
+Black tank runs down a wide ball by the curtain, gets dragged corner to corner, and keeps sending it back… until red top finds a sharp angle 😳
+We slowed the last ball down and marked where it lands.
 
-So who won this point? Tell us in the comments 👇
+In or out? Make the call in the comments 👇
 
 🗓️ Next UnitedSets tournament: Saturday, December 19 at Oak Lane (U12, U14, U18). Enter at https://unitedsets.com
 
 #UnitedSets #JuniorTennis #Tennis #TennisRally #GirlsTennis #TennisHighlights #YouthTennis #Shorts
 
 ## Tags (YouTube)
-tennis rally, junior tennis, girls tennis, youth tennis, tennis point, tennis highlights, tennis footwork, who won this point, tennis shorts, unitedsets
+tennis rally, long tennis rally, junior tennis, girls tennis, youth tennis, in or out tennis, tennis line call, tennis highlights, tennis footwork, tennis shorts, unitedsets
 
 ## Pinned comment
-Who won this point? 👇 Call it before you scroll the replies.
+In or out? 👇 Call it before you scroll the replies.
 
 ## Edit notes (internal)
-- **Source:** `Meyers_Franco_QF__6.14.26.mp4`, from the "UnitedSets - ChelseaPiers" Drive folder (the tournament match camera). The video uses 4302.6–4321.4 s of that file.
-- **Checked frame by frame:**
-  - She serves at about 6.8 s into the clip. The rally runs to about 22.4 s, with her big forehand at 14.8 and her sprint and low get at 17.8–18.8.
-  - At 22.9 the ball is dead at her feet by the side curtain.
-  - She serves the next point at about 26 s, so the video stops before that.
+- **This replaces the first Short 23 ("How does she get THAT back?"), which was withdrawn.** That one was built on a different point and its story came from racket sounds, some of them from the next court. Frame by frame, that point was only a serve, a return, and a ball that flew long; nobody "got it back".
+- **Source:** `Meyers_Franco_QF__6.14.26.mp4`, from the "UnitedSets - ChelseaPiers" Drive folder (the tournament match camera). The rally section uses 3128.25–3152.3 s of that file in one take.
+- **The video joins the rally in progress.** The camera loses black tank for about two seconds before this (the player is below the frame), so the serve isn't shown. The cover and the on-screen tag say "the rally", not "the whole point".
+- **Checked frame by frame (clip times, clip start = 3091 s):**
+  - Black tank's shots: 38.9 and 42.35 (forehands), 46.3 (wide forehand on the run), 49.4 (from inside the baseline), 53.1 (forehand), 55.5, and 57.4 (deep in the left corner).
+  - Red top's last ball: leaves the racket at about 59.2, bounces at 59.73, and is past black tank's racket by 60.1. Black tank stops. Nothing after 61.3 is used.
+  - **Our read of the bounce:** inside the singles sideline by roughly half a metre, so it's a clean winner. The video asks the question instead of answering it, and the freeze frame shows the spot.
+- **Wording:** shirt colours only, with no names and no "she/her", on screen, in the voice lines and in the copy above.
 - **Lines:**
-  - Jessica: "Wait… how does she get THAT back?!", "Corner to corner!", "She's running everything down!", "Wait… where did that ball go?", "Who won this point? Tell us below!"
-  - Brian: "Okay. Watch the whole point.", "Big forehand.", "There it is. Still gets it back!", "Run it back."
+  - Jessica: "No way this one comes back!", "Wide one… and gets it!", "This rally will not end!", "Corner to corner!", "In or out? You make the call!"
+  - Brian: "Now the rally.", "Still going.", "Big forehand.", "Still gets there!", "Ohh, that one gets through!"
+- **QC:** all hard checks pass. The soft fails are the expected ones for a one-take rally (shot length, transition variety, no end card).

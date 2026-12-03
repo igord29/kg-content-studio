@@ -261,6 +261,10 @@ Reference build: `tools/ad-builder/build_ad.py`. Quality gate: `tools/video-qc/q
   - When the two players are too far apart for that crop, zoom out smoothly (up to 1900 wide) and keep the near player in. The far player comes back into frame as the ball travels.
   - Shirt colours only on screen and in voice lines too: no "she/her" in hooks, pops or commentary.
   - Builder: `tools/rally-short/build_short23_rally.py` (cold open, one-take rally, and a replay with the ball ringed and a freeze on the bounce).
+- **Drive's download limit stops the footage server** (Dec 3). After a day of pulling windows, all four tournament files answered "The download quota for this file has been exceeded" and the clip endpoint returned cut-off clips with HTTP 200. Rules from this:
+  - Check every downloaded piece decodes to its full length before using it (`tools/rally-short/fetch_window.py` does this).
+  - Pull each window once and keep it. Don't re-download footage that is already on disk.
+  - The limit usually clears within 24 hours. A copy of the file in Drive gets a fresh limit, but only make one with the client's go-ahead, because the files are 10–30 GB each.
 - **Thumbnails:** the system PIL in `python3` is broken here, so run thumbnail scripts with `python3.13`. Fetch Anton from the google/fonts GitHub repo.
 
 ## 5. Thumbnails: the house standard (client-approved, Nov 2026)

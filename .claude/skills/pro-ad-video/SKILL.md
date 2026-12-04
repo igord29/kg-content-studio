@@ -38,7 +38,9 @@ The client said: "keep the edit quality at the level we were at with In or Out, 
 ## 0c. DELIVERY (client, Dec 3)
 - **Only once the client approves an edit:**
   - Upload it to the **CLC (Community Literacy Club) Google Drive**, into the folder "UnitedSets Completed Marketing Vids November".
-  - Give it a subfolder `YYYY-MM-DD · #N · Short NN · READY TO POST` holding `VIDEO.mp4`, `COVER – Instagram + Facebook.jpg`, `COVER – YouTube + TikTok.jpg` and `CAPTION – copy this.txt`.
+  - **File everything flat in that one folder, with no subfolders (client, Dec 4: "They should go into unitedsets completed marketing").** For each Short: `UnitedSets-Short-NN-<slug>.mp4`, `shortNN_thumb_A_<slug>.jpg`, `shortNN_thumb_B_<slug>.jpg` and `Short-NN-post-copy.md`. The folder id is `1FiB99AMuZ_TM1x5rX7oxSEtntMTS4Bdx` in the CLC Drive.
+  - **The Drive connector can't upload files over 10 MB.** Covers and post copy upload fine, but the videos are 15–30 MB. Send the video to the client in chat (`SendUserFile`) and tell them to drag it into the folder. Don't shrink the video to fit.
+  - Before uploading, search the folder for the Short's number so nothing is uploaded twice.
   - Upload it to YouTube as Private, through vidIQ, with title, description, tags and cover. The client adds the sound and makes it public.
 - **Voices (client, Dec 3): use the ElevenLabs connector for all new commentary.** Generate lines with `creative_generate_speech`, on the client's ElevenLabs account (Pro plan). Keep the same two voices so the series sounds the same: Jessica `cgSgspJ2msm6clMCkdW9` and Brian `nPczCjzI2devNBz1zQrb` (both premade voices in the workspace). Put both lines of a video on one flow (`creative_create_flow` first). Then run the audio through `vofetch.py` for word timings as before. Voice lines already recorded through Sume (the lines in each short's `vo/` folder) can still be reused.
 - **"Drive" always means Google Drive, never OneDrive.** The source footage lives in the client's personal Drive.

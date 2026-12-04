@@ -266,6 +266,12 @@ Reference build: `tools/ad-builder/build_ad.py`. Quality gate: `tools/video-qc/q
   - Check every downloaded piece decodes to its full length before using it (`tools/rally-short/fetch_window.py` does this).
   - Pull each window once and keep it. Don't re-download footage that is already on disk.
   - The limit usually clears within 24 hours. A copy of the file in Drive gets a fresh limit, but only make one with the client's go-ahead, because the files are 10–30 GB each.
+- **Candidate points already checked and rejected** (Dec 4, whole window read on a contact sheet; don't re-check):
+  - Cam_G QF 2027–2073 s: the opponent is out of frame for most of it, and the player mostly walks.
+  - Kiran_berg R16 658–712 s: the near player's hits are about 4 s apart and the far player never appears.
+  - Cam_G QF 2416–2470 s: dark clothes on a dark court at distance, and the final lunge can't be seen to reach the ball.
+  - The vertical April recordings (`20260403`–`20260524_*.mp4`, 2128×2848) are handheld phone video of people walking around the courts, with no rallies.
+  - A good point needs: the serve on camera, 5 or more shots, **both players visible**, the ball visible at the end, and a clear finish. Count a window only after the contact sheet shows all five.
 - **Thumbnails:** the system PIL in `python3` is broken here, so run thumbnail scripts with `python3.13`. Fetch Anton from the google/fonts GitHub repo.
 
 ## 5. Thumbnails: the house standard (client-approved, Nov 2026)

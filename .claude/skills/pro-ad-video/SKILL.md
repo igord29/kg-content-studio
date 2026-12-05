@@ -272,6 +272,7 @@ Reference build: `tools/ad-builder/build_ad.py`. Quality gate: `tools/video-qc/q
   - Cam_G QF 2027–2073 s: the opponent is out of frame for most of it, and the player mostly walks.
   - Kiran_berg R16 658–712 s: the near player's hits are about 4 s apart and the far player never appears.
   - Cam_G QF 2416–2470 s: dark clothes on a dark court at distance, and the final lunge can't be seen to reach the ball.
+  - **The big `…_UnitedSets.mp4` files in the 6.14.26 folder** (`Cam_G_Mark_I__Finals___6.15.26_UnitedSets.mp4`, 5,657 s, and `Skye_g__Juliette_Kim___Finalis___6.14.26_UnitedSets.mp4`, 4,992 s): checked on Dec 5. They follow ONE player, show the other side as a dot, and have 10–15 s of walking between points. The "long rallies" the sound scan listed there (S14d #15, #21, S15a #4) are several serves chained together, not rallies. The only usable thing in them is **serve footage** (a player serving 4 times a minute).
   - The vertical April recordings (`20260403`–`20260524_*.mp4`, 2128×2848) are handheld phone video of people walking around the courts, with no rallies.
   - A good point needs: the serve on camera, 5 or more shots, **both players visible**, the ball visible at the end, and a clear finish. Count a window only after the contact sheet shows all five.
 - **Thumbnails:** the system PIL in `python3` is broken here, so run thumbnail scripts with `python3.13`. Fetch Anton from the google/fonts GitHub repo.

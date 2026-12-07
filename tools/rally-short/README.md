@@ -7,7 +7,7 @@ Build scripts for the UnitedSets rally Shorts. The rules live in `.claude/skills
 | `track.py` | Runs people detection every 5 frames on the rally clip and writes `t_<clip>.json`. |
 | `paths.py` | Turns the detections into smoothed near-player and far-player paths (`paths.json`). Seed the far player's start position for each clip. |
 | `build_short05.py` | The full edit: cold open, the point with cuts to the hitter, the wide live finish, a slow-mo with the ball ringed, a freeze and push-in with the question, word-by-word captions, voices, sound design, loudness, and the QC sidecar. |
-| `rally_builder.py` | The Short 23 layout as a reusable builder: cold open, one-take point in a large match window that zooms out to hold both players, and a replay with the ball ringed. Run it with a config file (`short24_cfg.py` is the example). |
+| `rally_builder.py` | The Short 23 layout as a reusable builder: cold open, one-take point in a large match window that zooms out to hold both players, and a replay with the ball ringed. Run it with a config file (`short24_cfg.py` is the rally example; `short25_cfg.py` is a single-serve example from a 4K recording, which sets `LIVE_CUSTOM` and `NO_CLEAN`). |
 | `track_both.py` | Tracks both players through a point. Seed the far player from a frame checked by eye. |
 | `ballfind.py` | Refines hand-read ball positions frame by frame, for the replay ring. |
 | `fetch_window.py` | Pulls a window of a Drive video in pieces, checks each piece is complete, and retries. |

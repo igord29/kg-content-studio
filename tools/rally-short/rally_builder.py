@@ -73,9 +73,12 @@ def frame(i):
         if len(_c) > 60:
             for k in sorted(_c)[:30]: del _c[k]
         if i != _pos[0] + 1: cap.set(cv2.CAP_PROP_POS_FRAMES, i)
-        ok, f = cap.read(); _pos[0] = i; f = _clean(f)
-        top = cv2.GaussianBlur(f[:190], (0, 0), 7); a = np.clip((170 - np.arange(190)) / 40.0, 0, 1)[:, None, None]
-        f[:190] = (top * a + f[:190] * (1 - a)).astype(np.uint8); _c[i] = f
+        ok, f = cap.read(); _pos[0] = i
+        if not globals().get('NO_CLEAN'):                        # the watermark/banner cleanup is tuned for 2560-wide sources only
+            f = _clean(f)
+            top = cv2.GaussianBlur(f[:190], (0, 0), 7); a = np.clip((170 - np.arange(190)) / 40.0, 0, 1)[:, None, None]
+            f[:190] = (top * a + f[:190] * (1 - a)).astype(np.uint8)
+        _c[i] = f
     return _c[i]
 def at(st):
     x = st * FPS; i = int(x); w = x - i
@@ -91,7 +94,7 @@ LIME = (60, 240, 212); RED = (60, 60, 230); WHITE = (255, 255, 255)
 def crop_box(S, st, u):
     """source crop (x0, y0, w, h) for this moment; always the window's aspect."""
     k = S['k']
-    if k == 'P': c, w = view(st); return c - w / 2, 0, w, SH
+    if k == 'P' and not globals().get('LIVE_CUSTOM'): c, w = view(st); return c - w / 2, 0, w, SH
     return crop_extra(S, st, u)
 def render(t):
     S = seg_at(t); u = t - S['t0']; k = S['k']; st = S['s0'] + u * S['rate']

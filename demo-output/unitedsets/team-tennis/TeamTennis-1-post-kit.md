@@ -1,6 +1,6 @@
 # Team Tennis promo 1 of 3: "Tennis is a team sport now"
 
-**File:** `UnitedSets-TeamTennis-1-team-sport-9x16.mp4` (58.5 s, 1080x1920, voice + sound effects, no music)
+**File:** `UnitedSets-TeamTennis-1-team-sport.mp4` (58.5 s, 1080x1920, voice + sound effects, no music)
 **Covers:** `thumbnails/TeamTennis-1_thumb_A_team-sport-now.jpg` (A), `thumbnails/TeamTennis-1_thumb_B_play-for-your-team.jpg` (B)
 **Goal:** get kids 8–18 and their parents onto the spring interest list.
 **Status:** pilot. Waiting for approval before videos 2 and 3 are built.

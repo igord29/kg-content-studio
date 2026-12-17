@@ -294,6 +294,7 @@ Every video ships with a 9:16 thumbnail (Shorts, Reels and TikTok covers) and a 
 - A 3–4 word hook ("FIRST TROPHY?") above the head, plus a **big date block** (SAT · DEC / 19) and the logo. Nothing else: details go in the caption and the video.
 - 16:9: the hook and date on a teal panel at the left, the player on the right.
 - **Program promos use this same template** (Team Tennis, Dec 2026: `tools/promo-builder/tt_thumbs.py`). Swap the date block for the program's "when" (STARTS / SPRING). When the photo is a team shot, keep only the cover's player sharp and soften everyone else (portrait-mode focus), so no other face sits under the hook and no other campaign player shows. Always check this section before making any cover; the client noticed when it was skipped.
+- **Mix boys and girls across a campaign's covers** (the client flagged a Team Tennis set that was all girls). With three covers, use at least one of each, and check the set side by side before sending.
 
 **Rules for both types**
 - Text and graphics never cover a face, a player or the trophy.

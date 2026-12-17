@@ -57,8 +57,12 @@ def focus(v, x0, y0, k, sharp, head_top):
     keep = keep.filter(ImageFilter.GaussianBlur(40))
     return Image.composite(v, soft, keep), int(cut)
 
-def make(name, src, cx, face_y, head_top, sharp, w916, w169, lines, size916=190, size169=190, info=('STARTS', 'SPRING'), cx169=None):
+def make(name, src, cx, face_y, head_top, sharp, w916, w169, lines, size916=190, size169=190, info=('STARTS', 'SPRING'), cx169=None, pad_top=0):
     img = Image.open(src).convert('RGB')
+    if pad_top:   # player near the top edge: extend upward with a blurred stretch of the top strip (it sits in the soft zone anyway)
+        top = img.crop((0, 0, img.width, 160)).resize((img.width, pad_top + 160)).filter(ImageFilter.GaussianBlur(30))
+        ext = Image.new('RGB', (img.width, img.height + pad_top)); ext.paste(top, (0, 0)); ext.paste(img, (0, pad_top))
+        img, face_y, head_top = ext, face_y + pad_top, head_top + pad_top
     # 9:16: player fills the frame, hook above the head, block lower right, logo lower left
     c = crop(img, cx, face_y, w916, 9 / 16, 0.40); k = 1920 / c.height
     y0 = max(0, min(img.height - c.height, face_y - 0.40 * c.height))
@@ -83,7 +87,9 @@ def make(name, src, cx, face_y, head_top, sharp, w916, w169, lines, size916=190,
     hz.convert('RGB').save(f'{OUT}/{name}-16x9.jpg', quality=92)
 
 if __name__ == '__main__':
-    # face centre, head top and the player's own x range (all in source px); one player per video, never on two covers
-    make('TeamTennis-1', 'src/p3863.jpg', 733, 493, 341, (505, 965), 600, 760, [('YOUR FIRST', WHITE), ('TEAM?', LIME)])
+    # face centre, head top and the player's own x range (all in source px); one player per video, never on two covers,
+    # boys and girls both represented
+    make('TeamTennis-1', 'src/p3853.jpg', 600, 964, 872, (445, 800), 600, 760, [('YOUR FIRST', WHITE), ('TEAM?', LIME)])
     make('TeamTennis-2', 'src/p3863.jpg', 1120, 520, 368, (935, 1335), 600, 760, [('PARENTS,', WHITE), ('READY?', LIME)])
-    make('TeamTennis-3', 'src2/p3289.jpg', 1275, 341, 245, (1100, 1460), 600, 760, [('WHAT IS', WHITE), ('TEAM TENNIS?', LIME)], size916=165, size169=140)
+    make('TeamTennis-3', 'src2/p3289.jpg', 640, 273, 160, (545, 775), 600, 760, [('WHAT IS', WHITE), ('TEAM TENNIS?', LIME)],
+         size916=165, size169=140, pad_top=260)

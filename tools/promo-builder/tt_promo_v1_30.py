@@ -31,16 +31,16 @@ GRADE = ("eq=contrast=1.10:saturation=1.28:brightness=0.01:gamma=0.97,"
 GRADE_OWN = "curves=all='0/0 0.25/0.22 0.6/0.55 0.85/0.74 1/0.86'," + GRADE
 
 # ---- voice: one ElevenLabs take (Jessica), cut into lines at the pauses ----------------------------
-sys.path.insert(0, 'vo'); from words import W1  # noqa: E402
-TAKES = {1: (W1, 'vo/vo30.wav')}
+sys.path.insert(0, 'vo'); from words import W1, W2  # noqa: E402
+TAKES = {1: (W1, 'vo/vo30.wav'), 2: (W2, 'vo/vip.wav')}   # take 2: the venue line, re-recorded with member clubs
 LINES = [('c', 1, 3.21, 7.40), ('d', 1, 7.40, 8.78), ('e', 1, 8.78, 10.70),
-         ('f', 1, 10.70, 11.99), ('g', 1, 11.99, 13.37), ('h', 1, 13.37, 15.76), ('i', 1, 15.76, 19.19),
+         ('f', 1, 10.70, 11.99), ('h', 2, 0.00, 4.72), ('i', 1, 15.76, 19.19),
          ('j', 1, 19.19, 22.45), ('k', 1, 22.45, 24.72)]
 # the video opens on the team's own chant (6599, ~2.7 s of real sound) and the UnitedSets chant (6601) plays
 # between "spots are limited" and the call to action, so those two gaps hold the chants
 OPEN_CHANT = ('src/m6599.mp4', 2.45, 3.50)     # "1, 2, 3, team tennis!" and the cheer dying away under the first line
 END_CHANT = ('src/m6601.mp4', 8.05, 2.55)      # "1, 2, 3... UnitedSets!"
-GAP = dict(c=3.15, d=0.29, e=0.06, f=0.29, g=0.06, h=0.25, i=0.29, j=0.25, k=END_CHANT[2] + 0.25)
+GAP = dict(c=3.00, d=0.27, e=0.06, f=0.27, h=0.20, i=0.27, j=0.25, k=END_CHANT[2] + 0.15)
 SCALE = 1.0
 TL, t = {}, 0.0
 for key, take, a, b in LINES:
@@ -49,7 +49,7 @@ for key, take, a, b in LINES:
     TL[key] = dict(t=round(t, 3), d=round(b - a, 3), take=take, a=a, b=b, words=words)
     t += b - a
 VO_END = t
-TOTAL = round(VO_END + 1.70, 3)
+TOTAL = round(VO_END + 1.45, 3)
 
 def L(key, off=0.0):
     return round(TL[key]['t'] + off, 3)
@@ -75,12 +75,12 @@ S = [
     dict(n='walk', at=L('d', -0.10), k='clip', src=WALK, inp=0.85, cx=0.5, cy=0.5, h=1.0, z=1.06, own=True, tr=('cut', 0)),  # the team walks out
     dict(n='backs', at=L('e', -0.05), k='framed', img='src2/p1767.jpg', ang=-2, fy=880, fh=840, own=True, tr=('slideleft', 0.18)),
     dict(n='coach', at=L('f', -0.10), k='framed', img='src2/p3289.jpg', ang=2, own=True, tr=('cut', 0)),
-    dict(n='matches', at=L('g', -0.05), k='framed', img='src2/p3282.jpg', ang=-2, own=True, tr=('fadewhite', 0.14)),
-    dict(n='vip', at=L('h', -0.12), k='card', bg=(OWN6593, 2.6), tr=('zoomin', 0.20)),
+    dict(n='vip', at=L('h', -0.12), k='card', bg=(OWN6593, 2.6), tr=('fadewhite', 0.14)),
+    dict(n='member', at=W('h', 6, -0.05), k='clip', src='src2/m2309.mp4', inp=1.9, cx=0.5, cy=0.42, h=0.85, z=1.08, own=True, tr=('zoomin', 0.20)),  # the team at a club, USTA backdrop
     dict(n='age_a', at=L('i', -0.10), k='framed', img='src2/p7442.jpg', ang=-2, fy=790, fh=740, cap_y=None, own=True, tr=('cut', 0)),
     dict(n='age_b', at=W('i', 2, -0.05), k='framed', img='src2/p2350.jpg', ang=2, fy=790, fh=740, cap_y=None, own=True, tr=('slideup', 0.20)),
     dict(n='utr', at=W('i', 4, -0.05), k='card', bg=(OWN6596, 5.0), tr=('circleopen', 0.25)),
-    dict(n='won', at=L('j', -0.10), k='clip', src=PIZZA, inp=0.55, cx=0.5, cy=0.5, h=1.0, z=1.06, own=True, tr=('cut', 0)),  # right after "you guys beat them!"
+    dict(n='season', at=L('j', -0.10), k='framed', img='src2/p3282.jpg', ang=-2, own=True, tr=('cut', 0)),  # players on court
     dict(n='spots', at=W('j', 5, -0.05), k='card', bg=('src/m6599.mp4', 1.0), tr=('fadewhite', 0.14)),
     dict(n='cheer', at=L('j', TL['j']['d'] + 0.15), k='clip', src=END_CHANT[0], inp=END_CHANT[1], cx=0.5, cy=0.5, h=0.85, z=1.12, own=True, tr=('cut', 0)),  # "1, 2, 3... UnitedSets!"
     dict(n='end', at=L('k', -0.10), k='card', bg=(WALK, 0.5), tr=('cut', 0)),
@@ -272,6 +272,10 @@ ev.append(f"Dialogue: 2,{ts(v0+0.10)},{ts(v1)},Slam,,0,0,0,,{{\\move({cx},{560},
 line(L('h', 0.05), v1, 'MATCH PLAY AT', 70, 960)
 slam(W('h', 3), v1, 'VIP', 230, 1130, LIME)
 slam(W('h', 4), v1, 'COUNTRY CLUB', 120, 1300)
+m0 = SH('member')['at']; m1 = m0 + SH('member')['d']
+line(m0 + 0.08, m1, 'AND AT', 80, 1110)
+slam(W('h', 8), m1, f'{Lc}MEMBER CLUB', 130, 1240)
+slam(W('h', 10), m1, 'ORGANIZATIONS', 100, 1365)
 
 # ages 8-18 under the two team photos (youngest group, then the teens)
 a0, a1 = SH('age_a')['at'], SH('utr')['at']
@@ -332,11 +336,11 @@ SFX = [('boom', at('open') + (4.48 - OPEN_CHANT[1]), 0.6),
        ('whoosh', at('usta') - 0.12, 0.6), ('pop', W('c', 2), 0.8), ('pop', W('c', 5), 0.6),
        ('whoosh', at('brand') - 0.10, 0.5), ('boom', W('c', 7), 0.7),
        ('whip', at('walk') - 0.08, 0.6), ('whip', at('backs') - 0.08, 0.6), ('shutter-modern', at('backs') + 0.05, 0.6),
-       ('shutter-modern', at('coach') + 0.03, 0.6), ('whoosh', at('matches') - 0.08, 0.5), ('shutter-modern', at('matches') + 0.05, 0.6),
-       ('whoosh', at('vip') - 0.12, 0.6), ('pop', at('vip') + 0.20, 0.8), ('boom', W('h', 3), 0.7),
+       ('shutter-modern', at('coach') + 0.03, 0.6),
+       ('whoosh', at('vip') - 0.12, 0.6), ('pop', at('vip') + 0.20, 0.8), ('boom', W('h', 3), 0.7), ('whoosh', at('member') - 0.12, 0.5), ('boom', W('h', 8), 0.6),
        ('shutter-modern', at('age_a') + 0.03, 0.6), ('shutter-modern', at('age_b') + 0.03, 0.6), ('boom', W('i', 1), 0.7),
        ('whoosh', at('utr') - 0.12, 0.6)] + [('pop', W('i', 6) + 0.16 * k, 0.7) for k in range(3)] + [
-       ('whoosh', at('spots') - 0.1, 0.5),
+       ('shutter-modern', at('season') + 0.03, 0.6), ('whoosh', at('spots') - 0.1, 0.5),
        ('boom', W('j', 6), 0.7), ('boom', W('j', 8), 0.8), ('boom', at('cheer') + (9.84 - END_CHANT[1]), 0.6),
        ('whoosh', e0 - 0.15, 0.6), ('boom', e0 + 0.05, 0.9), ('ding', W('k', 4), 0.6)]
 

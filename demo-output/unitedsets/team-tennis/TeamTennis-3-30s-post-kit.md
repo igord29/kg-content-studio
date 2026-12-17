@@ -9,7 +9,7 @@
 2. Junior Team Tennis: Who, Where, When and How to Join
 3. Parents Ask, We Answer: USTA Junior Team Tennis 🎾
 
-## Short description (Shorts / Reels / TikTok caption)
+## Short description (YouTube Shorts)
 What is Junior Team Tennis? 🎾 Kids play on a team and compete together against other teams. Ages 8–18 at three UTR levels (1–3, 3–5, 5–8). Matches at VIP Country Club and member club organizations. Starts this spring, and spots are limited. Join the waitlist at the link in bio.
 
 ## Long description (YouTube / Facebook)
@@ -30,6 +30,26 @@ UnitedSets, USTA Junior Team Tennis, what is junior team tennis, junior team ten
 
 ## Hashtags (Instagram / TikTok)
 #UnitedSets #JuniorTennis #USTA #JuniorTeamTennis #TeamTennis #YouthTennis #KidsTennis #TennisParents #UTR #SpringTennis
+
+## Instagram post (Reels caption, ready to paste)
+> What is Junior Team Tennis? Answered in 30 seconds 🎾
+> ✅ Kids play on a team and compete against other teams
+> ✅ Ages 8–18 at three UTR levels: 1–3, 3–5, 5–8
+> ✅ Matches at VIP Country Club and member club organizations
+> ✅ Starts this spring
+> Spots are limited. Join the waitlist at the link in bio 👆
+>
+> #UnitedSets #JuniorTennis #USTA #JuniorTeamTennis #TeamTennis #YouthTennis #KidsTennis #TennisParents #UTR #SpringTennis
+
+Cover: `thumbnails/TeamTennis-3-30s_thumb_9x16.jpg`. On the grid, Instagram shows the centre 4:5 of it, and the hook and player sit inside that.
+
+## TikTok
+> What is Junior Team Tennis? 🎾 Teams, ages 8–18, three UTR levels, matches at VIP Country Club and member clubs, starting this spring. Join the waitlist, link in bio.
+>
+> #tennis #juniortennis #usta #teamtennis #tennistiktok #fyp
+
+## Facebook
+> What is Junior Team Tennis? Kids play on a team and compete together against other teams. Ages 8 to 18, at three UTR levels (1–3, 3–5, 5–8). Matches at VIP Country Club and member club organizations, starting this spring. Spots are limited. Join the waitlist: https://unitedsets.com
 
 ## Pinned comment
 Got another question about Junior Team Tennis? Drop it below 👇 Spring spots are limited, so join the waitlist at the link in bio.

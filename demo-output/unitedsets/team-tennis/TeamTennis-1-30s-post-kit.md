@@ -10,7 +10,7 @@
 2. Your Team Has Your Back 🎾 Spring Spots Are Limited
 3. 1, 2, 3… UNITEDSETS! 🎾 Junior Team Tennis Is Coming This Spring
 
-## Short description (Shorts / Reels / TikTok caption)
+## Short description (YouTube Shorts)
 1, 2, 3… TEAM TENNIS! 🎾 USTA Junior Team Tennis with UnitedSets: real coaching, and match play at VIP Country Club and at member club organizations. Ages 8–18 across three UTR levels. Spring season, spots limited. Join the waitlist at the link in bio.
 
 ## Long description (YouTube / Facebook)
@@ -31,6 +31,24 @@ UnitedSets, USTA Junior Team Tennis, junior team tennis, member clubs, junior te
 
 ## Hashtags (Instagram / TikTok)
 #UnitedSets #JuniorTennis #USTA #JuniorTeamTennis #TeamTennis #YouthTennis #KidsTennis #TennisKids #UTR #TennisParents #SpringTennis
+
+## Instagram post (Reels caption, ready to paste)
+> 1, 2, 3… TEAM TENNIS! 🎾
+> Tennis is a team sport now. This spring, UnitedSets brings USTA Junior Team Tennis to our players: real coaching, and match play at VIP Country Club and member club organizations.
+> Ages 8–18 · three UTR levels: 1–3, 3–5, 5–8.
+> Spots are limited. Join the waitlist at the link in bio 👆
+>
+> #UnitedSets #JuniorTennis #USTA #JuniorTeamTennis #TeamTennis #YouthTennis #KidsTennis #TennisKids #TennisParents #UTR #SpringTennis
+
+Cover: `thumbnails/TeamTennis-1-30s_thumb_9x16.jpg`. On the grid, Instagram shows the centre 4:5 of it, and the hook and player sit inside that.
+
+## TikTok
+> Tennis is a team sport now 🎾 USTA Junior Team Tennis with UnitedSets, ages 8–18, this spring. Spots are limited: join the waitlist, link in bio.
+>
+> #tennis #juniortennis #usta #teamtennis #tennistiktok #fyp
+
+## Facebook
+> Tennis is a team sport now. 🎾 This spring, UnitedSets brings USTA Junior Team Tennis to players ages 8 to 18, at three UTR levels (1–3, 3–5, 5–8), with real coaching and match play at VIP Country Club and member club organizations. Spots are limited. Join the waitlist: https://unitedsets.com
 
 ## Pinned comment
 Spots are limited for spring 🎾 Which level is your player: UTR 1–3, 3–5 or 5–8? Join the waitlist at the link in bio and we'll reach out with details.

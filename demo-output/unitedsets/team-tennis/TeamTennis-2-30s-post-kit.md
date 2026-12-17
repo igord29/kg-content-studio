@@ -1,7 +1,7 @@
 # Team Tennis promo 2 of 3, 30 s: "For parents"
 
 **File:** `UnitedSets-TeamTennis-2-for-parents-30s.mp4` (29.5 s, 1080x1920, voice + sound effects, no music)
-**Covers:** `thumbnails/TeamTennis-2-30s_thumb_A_a-team-for-your-kid.jpg` (A), `thumbnails/TeamTennis-2-30s_thumb_B_make-friends.jpg` (B)
+**Thumbnails (house template):** `thumbnails/TeamTennis-2-30s_thumb_9x16.jpg` (Shorts, Reels, TikTok) and `thumbnails/TeamTennis-2-30s_thumb_16x9.jpg` (YouTube, Facebook)
 **Voice:** Brian (warm, aimed at parents). **Footage:** 100% the team's own clips and photos, no stock.
 
 ## Titles (pick one)

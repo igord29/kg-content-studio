@@ -1,7 +1,7 @@
 # Team Tennis promo 1 of 3, 30 s cut: "Tennis is a team sport now"
 
 **File:** `UnitedSets-TeamTennis-1-team-sport-30s.mp4` (31.0 s, 1080x1920, voice + the team's real chants + sound effects, no music)
-**Covers:** `thumbnails/TeamTennis-1-30s_thumb_A_team-sport-now.jpg` (A, the walkout), `thumbnails/TeamTennis-1-30s_thumb_B_your-team-has-your-back.jpg` (B)
+**Thumbnails (house template):** `thumbnails/TeamTennis-1-30s_thumb_9x16.jpg` (Shorts, Reels, TikTok) and `thumbnails/TeamTennis-1-30s_thumb_16x9.jpg` (YouTube, Facebook)
 **Replaces:** the 60 s version, at the client's request for a more condensed 30 s cut.
 **Footage:** 100% the team's own clips and photos, no stock. It opens on the whole team chanting "1, 2, 3, TEAM TENNIS!" and its last shot is the team at the net chanting "1, 2, 3… UNITEDSETS!", both with their real sound.
 

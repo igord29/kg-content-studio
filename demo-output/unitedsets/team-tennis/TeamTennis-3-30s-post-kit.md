@@ -1,7 +1,7 @@
 # Team Tennis promo 3 of 3, 30 s: "What is Junior Team Tennis?" (Q&A)
 
 **File:** `UnitedSets-TeamTennis-3-qa-30s.mp4` (29.6 s, 1080x1920, two voices + sound effects, no music)
-**Covers:** `thumbnails/TeamTennis-3-30s_thumb_A_what-is-junior-team-tennis.jpg` (A), `thumbnails/TeamTennis-3-30s_thumb_B_ages-levels-spring.jpg` (B)
+**Thumbnails (house template):** `thumbnails/TeamTennis-3-30s_thumb_9x16.jpg` (Shorts, Reels, TikTok) and `thumbnails/TeamTennis-3-30s_thumb_16x9.jpg` (YouTube, Facebook)
 **Format:** Jessica asks the five questions parents ask, Brian answers. **Footage:** 100% the team's own clips and photos, no stock.
 
 ## Titles (pick one)

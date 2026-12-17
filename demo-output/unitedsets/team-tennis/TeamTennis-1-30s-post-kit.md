@@ -1,17 +1,17 @@
 # Team Tennis promo 1 of 3, 30 s cut: "Tennis is a team sport now"
 
-**File:** `UnitedSets-TeamTennis-1-team-sport-30s.mp4` (30.0 s, 1080x1920, voice + sound effects, no music)
+**File:** `UnitedSets-TeamTennis-1-team-sport-30s.mp4` (30.7 s, 1080x1920, voice + the team's real chants + sound effects, no music)
 **Covers:** `thumbnails/TeamTennis-1-30s_thumb_A_team-sport-now.jpg` (A, the walkout), `thumbnails/TeamTennis-1-30s_thumb_B_your-team-has-your-back.jpg` (B)
 **Replaces:** the 60 s version, at the client's request for a more condensed 30 s cut.
-**Footage:** 100% the team's own clips and photos, no stock. The opening is a Nov 11 player alone, lunging for a forehand in slow motion, for the "solo sport?" contrast.
+**Footage:** 100% the team's own clips and photos, no stock. It opens on the whole team chanting "1, 2, 3, TEAM TENNIS!" and its last shot is the team at the net chanting "1, 2, 3… UNITEDSETS!", both with their real sound.
 
 ## Titles (pick one)
 1. Tennis Is a Team Sport Now 🎾 USTA Junior Team Tennis, Ages 8–18
 2. Your Team Has Your Back 🎾 Spring Spots Are Limited
-3. Think Tennis Is a Solo Sport? Think Again.
+3. 1, 2, 3… UNITEDSETS! 🎾 Junior Team Tennis Is Coming This Spring
 
 ## Short description (Shorts / Reels / TikTok caption)
-Think tennis is a solo sport? Think again. 🎾 USTA Junior Team Tennis with UnitedSets: real coaching, real matches, match play at VIP Country Club. Ages 8–18 across three UTR levels. Spring season, spots limited. Join the interest list at the link in bio.
+1, 2, 3… TEAM TENNIS! 🎾 USTA Junior Team Tennis with UnitedSets: real coaching, real matches, match play at VIP Country Club. Ages 8–18 across three UTR levels. Spring season, spots limited. Join the interest list at the link in bio.
 
 ## Long description (YouTube / Facebook)
 Tennis is a team sport now.

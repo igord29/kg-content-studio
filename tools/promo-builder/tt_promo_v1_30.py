@@ -33,19 +33,23 @@ GRADE_OWN = "curves=all='0/0 0.25/0.22 0.6/0.55 0.85/0.74 1/0.86'," + GRADE
 # ---- voice: one ElevenLabs take (Jessica), cut into lines at the pauses ----------------------------
 sys.path.insert(0, 'vo'); from words import W1  # noqa: E402
 TAKES = {1: (W1, 'vo/vo30.wav')}
-LINES = [('a', 1, 0.00, 1.98), ('b', 1, 1.98, 3.21), ('c', 1, 3.21, 7.40), ('d', 1, 7.40, 8.78), ('e', 1, 8.78, 10.70),
+LINES = [('c', 1, 3.21, 7.40), ('d', 1, 7.40, 8.78), ('e', 1, 8.78, 10.70),
          ('f', 1, 10.70, 11.99), ('g', 1, 11.99, 13.37), ('h', 1, 13.37, 15.76), ('i', 1, 15.76, 19.19),
          ('j', 1, 19.19, 22.45), ('k', 1, 22.45, 24.72)]
-GAP = dict(a=0.15, b=0.05, c=0.20, d=0.30, e=0.05, f=0.25, g=0.05, h=0.30, i=0.25, j=0.30, k=0.30)
-SCALE = 1.15
+# the video opens on the team's own chant (6599, ~2.7 s of real sound) and the UnitedSets chant (6601) plays
+# between "spots are limited" and the call to action, so those two gaps hold the chants
+OPEN_CHANT = ('src/m6599.mp4', 2.45, 3.50)     # "1, 2, 3, team tennis!" and the cheer dying away under the first line
+END_CHANT = ('src/m6601.mp4', 8.05, 2.55)      # "1, 2, 3... UnitedSets!"
+GAP = dict(c=3.15, d=0.29, e=0.06, f=0.29, g=0.06, h=0.25, i=0.29, j=0.25, k=END_CHANT[2] + 0.25)
+SCALE = 1.0
 TL, t = {}, 0.0
 for key, take, a, b in LINES:
-    t += GAP[key] * (SCALE if key != 'a' else 1.0)
+    t += GAP[key] * SCALE
     words = [(w, s - a, e - a) for (w, s, e) in TAKES[take][0] if s >= a - 0.01 and s < b]
     TL[key] = dict(t=round(t, 3), d=round(b - a, 3), take=take, a=a, b=b, words=words)
     t += b - a
 VO_END = t
-TOTAL = round(VO_END + 2.75, 3)
+TOTAL = round(VO_END + 1.70, 3)
 
 def L(key, off=0.0):
     return round(TL[key]['t'] + off, 3)
@@ -65,11 +69,10 @@ for key, take, a, b in LINES:
 OWN6593, OWN6596 = 'src/m6593.mp4', 'src/m6596.mp4'
 WALK, PIZZA = 'src2/m1814.mp4', 'src2/m1817.mp4'
 S = [
-    dict(n='hook', at=0.0, k='clip', src=OWN6596, inp=0.35, speed=0.6, cx=0.56, cy=0.47, h=0.66, z=1.10, own=True, tr=('fadewhite', 0.14)),  # one player alone, lunging forehand in slow motion
-    dict(n='walk', at=L('b', -0.08), k='clip', src=WALK, inp=0.85, cx=0.5, cy=0.5, h=1.0, z=1.06, own=True, tr=('slideup', 0.20)),  # the team walks out
-    dict(n='usta', at=L('c', -0.12), k='card', bg=(OWN6596, 2.0), tr=('zoomin', 0.20)),
+    dict(n='open', at=0.0, k='clip', src=OPEN_CHANT[0], inp=OPEN_CHANT[1], cx=0.5, cy=0.5, h=0.72, z=1.10, own=True, tr=('zoomin', 0.20)),  # the team chants "team tennis!"
+    dict(n='usta', at=L('c', -0.12), k='card', bg=('src/m6599.mp4', 6.0), tr=('slideup', 0.20)),
     dict(n='brand', at=W('c', 6), k='card', bg=(PIZZA, 3.0), tr=('circleopen', 0.25)),
-    dict(n='girl', at=L('d', -0.10), k='clip', src=OWN6596, inp=4.0, cx=0.5, cy=0.5, h=1.0, z=1.08, own=True, tr=('cut', 0)),
+    dict(n='walk', at=L('d', -0.10), k='clip', src=WALK, inp=0.85, cx=0.5, cy=0.5, h=1.0, z=1.06, own=True, tr=('cut', 0)),  # the team walks out
     dict(n='backs', at=L('e', -0.05), k='framed', img='src2/p1767.jpg', ang=-2, fy=880, fh=840, own=True, tr=('slideleft', 0.18)),
     dict(n='coach', at=L('f', -0.10), k='framed', img='src2/p3289.jpg', ang=2, own=True, tr=('cut', 0)),
     dict(n='matches', at=L('g', -0.05), k='framed', img='src2/p3282.jpg', ang=-2, own=True, tr=('fadewhite', 0.14)),
@@ -77,8 +80,9 @@ S = [
     dict(n='age_a', at=L('i', -0.10), k='framed', img='src2/p7442.jpg', ang=-2, fy=790, fh=740, cap_y=None, own=True, tr=('cut', 0)),
     dict(n='age_b', at=W('i', 2, -0.05), k='framed', img='src2/p2350.jpg', ang=2, fy=790, fh=740, cap_y=None, own=True, tr=('slideup', 0.20)),
     dict(n='utr', at=W('i', 4, -0.05), k='card', bg=(OWN6596, 5.0), tr=('circleopen', 0.25)),
-    dict(n='spring', at=L('j', -0.10), k='framed', img='src2/p3675.jpg', ang=-2, own=True, tr=('cut', 0)),
-    dict(n='spots', at=W('j', 5, -0.05), k='card', bg=(OWN6596, 1.0), tr=('zoomin', 0.25)),
+    dict(n='won', at=L('j', -0.10), k='clip', src=PIZZA, inp=0.55, cx=0.5, cy=0.5, h=1.0, z=1.06, own=True, tr=('cut', 0)),  # right after "you guys beat them!"
+    dict(n='spots', at=W('j', 5, -0.05), k='card', bg=('src/m6599.mp4', 1.0), tr=('fadewhite', 0.14)),
+    dict(n='cheer', at=L('j', TL['j']['d'] + 0.15), k='clip', src=END_CHANT[0], inp=END_CHANT[1], cx=0.5, cy=0.5, h=0.85, z=1.12, own=True, tr=('cut', 0)),  # "1, 2, 3... UnitedSets!"
     dict(n='end', at=L('k', -0.10), k='card', bg=(WALK, 0.5), tr=('cut', 0)),
 ]
 SI = {s['n']: k for k, s in enumerate(S)}
@@ -242,13 +246,21 @@ for key, *_ in LINES:
             fs = CAP_FS + 18 if key == 'a' else CAP_FS
             ev.append(f"Dialogue: 3,{ts(s0 if wi else s0 - 0.04)},{ts(w_end)},Cap,,0,0,0,,{{\\an5\\pos({cx},{cap_y(s0)})\\fs{fs}}}{pop}{txt}")
 
+# --- the two real chants
+o0, o1 = SH('open')['at'], SH('usta')['at']
+line(o0 + 0.08, o1, '1, 2, 3…', 96, 470)
+slam(o0 + (4.48 - OPEN_CHANT[1]), o1 + 0.05, f'{Lc}TEAM TENNIS!', 140, 600)
+h0 = SH('cheer')['at']; h1 = h0 + SH('cheer')['d']
+line(h0 + (8.22 - END_CHANT[1]), h1, '1, 2, 3…', 96, 470)
+slam(h0 + (9.84 - END_CHANT[1]), h1, f'{Lc}UNITEDSETS!', 140, 600)
+
 # --- cards
 c0, c1 = SH('usta')['at'], SH('brand')['at']
 line(c0 + 0.17, c1, 'THIS IS', 64, 640)
 slam(W('c', 2), c1, 'USTA', 220, 830, LIME)
 slam(W('c', 3), c1, 'JUNIOR TEAM', 120, 1020)
 slam(W('c', 5), c1, 'TENNIS', 170, 1170)
-b1 = SH('girl')['at']
+b1 = SH('walk')['at']
 line(c1 + 0.05, b1, 'WITH', 64, 1150)
 slam(W('c', 7), b1, 'UNITEDSETS', 130, 1270, LIME)
 
@@ -316,25 +328,31 @@ open('promo.ass', 'w').write(ass)
 
 # ---- audio ------------------------------------------------------------------------------------------
 def at(name): return SH(name)['at']
-SFX = [('pop', L('a', 0.0), 0.7),
-       ('boom', at('walk'), 0.9), ('whip', at('walk') - 0.10, 0.7),
+SFX = [('boom', at('open') + (4.48 - OPEN_CHANT[1]), 0.6),
        ('whoosh', at('usta') - 0.12, 0.6), ('pop', W('c', 2), 0.8), ('pop', W('c', 5), 0.6),
        ('whoosh', at('brand') - 0.10, 0.5), ('boom', W('c', 7), 0.7),
-       ('clack', at('girl') + 0.45, 0.6), ('whip', at('backs') - 0.08, 0.6), ('shutter-modern', at('backs') + 0.05, 0.6),
+       ('whip', at('walk') - 0.08, 0.6), ('whip', at('backs') - 0.08, 0.6), ('shutter-modern', at('backs') + 0.05, 0.6),
        ('shutter-modern', at('coach') + 0.03, 0.6), ('whoosh', at('matches') - 0.08, 0.5), ('shutter-modern', at('matches') + 0.05, 0.6),
        ('whoosh', at('vip') - 0.12, 0.6), ('pop', at('vip') + 0.20, 0.8), ('boom', W('h', 3), 0.7),
        ('shutter-modern', at('age_a') + 0.03, 0.6), ('shutter-modern', at('age_b') + 0.03, 0.6), ('boom', W('i', 1), 0.7),
        ('whoosh', at('utr') - 0.12, 0.6)] + [('pop', W('i', 6) + 0.16 * k, 0.7) for k in range(3)] + [
-       ('shutter-modern', at('spring') + 0.03, 0.6), ('whoosh', at('spots') - 0.1, 0.5),
-       ('boom', W('j', 6), 0.7), ('boom', W('j', 8), 0.8),
+       ('whoosh', at('spots') - 0.1, 0.5),
+       ('boom', W('j', 6), 0.7), ('boom', W('j', 8), 0.8), ('boom', at('cheer') + (9.84 - END_CHANT[1]), 0.6),
        ('whoosh', e0 - 0.15, 0.6), ('boom', e0 + 0.05, 0.9), ('ding', W('k', 4), 0.6)]
 
 ins, fca, labels = [], [], []
 for k, (key, *_r) in enumerate(LINES):
     ins += ['-i', f'vo/lines/{key}.wav']
     fca.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={int(TL[key]['t']*1000)}:all=1[vo{k}]"); labels.append(f'[vo{k}]')
+# the team's own chants, with their real sound
+NAT = [('nat_open', *OPEN_CHANT, at('open')), ('nat_cheer', *END_CHANT, at('cheer'))]
+for name, src_, a_, d_, t_ in NAT:
+    ff(['-ss', f'{a_}', '-t', f'{d_}', '-i', src_, '-vn', '-af', 'afade=t=in:d=0.03,areverse,afade=t=in:d=0.45,areverse', '-ar', '48000', '-ac', '1', f'vo/lines/{name}.wav'])
+    k = len(labels)
+    ins += ['-i', f'vo/lines/{name}.wav']
+    fca.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-3,adelay={int(t_*1000)}:all=1[n{k}]"); labels.append(f'[n{k}]')
 for j, (name, at, vol) in enumerate(SFX):
-    n = len(LINES) + j
+    n = len(LINES) + len(NAT) + j
     ins += ['-i', f'sfx/{name}.wav']
     fca.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,volume={vol*0.55},adelay={int(max(0,at)*1000)}:all=1[s{j}]"); labels.append(f'[s{j}]')
 fca.append(''.join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=longest,apad,atrim=duration={TOTAL},alimiter=limit=0.85[aout]")
@@ -413,7 +431,9 @@ json.dump({
     'video': out, 'aspect': '9:16', 'width': OW, 'height': OH, 'fps': FPS, 'duration': TOTAL,
     'target_duration': [28, 31],
     'shots': [{'t0': x['at'], 'd': x['d'], 'kind': x['k'], 'trans': x['tr'][0]} for x in S],
-    'vo': [{'line': key, 'at': TL[key]['t'], 'dur': TL[key]['d'], 'file': f'vo/lines/{key}.wav'} for key, *_ in LINES],
+    'vo': [{'line': nm, 'at': round(t_, 3), 'dur': d_, 'file': f'vo/lines/{nm}.wav'} for nm, _s, _a, d_, t_ in NAT[:1]] +
+          [{'line': key, 'at': TL[key]['t'], 'dur': TL[key]['d'], 'file': f'vo/lines/{key}.wav'} for key, *_ in LINES] +
+          [{'line': nm, 'at': round(t_, 3), 'dur': d_, 'file': f'vo/lines/{nm}.wav'} for nm, _s, _a, d_, t_ in NAT[1:]],
     'end_card': [e0, TOTAL],
     'ass': os.path.abspath('promo.ass'),
     'safe_zone': {'top': 280, 'bottom': 1500, 'side': 60},

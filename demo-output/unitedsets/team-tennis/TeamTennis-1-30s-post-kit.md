@@ -3,7 +3,7 @@
 **File:** `UnitedSets-TeamTennis-1-team-sport-30s.mp4` (30.0 s, 1080x1920, voice + sound effects, no music)
 **Covers:** `thumbnails/TeamTennis-1-30s_thumb_A_team-sport-now.jpg` (A, the walkout), `thumbnails/TeamTennis-1-30s_thumb_B_your-team-has-your-back.jpg` (B)
 **Replaces:** the 60 s version, at the client's request for a more condensed 30 s cut.
-**Footage:** the team's own clips and photos, except the opening shot (one stock player alone, for the "solo sport?" contrast).
+**Footage:** 100% the team's own clips and photos, no stock. The opening is a Nov 11 player alone, lunging for a forehand in slow motion, for the "solo sport?" contrast.
 
 ## Titles (pick one)
 1. Tennis Is a Team Sport Now 🎾 USTA Junior Team Tennis, Ages 8–18
@@ -37,6 +37,6 @@ Spots are limited for spring 🎾 Which level is your player: UTR 1–3, 3–5 o
 
 ## Notes for the poster
 - Music is not baked in. Add a track that sits about 18 dB under the voice.
-- Team footage is tagged "REAL UNITEDSETS PLAYERS" on screen. The opening shot is licensed stock (Mixkit).
+- All footage is the team's own and is tagged "REAL UNITEDSETS PLAYERS" on screen.
 - Players' faces are visible. Please confirm photo releases before posting.
 - No price is shown, by request.

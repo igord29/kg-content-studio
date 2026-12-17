@@ -1,6 +1,6 @@
 # UnitedSets USTA Junior Team Tennis promo, video 1 of 3, 30 s cut: "Tennis is a team sport now" (9:16).
-# The client asked for 30 s ("more condensed"). Same engine as tt_promo_v1.py (60 s), rebuilt around the
-# team's own photos and clips; only the opening shot is stock.
+# The client asked for 30 s ("more condensed"). Same engine as tt_promo_v1.py (60 s), rebuilt entirely on the
+# team's own photos and clips (no stock).
 # Working folder: src/ (Nov 11 clips, m*.mp4), src2/ ("Additional team photos": m1814/m1817/m2309.mp4, p*.jpg),
 #   sv/ (stock), vo/ (vo30.wav + words.py), sfx/, logo.png
 # usage: python3.13 tt_promo_v1_30.py -> out/UnitedSets-TeamTennis-1-team-sport-30s.mp4 + .qc.json
@@ -65,7 +65,7 @@ for key, take, a, b in LINES:
 OWN6593, OWN6596 = 'src/m6593.mp4', 'src/m6596.mp4'
 WALK, PIZZA = 'src2/m1814.mp4', 'src2/m1817.mp4'
 S = [
-    dict(n='hook', at=0.0, k='clip', src='sv/mx876.mp4', inp=1.45, cx=0.42, cy=0.5, h=1.0, z=1.10, tr=('fadewhite', 0.14)),  # one player, alone (stock)
+    dict(n='hook', at=0.0, k='clip', src=OWN6596, inp=0.35, speed=0.6, cx=0.56, cy=0.47, h=0.66, z=1.10, own=True, tr=('fadewhite', 0.14)),  # one player alone, lunging forehand in slow motion
     dict(n='walk', at=L('b', -0.08), k='clip', src=WALK, inp=0.85, cx=0.5, cy=0.5, h=1.0, z=1.06, own=True, tr=('slideup', 0.20)),  # the team walks out
     dict(n='usta', at=L('c', -0.12), k='card', bg=(OWN6596, 2.0), tr=('zoomin', 0.20)),
     dict(n='brand', at=W('c', 6), k='card', bg=(PIZZA, 3.0), tr=('circleopen', 0.25)),
@@ -106,10 +106,13 @@ def build_clip(i, s):
     d = s['d'] + TAIL
     n = int(round(d * FPS))
     z = s['z']
+    sp = s.get('speed', 1.0)
+    if sp != 1.0:
+        pre += f"setpts=PTS/{sp},"
     vf = (f"{pre}fps={FPS},crop={cw}:{ch}:{x}:{y},scale={OW*3//2}:{OH*3//2}:flags=lanczos,"
           f"zoompan=z='1+({z}-1)*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={OW}x{OH}:fps={FPS},"
           f"{GRADE_OWN if s.get('own') else GRADE},format=yuv420p")
-    ff(['-ss', str(s['inp']), '-t', f'{d:.3f}', '-i', src, '-vf', vf, '-frames:v', str(n), '-an',
+    ff(['-ss', str(s['inp']), '-t', f'{d * sp + 0.1:.3f}', '-i', src, '-vf', vf, '-frames:v', str(n), '-an',
         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', f'{SD}/shot_{i:02d}.mp4'])
 
 def build_still(i, s):

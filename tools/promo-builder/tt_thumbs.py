@@ -64,14 +64,25 @@ def make(name, src, cx, face_y, head_top, sharp, w916, w169, lines, size916=190,
         ext = Image.new('RGB', (img.width, img.height + pad_top)); ext.paste(top, (0, 0)); ext.paste(img, (0, pad_top))
         img, face_y, head_top = ext, face_y + pad_top, head_top + pad_top
     # 9:16: player fills the frame, hook above the head, block lower right, logo lower left
-    c = crop(img, cx, face_y, w916, 9 / 16, 0.40); k = 1920 / c.height
-    y0 = max(0, min(img.height - c.height, face_y - 0.40 * c.height))
+    # grid-safe: Instagram's grid shows the centre 1080x1350 (y 285-1635), so the hook starts at y 320
+    # and the player's head goes just under it; pad the top with soft background when the photo runs out
+    h916 = int(w916 * 16 / 9); k = 1920 / h916
+    cut_want = 320 + int(2.05 * size916) + 30
+    y0 = head_top - (cut_want + 25) / k
+    if y0 < 0:
+        need = int(-y0) + 10
+        top = img.crop((0, 0, img.width, 160)).resize((img.width, need + 160)).filter(ImageFilter.GaussianBlur(30))
+        ext = Image.new('RGB', (img.width, img.height + need)); ext.paste(top, (0, 0)); ext.paste(img, (0, need))
+        img, face_y, head_top, y0 = ext, face_y + need, head_top + need, y0 + need
+    y0 = max(0, min(img.height - h916, y0))
+    x0c = int(max(0, min(img.width - w916, cx - w916 / 2)))
+    c = img.crop((x0c, int(y0), x0c + w916, int(y0) + h916))
     x0 = max(0, min(img.width - c.width, cx - c.width / 2))
     v = finish(c.resize((1080, 1920), Image.LANCZOS)).convert('RGBA')
     v, cut = focus(v, x0, y0, k, sharp, head_top); d = ImageDraw.Draw(v)
-    hook(d, lines, 540, max(150, cut - int(size916 * 1.55)), size916)
+    hook(d, lines, 540, 320 + size916 // 2, size916)
     block(v, 700, 1300, 330, *info)
-    logo(v, 40, 1700, 170)
+    logo(v, 40, 1440, 170)
     v.convert('RGB').save(f'{OUT}/{name}-9x16.jpg', quality=92)
     # 16:9: teal panel with the hook and block on the left, the player on the right
     hz = Image.new('RGBA', (1920, 1080), TEAL + (255,))

@@ -31,11 +31,11 @@ GRADE = ("eq=contrast=1.10:saturation=1.28:brightness=0.01:gamma=0.97,"
 GRADE_OWN = "curves=all='0/0 0.25/0.22 0.6/0.55 0.85/0.74 1/0.86'," + GRADE
 
 # ---- voice: one ElevenLabs take (Jessica), cut into lines at the pauses ----------------------------
-sys.path.insert(0, 'vo'); from words import W1, W2  # noqa: E402
-TAKES = {1: (W1, 'vo/vo30.wav'), 2: (W2, 'vo/vip.wav')}   # take 2: the venue line, re-recorded with member clubs
+sys.path.insert(0, 'vo'); from words import W1, W2, W3  # noqa: E402
+TAKES = {1: (W1, 'vo/vo30.wav'), 2: (W2, 'vo/vip.wav'), 3: (W3, 'vo/wait.wav')}   # take 2: the venue line, re-recorded with member clubs
 LINES = [('c', 1, 3.21, 7.40), ('d', 1, 7.40, 8.78), ('e', 1, 8.78, 10.70),
          ('f', 1, 10.70, 11.99), ('h', 2, 0.00, 4.72), ('i', 1, 15.76, 19.19),
-         ('j', 1, 19.19, 22.45), ('k', 1, 22.45, 24.72)]
+         ('j', 1, 19.19, 22.45), ('k', 3, 0.00, 2.56)]   # take 3: "Join the waitlist. Link in bio."
 # the video opens on the team's own chant (6599, ~2.7 s of real sound) and the UnitedSets chant (6601) plays
 # between "spots are limited" and the call to action, so those two gaps hold the chants
 OPEN_CHANT = ('src/m6599.mp4', 2.45, 3.50)     # "1, 2, 3, team tennis!" and the cheer dying away under the first line
@@ -49,7 +49,7 @@ for key, take, a, b in LINES:
     TL[key] = dict(t=round(t, 3), d=round(b - a, 3), take=take, a=a, b=b, words=words)
     t += b - a
 VO_END = t
-TOTAL = round(VO_END + 1.45, 3)
+TOTAL = round(VO_END + 1.20, 3)
 
 def L(key, off=0.0):
     return round(TL[key]['t'] + off, 3)
@@ -296,11 +296,11 @@ slam(W('j', 8), s1_, 'LIMITED', 200, 1190, LIME)
 
 e0 = SH('end')['at']
 line(e0 + 0.25, TOTAL, 'JOIN THE', 90, 960)
-slam(W('k', 2), TOTAL, 'INTEREST LIST', 124, 1080, LIME)
+slam(W('k', 2), TOTAL, 'WAITLIST', 140, 1080, LIME)
 line(e0 + 0.9, TOTAL, 'USTA JUNIOR TEAM TENNIS · AGES 8–18', 50, 1195)
 line(e0 + 1.0, TOTAL, 'SPRING SEASON · SPOTS LIMITED', 50, 1260)
 line(e0 + 1.1, TOTAL, 'unitedsets.com', 60, 1340, WHITE, style='Url')
-ev.append(f"Dialogue: 2,{ts(W('k', 4))},{ts(TOTAL)},Pill,,0,0,0,,{{\\an5\\pos({cx},1432)\\fs{64}\\fad(120,0)}}"
+ev.append(f"Dialogue: 2,{ts(W('k', 3))},{ts(TOTAL)},Pill,,0,0,0,,{{\\an5\\pos({cx},1432)\\fs{64}\\fad(120,0)}}"
           r"{\fscx130\fscy130\t(0,140,\fscx100\fscy100)} LINK IN BIO ")
 
 # "real players" tag beside the logo, only while event footage is on screen
@@ -342,7 +342,7 @@ SFX = [('boom', at('open') + (4.48 - OPEN_CHANT[1]), 0.6),
        ('whoosh', at('utr') - 0.12, 0.6)] + [('pop', W('i', 6) + 0.16 * k, 0.7) for k in range(3)] + [
        ('shutter-modern', at('season') + 0.03, 0.6), ('whoosh', at('spots') - 0.1, 0.5),
        ('boom', W('j', 6), 0.7), ('boom', W('j', 8), 0.8), ('boom', at('cheer') + (9.84 - END_CHANT[1]), 0.6),
-       ('whoosh', e0 - 0.15, 0.6), ('boom', e0 + 0.05, 0.9), ('ding', W('k', 4), 0.6)]
+       ('whoosh', e0 - 0.15, 0.6), ('boom', e0 + 0.05, 0.9), ('ding', W('k', 3), 0.6)]
 
 ins, fca, labels = [], [], []
 for k, (key, *_r) in enumerate(LINES):

@@ -112,6 +112,7 @@ def check(video, meta=None):
     raw_full, _ = pcm(video)
     floor = db(raw_full)  # whole-mix level for reference
     silent, clipped, weak = [], [], []
+    has_vo = bool(m.get('vo'))   # music-only edits (no narrator) skip the voice checks instead of failing them
     for line in m['vo']:
         src, ssr = pcm(line['file'])
         peak_db = db(src)
@@ -120,9 +121,10 @@ def check(video, meta=None):
         if db(tail) > -38 or db(head) > -30: clipped.append(line['line'])
         a, b = int((line['at'] + 0.05) * sr), int((line['at'] + line['dur'] - 0.05) * sr)
         if db(full[a:b]) < -40: weak.append(line['line'])
-    c.hard('Every voice line has sound', not silent and not weak,
-           f'silent source lines {silent}, missing in the mix {weak}' if silent or weak else f"all {len(m['vo'])} lines present")
-    c.hard('No voice line cut off', not clipped, f'lines {clipped} start or end mid-sound' if clipped else 'clean starts and ends')
+    if has_vo:
+        c.hard('Every voice line has sound', not silent and not weak,
+               f'silent source lines {silent}, missing in the mix {weak}' if silent or weak else f"all {len(m['vo'])} lines present")
+        c.hard('No voice line cut off', not clipped, f'lines {clipped} start or end mid-sound' if clipped else 'clean starts and ends')
 
     # --- dead air: no long stretch without voice or effects (end card excepted) ------------
     win, gaps, run = 0.25, [], 0.0
@@ -140,16 +142,17 @@ def check(video, meta=None):
         for i in range(int(line['at'] * 16000), min(len(raw_full), int((line['at'] + line['dur']) * 16000))): mask[i] = True
     vo_seg = [x for i, x in enumerate(full) if i < len(mask) and mask[i]]
     other = [x for i, x in enumerate(full) if i < len(mask) and not mask[i] and i < e0 * 16000]
-    gap_db = db(vo_seg) - db(other)
-    c.soft('Voice clearly above effects (≥6 dB)', 6, 6 if gap_db >= 6 else 3 if gap_db >= 3 else 0, f'{gap_db:.1f} dB')
+    if has_vo:
+        gap_db = db(vo_seg) - db(other)
+        c.soft('Voice clearly above effects (≥6 dB)', 6, 6 if gap_db >= 6 else 3 if gap_db >= 3 else 0, f'{gap_db:.1f} dB')
 
     # --- hook: something said and shown in the first half-second ---------------------------
-    first_vo = min(l['at'] for l in m['vo'])
+    first_vo = min((l['at'] for l in m['vo']), default=None)
     ass = open(m['ass']).read() if os.path.exists(m.get('ass', '')) else ''
     ev = re.findall(r'^Dialogue: \d+,([\d:.]+),([\d:.]+),(\w+),[^\n]*?\\pos\((\d+),(\d+)\)[^\n]*?\\fs(\d+)[^\n]*?\}([^\n]*)$', ass, re.M)
     tsec = lambda s: sum(float(p) * f for p, f in zip(s.split(':'), (3600, 60, 1)))
     first_txt = min((tsec(a) for a, *_ in ev), default=99)
-    c.soft('Hook: voice in first 0.5s', 5, 5 if first_vo <= 0.5 else 0, f'{first_vo:.2f}s')
+    if has_vo: c.soft('Hook: voice in first 0.5s', 5, 5 if first_vo <= 0.5 else 0, f'{first_vo:.2f}s')
     c.soft('Hook: on-screen text in first 0.5s', 5, 5 if first_txt <= 0.5 else 0, f'{first_txt:.2f}s')
 
     # --- pacing --------------------------------------------------------------------------

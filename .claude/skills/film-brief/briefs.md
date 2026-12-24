@@ -1,6 +1,6 @@
 # Film brief library
 
-Eighteen reference briefs, kept verbatim. Read one only when it is called for by number or name. The working rules they share are in `AGENTS.md` under "Film and motion work".
+Eighteen reference briefs, kept verbatim. Read one only when it is called for by number or name. The working rules they share are in `SKILL.md` beside this file.
 
 | # | Name | Stack | Output |
 |---|------|-------|--------|

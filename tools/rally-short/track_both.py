@@ -1,7 +1,7 @@
 """Both players through a point. usage: python3.13 trk2.py <src> <a> <b> <seed_t> <seed_x> <seed_y> <out_dir>
 Near = biggest low box. Far = nearest-neighbour chain from a seed identified by eye. Writes <out_dir>/track.json rows [t,hx,hy,hw,hh,fx,fy]."""
 import cv2, json, sys, numpy as np
-sys.path.insert(0, '.'); from det import people
+import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from det import people
 src, a, b, st, sx, sy, out = sys.argv[1], float(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5]), float(sys.argv[6]), sys.argv[7]
 cap = cv2.VideoCapture(src); cap.set(cv2.CAP_PROP_POS_FRAMES, int(a * 30)); i = int(a * 30); R = []
 while i <= int(b * 30):

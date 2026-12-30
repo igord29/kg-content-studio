@@ -1,5 +1,5 @@
 """Rally Short builder (the Short 23 layout), driven by a config file.
-usage: python3.13 rb.py <dir>/cfg.py   (from scratchpad/hl)   env: SKIPVID=1 re-mixes audio/text only; PREVIEW=t1,t2 writes stills; CLEAN=1 stills without logo/labels
+usage: python3.13 rally_builder.py <dir>/cfg.py   (run from a work dir; paths in the config are relative to it)   env: SKIPVID=1 re-mixes audio/text only; PREVIEW=t1,t2 writes stills; CLEAN=1 stills without logo/labels
 The config has three parts split by marker lines:
   part A (constants): DIR, OUTNAME, SRC, SEG [(src0, src1, rate, kind)], PT (t0, t1 of the tracked span), BALL {frame: (x, y)}, BALLX_UNTIL,
                       optional WMAX, HMARG, FMARG
@@ -9,12 +9,13 @@ The config has three parts split by marker lines:
 Layout: match window y 250-1345 (video may sit under the top UI, text may not); it zooms out when the players are far apart."""
 import cv2, json, math, os, subprocess, sys, numpy as np
 FPS, OW, OH = 30, 1080, 1920
-FONTS = '/home/user/kg-content-studio/assets/story/fonts'; US = '/tmp/claude-0/-home-user-kg-content-studio/a80d6f28-a584-5a33-8c8f-b33e0110540d/scratchpad/us'
+HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
+FONTS = f'{REPO}/assets/story/fonts'
 CFG = open(sys.argv[1]).read(); CA, rest = CFG.split('#---B---'); CB, CS = rest.split('#---SLAMS---')
 WMAX = 1900; HMARG = 270; FMARG = 110
 exec(CA)
 WD = f'{DIR}/build'; os.makedirs(WD, exist_ok=True); os.makedirs(f'{DIR}/out', exist_ok=True)
-SFX = f'{US}/sfx'
+SFX = f'{HERE}/sfx'
 cap = cv2.VideoCapture(SRC); SW, SH = int(cap.get(3)), int(cap.get(4)); NF = int(cap.get(7))
 # ---- timeline: SEG = (src0, src1, rate, kind); rate 0 = freeze on src0 for src1 seconds ----------------
 L = []; t = 0
@@ -134,7 +135,7 @@ def to_screen(S, st, u, p):
     return (p[0] - x0) * OW / w, WINY + WINH - ch + (p[1] - y0) * OW / w
 RINGR = 34
 exec(CB)
-bug = cv2.imread(f'{US}/logo.png', cv2.IMREAD_UNCHANGED); bug = cv2.resize(bug, (92, int(92 * bug.shape[0] / bug.shape[1])))
+bug = cv2.imread(f'{REPO}/assets/story/logo.png', cv2.IMREAD_UNCHANGED); bug = cv2.resize(bug, (92, int(92 * bug.shape[0] / bug.shape[1])))
 def paste(dst, im, cx, cy):
     h, w = im.shape[:2]; x0, y0 = cx - w // 2, cy - h // 2; a = im[:, :, 3:4] / 255.0
     dst[y0:y0 + h, x0:x0 + w] = (dst[y0:y0 + h, x0:x0 + w] * (1 - a) + im[:, :, :3] * a).astype(np.uint8)
@@ -159,7 +160,7 @@ WORDS = json.load(open(f'{VD}/words.json'))
 VO_AT = [(k, t0) for k, t0 in VO_AT]
 for (a, ta), (b, tb) in zip(VO_AT, VO_AT[1:]): assert ta + VO[a] <= tb + 0.15, (a, b, ta + VO[a], tb)
 assert VO_AT[-1][1] + VO[VO_AT[-1][0]] <= TOTAL - 0.03, (VO_AT[-1][1] + VO[VO_AT[-1][0]], TOTAL)
-_cb = open('m23/_cap_block.py').read().replace('y = 1420', 'y = 1425'); _pre, _post = _cb.split('#SLAMS#')
+_pre, _post = open(f'{HERE}/cap_block.py').read().split('#SLAMS#')
 exec(_pre + '\n' + CS + '\n' + _post)
 # ---- audio ---------------------------------------------------------------------------------------------
 def mix(out):

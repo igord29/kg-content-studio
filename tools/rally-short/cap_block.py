@@ -1,5 +1,5 @@
 # Caption block for rally_builder.py: exec'd inside the builder (needs WORDS, TXT, VO, VO_AT, TOTAL, OW, WD).
-# Word-by-word captions under the match window, then the config's slam lines (#SLAMS#), then the .ass file.
+# Word-by-word captions under the match window, then the config's slam lines (the SLAMS marker), then the .ass file.
 def ts(x): x = max(0, x); return f"{int(x // 3600)}:{int(x % 3600 // 60):02d}:{x % 60:05.2f}"
 LIMEa, WHITE, CORAL = '&H3CF0D4&', '&HFFFFFF&', '&H597AFF&'; WHO = {'b': ('BRIAN', LIMEa), 'j': ('JESSICA', CORAL)}
 ev = []

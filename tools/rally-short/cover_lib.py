@@ -7,7 +7,7 @@ W, H = 1080, 1920
 ANTON = f'{REPO}/assets/story/fonts/Anton-Regular.ttf'; MONT = f'{REPO}/assets/story/fonts/Montserrat-800.ttf'
 LIME, WHITE, BLACK, RED = (212, 240, 60), (255, 255, 255), (0, 0, 0), (235, 40, 40)
 def logo(size):
-    lg = Image.open(f'{REPO}/assets/story/logo.png').convert('RGBA'); return lg.resize((size, int(size * lg.height / lg.width)), Image.LANCZOS)
+    lg = Image.open(f'{REPO}/assets/brand/unitedsets-logo.png').convert('RGBA'); return lg.resize((size, int(size * lg.height / lg.width)), Image.LANCZOS)
 def wide(fn, y0):
     """the 1080-wide match window at y0 on a blurred, darkened copy of itself, with lime rules and the logo"""
     win = Image.open(fn).convert('RGB'); win = ImageEnhance.Contrast(ImageEnhance.Color(win).enhance(1.12)).enhance(1.05)

@@ -135,7 +135,7 @@ def to_screen(S, st, u, p):
     return (p[0] - x0) * OW / w, WINY + WINH - ch + (p[1] - y0) * OW / w
 RINGR = 34
 exec(CB)
-bug = cv2.imread(f'{REPO}/assets/story/logo.png', cv2.IMREAD_UNCHANGED); bug = cv2.resize(bug, (92, int(92 * bug.shape[0] / bug.shape[1])))
+bug = cv2.imread(f'{REPO}/assets/brand/unitedsets-logo.png', cv2.IMREAD_UNCHANGED); bug = cv2.resize(bug, (92, int(92 * bug.shape[0] / bug.shape[1])))
 def paste(dst, im, cx, cy):
     h, w = im.shape[:2]; x0, y0 = cx - w // 2, cy - h // 2; a = im[:, :, 3:4] / 255.0
     dst[y0:y0 + h, x0:x0 + w] = (dst[y0:y0 + h, x0:x0 + w] * (1 - a) + im[:, :, :3] * a).astype(np.uint8)

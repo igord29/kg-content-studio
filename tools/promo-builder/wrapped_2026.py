@@ -45,7 +45,7 @@ for n in (5, 6, 8, 9): add(0.583, 'photo', (n, 'APRIL'))
 VEN = [(f'canva/DAHJlkLgZNY_0001.png', 'CHELSEA PIERS'), (f'canva/DAHO5WNbxqE_0005.png', 'VIP COUNTRY CLUB'), (f'canva/DAHO5WNbxqE_0002.png', 'PELHAM BAY PARK'), (f'canva/DAHZ50_qPB8_0019.png', 'MAMARONECK')]
 t_ven = add(1.46, 'venue', VEN[0]); add(1.6, 'venue', VEN[1]); add(1.44, 'venue', VEN[2]); add(1.25, 'venue', VEN[3])
 count = 0
-def run(season, extra_photos=(), lead_photos=()):
+def run(season, extra_photos=(), lead_photos=(), photo_time=None):
     global count
     add(1.0, 'title', season)
     for n, lab in lead_photos: add(0.45, 'photo', (n, lab))
@@ -53,10 +53,10 @@ def run(season, extra_photos=(), lead_photos=()):
     for i, c in enumerate(cs):
         count += 1; add(0.6, 'card', (c, count))
         if season == 'spring' and c[3].endswith('May 30–31') and c[2] == 'Isabella Rios': add(0.6, 'card', ((SPORTSMANSHIP[0], season, SPORTSMANSHIP[1], SPORTSMANSHIP[2]), None))
-    for n, lab in extra_photos: add(0.45, 'photo', (n, lab))
+    for n, lab in extra_photos: add((photo_time or 0.45 * len(extra_photos)) / len(extra_photos), 'photo', (n, lab))
 t_spring = S[-1][0] + S[-1][1]; run('spring', lead_photos=((11, 'MAY'), (16, 'MAY')))
-t_summer = S[-1][0] + S[-1][1]; run('summer', [(n, 'AUGUST') for n in (36, 37, 41, 44, 47, 50, 53, 57, 58)])
-t_fall = S[-1][0] + S[-1][1]; run('fall', [(n, 'OCTOBER') for n in (72, 74, 75, 76, 77, 78, 80)])
+t_summer = S[-1][0] + S[-1][1]; run('summer', [(n, 'AUGUST') for n in (37, 41, 44, 47, 50, 57, 58)], photo_time=4.05)   # 36/53 repeat a champion shown in 37/47
+t_fall = S[-1][0] + S[-1][1]; run('fall', [(n, 'OCTOBER') for n in (72, 74, 75, 76, 78, 80)], photo_time=3.15)            # 77 repeats the champion in 78
 t_stat = add(3.9, 'stat'); t_col = add(4.4, 'collage'); t_end = add(2.4, 'end')
 TOTAL = t_end + 2.4
 VO_AT = {'v1': 0.25, 'v2': 3.75, 'v3': t_ven + 0.02, 'v4': t_spring + 0.08, 'v5': t_spring + 1.35, 'v6': t_summer + 0.08, 'v7': t_summer + 1.3,
@@ -113,7 +113,7 @@ def render(t):
         logo(im, 200, W // 2, 420)
     elif kind == 'photo':
         # the whole photo, never cropped or stretched: fitted to the frame width over a blurred copy of itself
-        n, lab = data; ph = ImageEnhance.Color(img(f'big/{n}.jpg')).enhance(1.08); im = blurbg(ph, 0.4)
+        n, lab = data; ph = ImageEnhance.Color(img(f'fix/ph_{n}.jpg' if os.path.exists(f'fix/ph_{n}.jpg') else f'big/{n}.jpg')).enhance(1.08); im = blurbg(ph, 0.4)
         z = 1.0 + 0.03 * p; s = min(1040 / ph.width, 1440 / ph.height) * z
         pp = ph.resize((int(ph.width * s), int(ph.height * s)), Image.LANCZOS); x0, y0 = (W - pp.width) // 2, 900 - pp.height // 2
         im.paste(pp, (x0, y0)); dr = ImageDraw.Draw(im); dr.rectangle([x0 - 4, y0 - 4, x0 + pp.width + 3, y0 + pp.height + 3], outline=LIME, width=4)

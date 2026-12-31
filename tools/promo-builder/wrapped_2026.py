@@ -40,8 +40,8 @@ DUR = {k: float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'form
 S = []                                                   # (t0, dur, kind, data)
 def add(d, kind, data=None): t0 = S[-1][0] + S[-1][1] if S else 0.0; S.append((t0, d, kind, data)); return t0
 add(3.6, 'intro')
-for n in (1, 3, 4): add(0.5, 'photo', (n, 'JANUARY'))
-for n in (5, 7, 8, 9): add(0.5, 'photo', (n, 'APRIL'))
+for n in (1, 4): add(0.583, 'photo', (n, 'JANUARY'))          # Drive #2 and #3 carry the phone's 'AI-generated content' label: not used
+for n in (5, 6, 8, 9): add(0.583, 'photo', (n, 'APRIL'))
 VEN = [(f'canva/DAHJlkLgZNY_0001.png', 'CHELSEA PIERS'), (f'canva/DAHO5WNbxqE_0005.png', 'VIP COUNTRY CLUB'), (f'canva/DAHO5WNbxqE_0002.png', 'PELHAM BAY PARK'), (f'canva/DAHZ50_qPB8_0019.png', 'MAMARONECK')]
 t_ven = add(1.46, 'venue', VEN[0]); add(1.6, 'venue', VEN[1]); add(1.44, 'venue', VEN[2]); add(1.25, 'venue', VEN[3])
 count = 0
@@ -112,8 +112,12 @@ def render(t):
         ctext(dr, 1060, 'UNITEDSETS', font(ANTON, 150), WHITE, 8); ctext(dr, 1230, 'W R A P P E D', font(MONT, 80), WHITE, 6)
         logo(im, 200, W // 2, 420)
     elif kind == 'photo':
-        n, lab = data; ph = img(f'big/{n}.jpg'); im = cover(ph, W, H, 1.02 + 0.06 * p, 0.5, 0.35); im = ImageEnhance.Color(im).enhance(1.1)
-        dr = ImageDraw.Draw(im); dr.rectangle([0, 1560, W, 1700], fill=(0, 0, 0)); ctext(dr, 1630, lab, font(ANTON, 110), LIME); header(im)
+        # the whole photo, never cropped or stretched: fitted to the frame width over a blurred copy of itself
+        n, lab = data; ph = ImageEnhance.Color(img(f'big/{n}.jpg')).enhance(1.08); im = blurbg(ph, 0.4)
+        z = 1.0 + 0.03 * p; s = min(1040 / ph.width, 1440 / ph.height) * z
+        pp = ph.resize((int(ph.width * s), int(ph.height * s)), Image.LANCZOS); x0, y0 = (W - pp.width) // 2, 900 - pp.height // 2
+        im.paste(pp, (x0, y0)); dr = ImageDraw.Draw(im); dr.rectangle([x0 - 4, y0 - 4, x0 + pp.width + 3, y0 + pp.height + 3], outline=LIME, width=4)
+        dr.rectangle([0, 1640, W, 1740], fill=(0, 0, 0)); ctext(dr, 1690, lab, font(ANTON, 96), LIME); header(im)
     elif kind == 'venue':
         card, lab = data; c = img(card); im = blurbg(c, 0.3); s = min(880 / c.width, 1250 / c.height) * (1.0 + 0.04 * p)
         cc = c.resize((int(c.width * s), int(c.height * s)), Image.LANCZOS); im.paste(cc, ((W - cc.width) // 2, 230))

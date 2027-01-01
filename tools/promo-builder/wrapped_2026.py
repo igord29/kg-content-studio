@@ -40,23 +40,31 @@ DUR = {k: float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'form
 S = []                                                   # (t0, dur, kind, data)
 def add(d, kind, data=None): t0 = S[-1][0] + S[-1][1] if S else 0.0; S.append((t0, d, kind, data)); return t0
 add(3.6, 'intro')
-for n in (1, 4): add(0.583, 'photo', (n, 'JANUARY'))          # Drive #2 and #3 carry the phone's 'AI-generated content' label: not used
-for n in (5, 6, 8, 9): add(0.583, 'photo', (n, 'APRIL'))
+# photos without a Canva card: PHOTOS in cards.py gives each section's (photo number, name); names stay out of the repo.
+# Every section keeps its original total time (the voice-over is keyed to section starts), shared by however many photos remain.
+PH = globals().get('PHOTOS') or {'jan': [(1, ''), (4, '')], 'apr': [(n, '') for n in (5, 6, 8, 9)], 'may': [(11, ''), (16, '')],
+                                 'aug': [(n, '') for n in (37, 41, 44, 47, 50, 57, 58)], 'oct': [(n, '') for n in (72, 74, 75, 76, 78, 80)]}
+TAG = globals().get('PHOTO_TAG') or {}
+early = [(n, nm, 'JANUARY') for n, nm in PH['jan']] + [(n, nm, 'APRIL') for n, nm in PH['apr']]
+for n, nm, mo in early: add(3.5 / len(early), 'photo', (n, mo, nm))          # Drive #2 and #3 carry the phone's 'AI-generated content' label: not used
 VEN = [(f'canva/DAHJlkLgZNY_0001.png', 'CHELSEA PIERS'), (f'canva/DAHO5WNbxqE_0005.png', 'VIP COUNTRY CLUB'), (f'canva/DAHO5WNbxqE_0002.png', 'PELHAM BAY PARK'), (f'canva/DAHZ50_qPB8_0019.png', 'MAMARONECK')]
 t_ven = add(1.46, 'venue', VEN[0]); add(1.6, 'venue', VEN[1]); add(1.44, 'venue', VEN[2]); add(1.25, 'venue', VEN[3])
 count = 0
 def run(season, extra_photos=(), lead_photos=(), photo_time=None):
     global count
     add(1.0, 'title', season)
-    for n, lab in lead_photos: add(0.45, 'photo', (n, lab))
+    for n, lab, nm in lead_photos: add(0.9 / len(lead_photos), 'photo', (n, lab, nm))
     cs = [c for c in CARDS if c[1] == season]
     for i, c in enumerate(cs):
         count += 1; add(0.6, 'card', (c, count))
         if season == 'spring' and c[3].endswith('May 30–31') and c[2] == 'Isabella Rios': add(0.6, 'card', ((SPORTSMANSHIP[0], season, SPORTSMANSHIP[1], SPORTSMANSHIP[2]), None))
-    for n, lab in extra_photos: add((photo_time or 0.45 * len(extra_photos)) / len(extra_photos), 'photo', (n, lab))
-t_spring = S[-1][0] + S[-1][1]; run('spring', lead_photos=((11, 'MAY'), (16, 'MAY')))
-t_summer = S[-1][0] + S[-1][1]; run('summer', [(n, 'AUGUST') for n in (37, 41, 44, 47, 50, 57, 58)], photo_time=4.05)   # 36/53 repeat a champion shown in 37/47
-t_fall = S[-1][0] + S[-1][1]; run('fall', [(n, 'OCTOBER') for n in (72, 74, 75, 76, 78, 80)], photo_time=3.15)            # 77 repeats the champion in 78
+    for n, lab, nm in extra_photos: add(photo_time / len(extra_photos), 'photo', (n, lab, nm))
+# section lengths as first cut: fall held 23 cards + 3.15 s of photos; extra fall cards come out of the photo time
+FALL_CARDS0 = 23
+t_spring = S[-1][0] + S[-1][1]; run('spring', lead_photos=[(n, 'MAY', nm) for n, nm in PH['may']])
+t_summer = S[-1][0] + S[-1][1]; run('summer', [(n, 'AUGUST', nm) for n, nm in PH['aug']], photo_time=4.05)   # 36/53 repeat a champion shown in 37/47
+t_fall = S[-1][0] + S[-1][1]; run('fall', [(n, 'OCTOBER', nm) for n, nm in PH['oct']],
+                                  photo_time=3.15 - 0.6 * (sum(c[1] == 'fall' for c in CARDS) - FALL_CARDS0))   # 77 repeats the champion in 78
 t_stat = add(3.9, 'stat'); t_col = add(4.4, 'collage'); t_end = add(2.4, 'end')
 TOTAL = t_end + 2.4
 VO_AT = {'v1': 0.25, 'v2': 3.75, 'v3': t_ven + 0.02, 'v4': t_spring + 0.08, 'v5': t_spring + 1.35, 'v6': t_summer + 0.08, 'v7': t_summer + 1.3,
@@ -113,11 +121,16 @@ def render(t):
         logo(im, 200, W // 2, 420)
     elif kind == 'photo':
         # the whole photo, never cropped or stretched: fitted to the frame width over a blurred copy of itself
-        n, lab = data; ph = ImageEnhance.Color(img(f'fix/ph_{n}.jpg' if os.path.exists(f'fix/ph_{n}.jpg') else f'big/{n}.jpg')).enhance(1.08); im = blurbg(ph, 0.4)
+        n, lab, nm = data; ph = ImageEnhance.Color(img(f'fix/ph_{n}.jpg' if os.path.exists(f'fix/ph_{n}.jpg') else f'big/{n}.jpg')).enhance(1.08); im = blurbg(ph, 0.4)
         z = 1.0 + 0.03 * p; s = min(1040 / ph.width, 1440 / ph.height) * z
         pp = ph.resize((int(ph.width * s), int(ph.height * s)), Image.LANCZOS); x0, y0 = (W - pp.width) // 2, 900 - pp.height // 2
         im.paste(pp, (x0, y0)); dr = ImageDraw.Draw(im); dr.rectangle([x0 - 4, y0 - 4, x0 + pp.width + 3, y0 + pp.height + 3], outline=LIME, width=4)
-        dr.rectangle([0, 1640, W, 1740], fill=(0, 0, 0)); ctext(dr, 1690, lab, font(ANTON, 96), LIME); header(im)
+        if nm:   # name bar: the champion's name, then what they won and when
+            dr.rectangle([0, 1612, W, 1750], fill=(0, 0, 0)); fs = 86
+            while fs > 40 and dr.textlength(nm.upper(), font=font(ANTON, fs)) > 1010: fs -= 2
+            ctext(dr, 1660, nm.upper(), font(ANTON, fs), WHITE); ctext(dr, 1722, f"{TAG.get(n, 'CHAMPION')} · {lab}", font(MONT, 38), LIME)
+        else: dr.rectangle([0, 1640, W, 1740], fill=(0, 0, 0)); ctext(dr, 1690, lab, font(ANTON, 96), LIME)
+        header(im)
     elif kind == 'venue':
         card, lab = data; c = img(card); im = blurbg(c, 0.3); s = min(880 / c.width, 1250 / c.height) * (1.0 + 0.04 * p)
         cc = c.resize((int(c.width * s), int(c.height * s)), Image.LANCZOS); im.paste(cc, ((W - cc.width) // 2, 230))

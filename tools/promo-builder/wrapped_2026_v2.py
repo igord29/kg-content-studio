@@ -171,9 +171,11 @@ add(INTRO, 'intro')
 early = [(n, nm, 'JANUARY') for n, nm in PH['jan']] + [(n, nm, 'APRIL') for n, nm in PH['apr']]
 t_early = S[-1][0] + S[-1][1]
 for i, (n, nm, mo) in enumerate(early): add(PHOTO_D, 'photo', photo_data(n, nm, mo, TILT[i % 6]))
-VEN = [('canva/DAHJlkLgZNY_0001.png', 'CHELSEA PIERS'), ('canva/DAHO5WNbxqE_0005.png', 'VIP COUNTRY CLUB'), ('canva/DAHO5WNbxqE_0002.png', 'PELHAM BAY PARK'), ('canva/DAHZ50_qPB8_0019.png', 'MAMARONECK')]
+VEN = [(photo_path(PH['jan'][0][0]), 'OAK LANE'), ('canva/DAHJlkLgZNY_0001.png', 'CHELSEA PIERS'), ('canva/DAHO5WNbxqE_0005.png', 'VIP COUNTRY CLUB'), ('canva/DAHO5WNbxqE_0002.png', 'PELHAM BAY PARK'), ('canva/DAHZ50_qPB8_0019.png', 'MAMARONECK')]
 t_ven = S[-1][0] + S[-1][1]
-for k, ((p, lab), d) in enumerate(zip(VEN, (1.46, 1.6, 1.44, 1.25))): add(d, 'venue', dict(path=p, name=lab, sub='2026 HOST VENUE', dir=1 if k % 2 == 0 else -1))
+VEN_AT = [0.0, 1.28, 2.8, 4.6, 5.96, 7.26]                           # when vo/w3 names each venue (the year opened at Oak Lane), and its end
+snap = (lambda x: round(x / BEAT) * BEAT) if BEAT else (lambda x: x)    # each venue card starts on the beat nearest its name
+for k, (p, lab) in enumerate(VEN): add(snap(VEN_AT[k + 1]) - snap(VEN_AT[k]), 'venue', dict(path=p, name=lab, sub='2026 HOST VENUE', dir=1 if k % 2 == 0 else -1))
 GRIDS = {'spring': (6, 16), 'summer': (3,), 'fall': (2, 14)}          # card index where a 2x2 grid of four begins; the rest come in pairs
 MARK = {}
 UNITS = {}                                                          # start time of every pair, grid or card, per season (the sportsmanship card is not one)
@@ -221,7 +223,7 @@ TAKE = [('v1', 0.12, "This was UnitedSets... twenty twenty-six.", [(0.16, 0.32),
         ('v11', 24.935, "One community.", [(24.96, 25.12), (25.2, 26.16)]),
         ('v12', 26.86, "Congratulations to every champion... and every player who stepped on court this year.", [(26.93, 27.04), (27.12, 27.28), (27.36, 27.6), (27.68, 28.4), (28.52, 28.64), (28.72, 28.96), (29.04, 29.28), (29.36, 29.52), (29.6, 29.76), (29.84, 30.0), (30.12, 30.24), (30.32, 30.4), (30.48, 31.04)]),
         ('v13', 31.1, "See you in twenty twenty-seven.", [(31.12, 31.28), (31.32, 31.36), (31.44, 31.52), (31.6, 31.76), (31.84, 32.72)])]
-EXTRA = [('x1', "Match after match... title after title."), ('x2', "Singles. Doubles. Every draw."), ('x3', "Every single one of them... earned it."),
+EXTRA = [('w3', "Oak Lane... Chelsea Piers... VIP Country Club... Pelham Bay Park... Mamaroneck."), ('x1', "Match after match... title after title."), ('x2', "Singles. Doubles. Every draw."), ('x3', "Every single one of them... earned it."),
          ('y1', "The first champions of the year."), ('y3', "And one award for how you play the game."), ('y4', "Find your name. Find your friends."),
          ('y5', "The weekday summer series at VIP Country Club."), ('y7', "All the way into late October."),
          ('z1', "May and June... weekend after weekend."), ('z2', "From twelve and under... to eighteen and under."), ('z3', "Keep watching. Your card is coming."),
@@ -233,7 +235,7 @@ XW = json.load(open('vo/x_words.json'))                 # word timings returned 
 for k, txt in EXTRA: TAKE.append((k, 0.0, txt, [tuple(w) for w in XW[k]]))
 DUR = {k: float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'vo/{k}.wav'], capture_output=True, text=True).stdout) for k, *_ in TAKE}
 SP, SU, FA = UNITS['spring'], UNITS['summer'], UNITS['fall']; t_tail_su, t_tail_fa = MARK['summer_tail'], MARK['fall_tail']
-VO_AT = {'v1': 0.25, 'v2': t_early + 0.1, 'y1': t_early + 3.5, 'v3': t_ven + 0.02,
+VO_AT = {'v1': 0.25, 'v2': t_early + 0.1, 'y1': t_early + 3.5, 'w3': t_ven + 0.02,
          'v4': t_spring + 0.08, 'v5': t_spring + 0.95, 'y4': SP[0] + 0.85, 'x1': SP[3] + 0.15, 'z1': SP[4] + 0.8, 'z2': SP[6] + 1.0, 'y3': SP[7] + GRID_D + 0.15, 'z3': SP[8] + 1.55,
          'v6': t_summer + 0.08, 'v7': t_summer + 0.95, 'y5': SU[1] + 0.55, 'z4': t_tail_su - 0.35, 'x2': t_tail_su + 2.7,
          'v8': t_fall + 0.08, 'v9': t_fall + 0.72, 'z6': FA[0] + 0.72, 'z7': FA[1] + 1.2, 'z8': FA[3] + 0.25, 'x3': FA[5] + 0.25, 'y7': FA[7] + 0.2, 'z9': FA[8] + 0.8, 'z10': t_tail_fa + 0.05,
@@ -243,6 +245,7 @@ for a, b in zip(order, order[1:]): assert VO_AT[a] + DUR[a] <= VO_AT[b] + 0.05, 
 assert VO_AT['v13'] + DUR['v13'] <= TOTAL
 WORDS = []
 for k, st, txt, ws in TAKE:
+    if k not in VO_AT: continue                                          # v3 (four venues) is replaced by w3 (five, from Oak Lane)
     for (a, b), w in zip(ws, txt.split()): WORDS.append((VO_AT[k] + a - st, VO_AT[k] + b - st, w, k))
 def caption(im, t):
     cur = [w for w in WORDS if w[0] - 0.05 <= t < w[1] + 0.35]

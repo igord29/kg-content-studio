@@ -1,9 +1,10 @@
-"""UnitedSets 2026 Wrapped, v2 motion edit: every champion of the year in ~88 s (9:16), Brian's voice-over, no music.
+"""UnitedSets 2026 Wrapped, v2 motion edit: every champion of the year in ~95 s (9:16), Brian's voice-over, no music.
 usage: python3.13 wrapped_2026_v2.py <work_dir>         full render (4 processes)
        PREVIEW=t1,t2,... python3.13 wrapped_2026_v2.py <work_dir>   stills only
 work_dir holds cards.py (CARDS, SPORTSMANSHIP, PHOTOS, PHOTO_TAG), canva/*.png, big/<n>.jpg, fix/ph_<n>.jpg,
-vo/v1..v13.wav (one Brian take) and vo/x1..x3.wav (extra Brian lines). Names live only in cards.py, never in the repo.
-Motion language: 3D card swings with a whip blur, a kinetic name block under every champion (clip-up name, lime bar
+vo/v1..v13.wav (one Brian take) and extra Brian lines vo/<key>.wav with word timings in vo/x_words.json. Names live only in cards.py, never in the repo.
+Pacing: cards come two at a time (1.75 s) or four at a time (3 s) so every player has time to find their own card, and
+the voice runs through the whole film with no long silences. Motion language: 3D card swings with a whip blur, a kinetic name block under every champion (clip-up name, lime bar
 wipe, typed division line), photos dropped in like prints, striped-slam transitions into season titles over
 scrolling walls of that season's cards, a glitch-strobe cold open, and kinetic stat and end cards."""
 import os, sys, math, json, subprocess, numpy as np
@@ -135,6 +136,25 @@ def gloss(im, x, y, w, h, p):                          # a soft light band sweep
     band = Image.new('L', (w, h), 0); d = ImageDraw.Draw(band); bx = -w * 0.6 + p * w * 2.2
     for k, a in ((0, 34), (40, 52), (80, 34)): d.polygon([(bx + k, 0), (bx + k + 70, 0), (bx + k + 70 - h * 0.35, h), (bx + k - h * 0.35, h)], fill=a)
     im.paste(Image.new('RGB', (w, h), WHITE), (x, y), band)
+PAIR_W, PAIR_H, PAIR_X, PAIR_Y = 508, 904, (W // 2 - 270, W // 2 + 270), (760, 900)   # the right card sits a little lower
+_PC = {}
+def pair_card(p):                                      # a card fitted into one half of the frame
+    if p not in _PC:
+        c = img(p); s = min(PAIR_W / c.width, PAIR_H / c.height); _PC[p] = c.resize((int(c.width * s), int(c.height * s)), Image.LANCZOS).convert('RGBA')
+    return _PC[p]
+def minblock(im, name, sub, cx, u, y):
+    """the name block at half width, for cards shown two at a time"""
+    if u <= 0: return
+    dr = ImageDraw.Draw(im); nm = name.upper(); fs = 66
+    while fs > 34 and font(ANTON, fs).getlength(nm) > 496: fs -= 2
+    f = font(ANTON, fs); rise(im, nm, f, WHITE, cx, y, u / 0.24, stroke=4)
+    tw = f.getlength(nm); p = eout((u - 0.1) / 0.26); yb = y + fs * 0.5 + 6
+    if p > 0: dr.rectangle([cx - tw / 2, yb, cx - tw / 2 + tw * p, yb + 7], fill=LIME)
+    sf = font(MONT, 30)
+    while sf.size > 20 and sf.getlength(sub) > 500: sf = font(MONT, sf.size - 2)
+    typed(dr, sub, sf, LIME, cx, yb + 34, (u - 0.16) / 0.2, stroke=3)
+def badge(dr, x, y, num, fg):
+    dr.rounded_rectangle([x, y, x + 120, y + 52], radius=14, fill=fg); dr.text((x + 60, y + 26), f'#{num}', font=font(MONT, 32), fill=NAVY, anchor='mm')
 # ---- timeline ----------------------------------------------------------------------------------------------------
 S = []
 def add(d, kind, data=None): t0 = S[-1][0] + S[-1][1] if S else 0.0; S.append((t0, d, kind, data)); return t0
@@ -142,37 +162,45 @@ NUM = [0]
 def nextnum(): NUM[0] += 1; return NUM[0]
 def photo_data(n, nm, mo, tilt): return dict(path=photo_path(n), name=nm, sub=f"{TAG.get(n, 'CHAMPION')} · {mo} 2026", num=nextnum(), tilt=tilt)
 TILT = [-2.2, 1.8, -1.4, 2.4, -1.9, 1.5]
+PHOTO_D, PAIR_D, GRID_D, SOLO_D, SPORTS_D = 1.3, 1.75, 3.0, 1.3, 1.7
 INTRO = 3.7
 add(INTRO, 'intro')
 early = [(n, nm, 'JANUARY') for n, nm in PH['jan']] + [(n, nm, 'APRIL') for n, nm in PH['apr']]
 t_early = S[-1][0] + S[-1][1]
-for i, (n, nm, mo) in enumerate(early): add(1.0, 'photo', photo_data(n, nm, mo, TILT[i % 6]))
+for i, (n, nm, mo) in enumerate(early): add(PHOTO_D, 'photo', photo_data(n, nm, mo, TILT[i % 6]))
 VEN = [('canva/DAHJlkLgZNY_0001.png', 'CHELSEA PIERS'), ('canva/DAHO5WNbxqE_0005.png', 'VIP COUNTRY CLUB'), ('canva/DAHO5WNbxqE_0002.png', 'PELHAM BAY PARK'), ('canva/DAHZ50_qPB8_0019.png', 'MAMARONECK')]
 t_ven = S[-1][0] + S[-1][1]
 for k, ((p, lab), d) in enumerate(zip(VEN, (1.46, 1.6, 1.44, 1.25))): add(d, 'venue', dict(path=p, name=lab, sub='2026 HOST VENUE', dir=1 if k % 2 == 0 else -1))
-GRIDS = {'spring': (6, 16), 'summer': (3,), 'fall': (5, 15)}          # card index where a 2x2 grid of four begins
+GRIDS = {'spring': (6, 16), 'summer': (3,), 'fall': (2, 14)}          # card index where a 2x2 grid of four begins; the rest come in pairs
 MARK = {}
+UNITS = {}                                                          # start time of every pair, grid or card, per season (the sportsmanship card is not one)
 _may30 = [c for c in CARDS if c[1] == 'spring' and c[3].endswith('May 30–31')]
 def sports(c): return bool(_may30) and c is _may30[-1]     # the sportsmanship award follows the last May 30–31 champion
-def add_sports(name, dirn): add(0.9, 'card', dict(path=SPORTSMANSHIP[0], name=SPORTSMANSHIP[1], sub='SPORTSMANSHIP AWARD · MAY 30–31', num=None, dir=dirn, season=name))
+def add_sports(name, dirn): add(SPORTS_D, 'card', dict(path=SPORTSMANSHIP[0], name=SPORTSMANSHIP[1], sub='SPORTSMANSHIP AWARD · MAY 30–31', num=None, dir=dirn, season=name))
 def season(name, lead=(), tail=(), mark_grid=None, mark_tail=False):
     t0 = add(1.6, 'title', name); MARK[name] = t0
-    for i, (n, nm, mo) in enumerate(lead): add(1.3, 'photo', photo_data(n, nm, mo, TILT[i % 6]))
-    cs = [c for c in CARDS if c[1] == name]; i = 0; g = 0; dirn = 1
+    for i, (n, nm, mo) in enumerate(lead): add(PHOTO_D, 'photo', photo_data(n, nm, mo, TILT[i % 6]))
+    cs = [c for c in CARDS if c[1] == name]; i = 0; g = 0; dirn = 1; UNITS[name] = []
     while i < len(cs):
+        UNITS[name].append(S[-1][0] + S[-1][1])
         if i in GRIDS[name] and i + 4 <= len(cs):
-            tg = add(2.3, 'grid', dict(season=name, cards=[(c[0], nextnum()) for c in cs[i:i + 4]])); g += 1
+            tg = add(GRID_D, 'grid', dict(season=name, cards=[(c[0], nextnum()) for c in cs[i:i + 4]])); g += 1
             if mark_grid == g: MARK[name + '_grid'] = tg
             if any(sports(c) for c in cs[i:i + 4]): add_sports(name, 1)
             i += 4; continue
-        c = cs[i]; add(0.78, 'card', dict(path=c[0], name=c[2], sub=c[3].upper(), num=nextnum(), dir=dirn, season=name)); dirn = -dirn
+        nxt_grid = min([gi for gi in GRIDS[name] if gi > i] + [len(cs)])
+        if i + 1 < nxt_grid:                                             # two cards side by side
+            two = cs[i:i + 2]; add(PAIR_D, 'pair', dict(season=name, cards=[(c[0], c[2], c[3].upper(), nextnum()) for c in two]))
+            if any(sports(c) for c in two): add_sports(name, dirn)
+            i += 2; continue
+        c = cs[i]; add(SOLO_D, 'card', dict(path=c[0], name=c[2], sub=c[3].upper(), num=nextnum(), dir=dirn, season=name)); dirn = -dirn
         if sports(c): add_sports(name, dirn); dirn = -dirn
         i += 1
     if mark_tail: MARK[name + '_tail'] = S[-1][0] + S[-1][1]
-    for i, (n, nm, mo) in enumerate(tail): add(1.3, 'photo', photo_data(n, nm, mo, TILT[(i + 2) % 6]))
+    for i, (n, nm, mo) in enumerate(tail): add(PHOTO_D, 'photo', photo_data(n, nm, mo, TILT[(i + 2) % 6]))
 season('spring', lead=[(n, nm, 'MAY') for n, nm in PH['may']], mark_grid=1)
 season('summer', tail=[(n, nm, 'AUGUST') for n, nm in PH['aug']], mark_tail=True)
-season('fall', tail=[(n, nm, 'OCTOBER') for n, nm in PH['oct']], mark_grid=2)
+season('fall', tail=[(n, nm, 'OCTOBER') for n, nm in PH['oct']], mark_grid=2, mark_tail=True)
 t_spring, t_summer, t_fall = MARK['spring'], MARK['summer'], MARK['fall']
 t_stat = add(4.0, 'stat'); t_fin = add(4.7, 'finale'); t_end = add(2.9, 'end')
 TOTAL = S[-1][0] + S[-1][1]
@@ -190,12 +218,22 @@ TAKE = [('v1', 0.12, "This was UnitedSets... twenty twenty-six.", [(0.16, 0.32),
         ('v11', 24.935, "One community.", [(24.96, 25.12), (25.2, 26.16)]),
         ('v12', 26.86, "Congratulations to every champion... and every player who stepped on court this year.", [(26.93, 27.04), (27.12, 27.28), (27.36, 27.6), (27.68, 28.4), (28.52, 28.64), (28.72, 28.96), (29.04, 29.28), (29.36, 29.52), (29.6, 29.76), (29.84, 30.0), (30.12, 30.24), (30.32, 30.4), (30.48, 31.04)]),
         ('v13', 31.1, "See you in twenty twenty-seven.", [(31.12, 31.28), (31.32, 31.36), (31.44, 31.52), (31.6, 31.76), (31.84, 32.72)])]
-EXTRA = [('x1', "Match after match... title after title."), ('x2', "Singles. Doubles. Every draw."), ('x3', "Every single one of them... earned it.")]
+EXTRA = [('x1', "Match after match... title after title."), ('x2', "Singles. Doubles. Every draw."), ('x3', "Every single one of them... earned it."),
+         ('y1', "The first champions of the year."), ('y3', "And one award for how you play the game."), ('y4', "Find your name. Find your friends."),
+         ('y5', "The weekday summer series at VIP Country Club."), ('y7', "All the way into late October."),
+         ('z1', "May and June... weekend after weekend."), ('z2', "From twelve and under... to eighteen and under."), ('z3', "Keep watching. Your card is coming."),
+         ('z4', "And in August... even more trophies."), ('z6', "Pelham Bay Park in September."), ('z7', "Four flights... four champions."),
+         ('z8', "Even the green ball players got their moment."), ('z9', "Pause it... and find yourself."), ('z10', "And October... closed out the season in style.")]
+# every extra line is tied to what is on screen: the summer cards say VIP Club Weekday Summer Series, the first fall pair is at Pelham Bay
+# Park, the first fall grid is the four L5 U14 flights, the next fall pairs hold the U10 green ball draws, the last fall pairs are October
 XW = json.load(open('vo/x_words.json'))                 # word timings returned with each extra line
 for k, txt in EXTRA: TAKE.append((k, 0.0, txt, [tuple(w) for w in XW[k]]))
 DUR = {k: float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'vo/{k}.wav'], capture_output=True, text=True).stdout) for k, *_ in TAKE}
-VO_AT = {'v1': 0.25, 'v2': t_early + 0.1, 'v3': t_ven + 0.02, 'v4': t_spring + 0.08, 'v5': t_spring + 0.95, 'x1': MARK['spring_grid'] + 0.15,
-         'v6': t_summer + 0.08, 'v7': t_summer + 0.95, 'x2': MARK['summer_tail'] + 0.2, 'v8': t_fall + 0.08, 'v9': t_fall + 0.95, 'x3': MARK['fall_grid'] + 0.15,
+SP, SU, FA = UNITS['spring'], UNITS['summer'], UNITS['fall']; t_tail_su, t_tail_fa = MARK['summer_tail'], MARK['fall_tail']
+VO_AT = {'v1': 0.25, 'v2': t_early + 0.1, 'y1': t_early + 3.5, 'v3': t_ven + 0.02,
+         'v4': t_spring + 0.08, 'v5': t_spring + 0.95, 'y4': SP[0] + 0.85, 'x1': SP[3] + 0.15, 'z1': SP[4] + 0.8, 'z2': SP[6] + 1.0, 'y3': SP[7] + GRID_D + 0.15, 'z3': SP[8] + 1.55,
+         'v6': t_summer + 0.08, 'v7': t_summer + 0.95, 'y5': SU[1] + 0.55, 'z4': t_tail_su - 0.35, 'x2': t_tail_su + 2.7,
+         'v8': t_fall + 0.08, 'v9': t_fall + 0.72, 'z6': FA[0] + 0.72, 'z7': FA[1] + 1.2, 'z8': FA[3] + 0.25, 'x3': FA[5] + 0.25, 'y7': FA[7] + 0.2, 'z9': FA[8] + 0.8, 'z10': t_tail_fa + 0.05,
          'v10': t_stat + 0.2, 'v11': t_stat + 2.25, 'v12': t_fin + 0.1, 'v13': t_end + 0.35}
 order = sorted(VO_AT, key=VO_AT.get)
 for a, b in zip(order, order[1:]): assert VO_AT[a] + DUR[a] <= VO_AT[b] + 0.05, (a, b, VO_AT[a] + DUR[a], VO_AT[b])
@@ -309,6 +347,24 @@ def render(t):
             typed(ImageDraw.Draw(im), data['sub'], font(MONT, 40), LIME, W / 2, 1590, (u - 0.35) / 0.3)
         else: nameblock(im, data['name'], data['sub'], u - 0.16, data['num'])
         im = smear(im, 0.9 * (1 - u / 0.12)) if u < 0.12 else im
+    elif kind == 'pair':
+        bg, fg = SEASON[data['season']]; im = blurbg(data['cards'][0][0], 0.26); texture(im, t, fg)
+        pv = prev_seg(seg)
+        if pv and pv[2] == 'pair' and u < 0.16:            # the last pair lifts away as the new one swings in
+            for k, (pp, *_r) in enumerate(pv[3]['cards']):
+                L = pair_card(pp); im.paste(L, (PAIR_X[k] - L.width // 2, PAIR_Y[k] + (PAIR_H - L.height) * 2 // 5 - L.height // 2 - int(ein(u / 0.16) * 1500)), L)
+        dr = ImageDraw.Draw(im)
+        for k, (pp, nm, sub, num) in enumerate(data['cards']):
+            pu = u - 0.1 * k
+            if pu <= 0: continue
+            L = pair_card(pp); cx, cy = PAIR_X[k], PAIR_Y[k] + (PAIR_H - L.height) * 2 // 5; dirn = -1 if k == 0 else 1; p = clamp(pu / 0.28); e = eout(p)   # shorter cards sit lower
+            if p < 1: swing(im, L, dirn * (1 - e) * math.radians(70), 0.86 + 0.14 * e, cx + dirn * (1 - e) * 320, cy)
+            else:
+                sc = 1 + 0.03 * (pu - 0.28) / d; LL = L.resize((int(L.width * sc), int(L.height * sc)), Image.BILINEAR) if sc > 1.004 else L
+                x, y = cx - LL.width // 2, cy - LL.height // 2; drop(im, LL, x, y, r=22); gloss(im, x, y, LL.width, LL.height, (pu - 0.3) / 0.4)
+            if pu > 0.25: badge(dr, cx - L.width // 2 - 8, cy - L.height // 2 - 8, num, fg)
+            minblock(im, nm, sub, cx, pu - 0.14, cy + L.height // 2 + 78)
+        im = smear(im, 0.6 * (1 - u / 0.1)) if u < 0.1 else im
     elif kind == 'grid':
         bg, fg = SEASON[data['season']]; im = Image.new('RGB', (W, H), tuple(int(v * 0.45) for v in bg)); texture(im, t, fg)
         cw = 440; chh = int(cw * 1672 / 941); xs = (W // 2 - cw - 14, W // 2 + 14); ys = (190, 190 + chh + 28)
@@ -361,7 +417,9 @@ if __name__ == '__main__':
         print('TOTAL', round(TOTAL, 2), {k: round(v, 2) for k, v in MARK.items()}, 'stat', round(t_stat, 2), 'champions numbered', NUM[0]); sys.exit()
     if os.environ.get('PLAN'):
         for s in S: print(f'{s[0]:6.2f} {s[1]:4.2f} {s[2]:7} ' + (s[3] if isinstance(s[3], str) else str((s[3] or {}).get('num', '')) if isinstance(s[3], dict) else ''))
-        print('VO', {k: round(v, 2) for k, v in VO_AT.items()}); sys.exit()
+        print('VO', {k: round(v, 2) for k, v in VO_AT.items()})
+        ends = sorted((VO_AT[k], VO_AT[k] + DUR[k], k) for k in VO_AT); gaps = [(round(b[0] - a[1], 2), a[2], b[2]) for a, b in zip(ends, ends[1:])]
+        print('longest silences', sorted(gaps, reverse=True)[:6], 'voice covers', round(sum(e - s0 for s0, e, _ in ends) / TOTAL * 100), '%'); sys.exit()
     os.makedirs('out2', exist_ok=True); NF = int(round(TOTAL * FPS)); K = 4; cuts = [NF * k // K for k in range(K + 1)]
     def chunk(k):
         ff = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
@@ -374,6 +432,9 @@ if __name__ == '__main__':
         open('out2/list.txt', 'w').write(''.join(f"file 'seg{k}.mp4'\n" for k in range(K)))
         subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', 'out2/list.txt', '-c', 'copy', VID], check=True)
     # ---- audio: voice, whooshes on every card, pops on grid cards, riser + sub drop into each season, applause under the finale
+    for k in VO_AT:                                                      # never mix a silent voice file (QC loudness can still pass on the sfx alone)
+        mv = subprocess.run(['ffmpeg', '-nostdin', '-hide_banner', '-i', f'vo/{k}.wav', '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True).stderr
+        assert float(mv[mv.index('mean_volume:') + 12:].split()[0]) > -45, f'vo/{k}.wav is silent'
     SFX = f'{REPO}/tools/rally-short/sfx'; SFX2 = f'{REPO}/assets/story/sfx'
     ins, fc, lab = [], [], []
     for k in VO_AT: ins += ['-i', f'vo/{k}.wav']; j = len(ins) // 2 - 1; ms = int(VO_AT[k] * 1000); fc.append(f'[{j}:a]aresample=48000,aformat=channel_layouts=stereo,volume=2.0,adelay={ms}|{ms}[a{j}]'); lab.append(f'[a{j}]')
@@ -381,6 +442,7 @@ if __name__ == '__main__':
     for s in S:
         if s[2] in ('card', 'venue'): fx.append((f'{SFX2}/whip.wav', s[0] - 0.03, 0.16))
         if s[2] == 'photo': fx.append((f'{SFX2}/shutter-modern.wav', s[0], 0.18))
+        if s[2] == 'pair': fx += [(f'{SFX2}/whip.wav', s[0] - 0.03, 0.14), (f'{SFX2}/whip.wav', s[0] + 0.07, 0.11)]
         if s[2] == 'grid': fx += [(f'{SFX}/pop.wav', s[0] + max(0, i * 0.17 - 0.06), 0.3) for i in range(4)]
         if s[2] == 'title': fx += [(f'{SFX}/riser.wav', s[0] - 1.6, 0.18), (f'{SFX}/subdrop.wav', s[0], 0.42)]
     fx += [(f'{SFX}/ding.wav', t_stat + 1.1, 0.3), (f'{SFX}/applause.wav', t_fin + 0.4, 0.22), (f'{SFX}/whoosh.wav', t_end - 0.12, 0.45), (f'{SFX}/subdrop.wav', t_end, 0.35)]

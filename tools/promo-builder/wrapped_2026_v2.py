@@ -157,12 +157,15 @@ def badge(dr, x, y, num, fg):
     dr.rounded_rectangle([x, y, x + 120, y + 52], radius=14, fill=fg); dr.text((x + 60, y + 26), f'#{num}', font=font(MONT, 32), fill=NAVY, anchor='mm')
 # ---- timeline ----------------------------------------------------------------------------------------------------
 S = []
-def add(d, kind, data=None): t0 = S[-1][0] + S[-1][1] if S else 0.0; S.append((t0, d, kind, data)); return t0
+BPM = float(os.environ.get('BPM', '96'))                             # every cut lands on a beat of a song at this tempo (0 = no snapping)
+BEAT = 60 / BPM if BPM else 0                                        # 96 = Good as Hell, 103 = Levitating; the film starts on a beat
+def q(d): return max(2, round(d / BEAT)) * BEAT if BEAT else d       # a segment lasts a whole number of beats, at least two
+def add(d, kind, data=None): d = q(d); t0 = S[-1][0] + S[-1][1] if S else 0.0; S.append((t0, d, kind, data)); return t0
 NUM = [0]
 def nextnum(): NUM[0] += 1; return NUM[0]
 def photo_data(n, nm, mo, tilt): return dict(path=photo_path(n), name=nm, sub=f"{TAG.get(n, 'CHAMPION')} · {mo} 2026", num=nextnum(), tilt=tilt)
 TILT = [-2.2, 1.8, -1.4, 2.4, -1.9, 1.5]
-PHOTO_D, PAIR_D, GRID_D, SOLO_D, SPORTS_D = 1.3, 1.75, 3.0, 1.3, 1.7
+PHOTO_D, PAIR_D, GRID_D, SOLO_D, SPORTS_D = map(q, (1.3, 1.75, 3.0, 1.3, 1.7))
 INTRO = 3.7
 add(INTRO, 'intro')
 early = [(n, nm, 'JANUARY') for n, nm in PH['jan']] + [(n, nm, 'APRIL') for n, nm in PH['apr']]
@@ -454,6 +457,6 @@ if __name__ == '__main__':
     m = subprocess.run(['ffmpeg', '-nostdin', '-hide_banner', '-i', 'out2/mix_raw.wav', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
     gain = -14.0 - float(m[m.rindex('I:'):].split()[1])
     subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', 'out2/mix_raw.wav', '-af', f'volume={gain:.2f}dB,alimiter=limit=0.79:attack=1:release=40:level=false,aresample=192000,alimiter=limit=0.8:level=false,aresample=48000', 'out2/mix.wav'], check=True)
-    OUT = 'out2/UnitedSets-2026-Wrapped-v2.mp4'
+    OUT = f'out2/UnitedSets-2026-Wrapped-{int(BPM)}bpm.mp4' if BPM else 'out2/UnitedSets-2026-Wrapped-v2.mp4'
     subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', VID, '-i', 'out2/mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', f'{TOTAL:.3f}', OUT], check=True)
     print('wrote', OUT, round(TOTAL, 2))
